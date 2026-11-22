@@ -54,10 +54,10 @@ metodo:
   titulo: "Manejo Integrado de Plagas:"
   tituloGris: "primero, el diagnóstico."
   pasos:
-    - { icono: i-eye,    titulo: "Inspeccionamos", texto: "Levantamos riesgos y puntos críticos, y dibujamos el plano de estaciones de control." }
-    - { icono: i-moon,   titulo: "Controlamos",    texto: "Aplicación focalizada, en el horario que no interrumpe tu operación." }
-    - { icono: i-shield, titulo: "Prevenimos",     texto: "Medidas de exclusión y acciones correctivas, ordenadas por prioridad." }
-    - { icono: i-doc,    titulo: "Registramos",    texto: "Reporte y certificado en tu portal, listos para auditoría." }
+    - { icono: i-eye,    titulo: "Inspeccionamos", texto: "Levantamos riesgos y puntos críticos, y dibujamos el plano de estaciones de control.", imagen: metodo/inspeccionamos.jpg }
+    - { icono: i-moon,   titulo: "Controlamos",    texto: "Aplicación focalizada, en el horario que no interrumpe tu operación.", imagen: metodo/controlamos.jpg }
+    - { icono: i-shield, titulo: "Prevenimos",     texto: "Medidas de exclusión y acciones correctivas, ordenadas por prioridad.", imagen: metodo/prevenimos.jpg }
+    - { icono: i-doc,    titulo: "Registramos",    texto: "Reporte y certificado en tu portal, listos para auditoría.", imagen: metodo/registramos.jpg }
 
 cumplimiento:
   etiqueta: "Cumplimiento"

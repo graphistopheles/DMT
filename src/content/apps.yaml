@@ -157,21 +157,25 @@ cotizador:
 # meses: números de mes (1 = enero ... 12 = diciembre). Calendario orientativo para Santiago.
 estaciones:
   - nombre: "Primavera"
+    imagen: estaciones/primavera.jpg
     rotulo: "sep · oct · nov"
     meses: [9, 10, 11]
     aparece: "Las hormigas reactivan sus colonias y aparecen las primeras reinas de avispa buscando dónde anidar."
     hacemos: "Barrera perimetral y control temprano de nidos."
   - nombre: "Verano"
+    imagen: estaciones/verano.jpg
     rotulo: "dic · ene · feb"
     meses: [12, 1, 2]
     aparece: "Es la época de la chaqueta amarilla. La araña de rincón y las cucarachas están más activas con el calor."
     hacemos: "Control de avispas y tratamiento de closets, cocina y baños."
   - nombre: "Otoño"
+    imagen: estaciones/otono.jpg
     rotulo: "mar · abr · may"
     meses: [3, 4, 5]
     aparece: "Con el frío, los roedores buscan refugio dentro de las casas."
     hacemos: "Sellado de accesos y estaciones de cebo con llave."
   - nombre: "Invierno"
+    imagen: estaciones/invierno.jpg
     rotulo: "jun · jul · ago"
     meses: [6, 7, 8]
     aparece: "Ratones y ratas se instalan en entretechos y bodegas."

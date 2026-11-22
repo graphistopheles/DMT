@@ -29,5 +29,22 @@ Tope de gasto confirmado por el usuario: **US$ 15** (el doc decía 9). Prioridad
 | C4 | 1 | fal-ai/nano-banana-2/edit (3:2, 2K, ref. C1) | 01a20432-6c1c-7030-8e14-46d63e19fb30 | n/d | 0,12 | APROBADO (assets-src/fal/C4.png) |
 | C5 | 1 | fal-ai/nano-banana-2/edit (3:2, 2K, ref. C1) | 01a20432-ce47-71f0-af48-5ed4d9270667 | n/d | 0,12 | APROBADO (assets-src/fal/C5.png) |
 | C6 | 1 | fal-ai/nano-banana-2/edit (3:2, 2K, ref. C1) | 01a20433-25e2-7a51-988a-86e24f7a75d8 | n/d | 0,12 | APROBADO (assets-src/fal/C6.png) |
+| D1★ | 1 | fal-ai/nano-banana-2 (4:3, 2K) | 01a20439-0872-75f1-a787-2b30f906bc80 | n/d | 0,12 | APROBADO (assets-src/fal/D1.png) |
+| E1 | 1 | fal-ai/nano-banana-2/edit (1:1, 1K, ref. B1) | 01a20439-598f-7590-963a-7e613fb93562 | n/d | 0,08 | APROBADO (assets-src/fal/E1.png) |
+| E2 | 1 | fal-ai/nano-banana-2/edit (1:1, 1K, ref. B1) | 01a20439-97cc-7503-a751-4782ed821738 | n/d | 0,08 | descartado: composición no circular |
+| E3 | 1 | fal-ai/nano-banana-2/edit (1:1, 1K, ref. B1) | 01a20439-ce43-7122-b586-11e12b882de6 | n/d | 0,08 | APROBADO (assets-src/fal/E3.png) |
+| E4 | 1 | fal-ai/nano-banana-2/edit (1:1, 1K, ref. B1) | 01a2043a-065d-7d00-939d-d42be0c6ee3e | n/d | 0,08 | APROBADO (assets-src/fal/E4.png) |
+| E2 | 2 | fal-ai/nano-banana-2/edit (1:1, 1K, ref. B1); prompt ajustado: "the whole scene contained inside a perfect circle with soft faded edges" | 01a2043c-8de4-7de2-8f44-67bc6efc6512 | n/d | 0,08 | circular, pero avispas casi invisibles |
+| E2 | 3 (autorizado por el usuario, excede el máx. de 2) | fal-ai/nano-banana-2/edit (1:1, 1K, ref. B1); prompt ajustado: "three paper wasps clearly visible crawling on the nest" | 01a2043e-a118-79c3-a38c-bed8718ef9b0 | n/d | 0,08 | APROBADO (assets-src/fal/E2.png) |
+| D2 | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1) | 01a2043f-ca24-71a1-83d6-59d27d6ca0ee | n/d | 0,12 | APROBADO (assets-src/fal/D2.png) |
+| D3 | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1) | 01a20440-2b08-7620-9709-0961d27c4a4e | n/d | 0,12 | APROBADO (assets-src/fal/D3.png) |
+| D4 | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1) | 01a20440-9337-7751-8435-318b97acec60 | n/d | 0,12 | APROBADO (assets-src/fal/D4.png) |
 
-Gasto acumulado (estimado): **US$ 2,39**
+## Cierre
+
+- **Gasto total estimado: US$ 3,43** (precio de lista × intentos; fal no mostró el cargo real). Tope confirmado: US$ 15.
+- **Generado y activo:** A1–A5 (OG y héroes), B1–B6 (láminas de plagas), C1–C6 (industrias), D1–D4 (método), E1–E4 (estaciones).
+- **Intentos fuera del máximo:** E2 tuvo 3 intentos (el 3.º autorizado por el usuario).
+- **Sin generar:** V1 y V2 (videos, requieren "sí" explícito; US$ 0,36 por intento) y R1 (fotos del equipo, no se generan con IA).
+- **Sin verificar:** vista previa de industrias en táctil, `prefers-reduced-motion`, fichas modales de plagas, paneles Verano/Otoño/Invierno de la rueda, y D/E en ancho de móvil.
+- Los originales de fal están en `assets-src/fal/` (fuera de git).

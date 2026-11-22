@@ -17,6 +17,9 @@ const lamina = (id, out) => ({
 
 const foto = (id, out) => ({ id, src: `${SRC}/${id}.png`, out, run: (s) => s.resize({ width: 1200 }).jpeg({ quality: 82 }) });
 
+const vineta = (id, out) => ({ id, src: `${SRC}/${id}.png`, out, run: (s) => s.resize(960, 960, { fit: 'cover' }).jpeg({ quality: 82 }) });
+const metodo = (id, out) => foto(id, out);
+
 const trabajos = [
   og('A1', 'public/og/inicio.jpg'),
   og('A2', 'public/og/hogar.jpg'),
@@ -35,6 +38,14 @@ const trabajos = [
   foto('C4', 'src/assets/img/industrias/alimentos.jpg'),
   foto('C5', 'src/assets/img/industrias/oficinas.jpg'),
   foto('C6', 'src/assets/img/industrias/clinicas.jpg'),
+  metodo('D1', 'src/assets/img/metodo/inspeccionamos.jpg'),
+  metodo('D2', 'src/assets/img/metodo/controlamos.jpg'),
+  metodo('D3', 'src/assets/img/metodo/prevenimos.jpg'),
+  metodo('D4', 'src/assets/img/metodo/registramos.jpg'),
+  vineta('E1', 'src/assets/img/estaciones/primavera.jpg'),
+  vineta('E2', 'src/assets/img/estaciones/verano.jpg'),
+  vineta('E3', 'src/assets/img/estaciones/otono.jpg'),
+  vineta('E4', 'src/assets/img/estaciones/invierno.jpg'),
 ];
 
 const pedidos = process.argv.slice(2);
