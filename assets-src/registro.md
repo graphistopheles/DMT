@@ -39,12 +39,16 @@ Tope de gasto confirmado por el usuario: **US$ 15** (el doc decía 9). Prioridad
 | D2 | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1) | 01a2043f-ca24-71a1-83d6-59d27d6ca0ee | n/d | 0,12 | APROBADO (assets-src/fal/D2.png) |
 | D3 | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1) | 01a20440-2b08-7620-9709-0961d27c4a4e | n/d | 0,12 | APROBADO (assets-src/fal/D3.png) |
 | D4 | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1) | 01a20440-9337-7751-8435-318b97acec60 | n/d | 0,12 | APROBADO (assets-src/fal/D4.png) |
+| V1 | 1 | alibaba/wan-3.0-prime/image-to-video (1080p, 16:9, 8 s, sin audio, base A5) | 01a20445-fd45-7170-baa8-926e1c15c891 | 1311932747 | 0,36 | APROBADO; procesado a src/assets/video/inicio.mp4 + .webm |
+| V2 | 1 | alibaba/wan-3.0-prime/image-to-video (1080p, 16:9, 8 s, sin audio, base A4) | 01a20446-0417-7af0-ba21-f59b14d382b1 | 1214284274 | 0,36 | APROBADO; procesado a src/assets/video/empresas.mp4 + .webm |
+
+Gasto acumulado (estimado): **US$ 4,15**
 
 ## Cierre
 
-- **Gasto total estimado: US$ 3,43** (precio de lista × intentos; fal no mostró el cargo real). Tope confirmado: US$ 15.
+- **Gasto total estimado: US$ 4,15 (incluye V1 y V2)** (precio de lista × intentos; fal no mostró el cargo real). Tope confirmado: US$ 15.
 - **Generado y activo:** A1–A5 (OG y héroes), B1–B6 (láminas de plagas), C1–C6 (industrias), D1–D4 (método), E1–E4 (estaciones).
 - **Intentos fuera del máximo:** E2 tuvo 3 intentos (el 3.º autorizado por el usuario).
-- **Sin generar:** V1 y V2 (videos, requieren "sí" explícito; US$ 0,36 por intento) y R1 (fotos del equipo, no se generan con IA).
+- **Videos:** V1 y V2 generados con el "sí" del usuario (1 intento cada uno), aprobados y activos (MP4 1,3 MB / WebM 0,6–0,9 MB). En V2 el técnico se aleja caminando y el fundido de bucle puede notarse. **Sin generar:** R1 (fotos del equipo, no se generan con IA).
 - **Sin verificar:** vista previa de industrias en táctil, `prefers-reduced-motion`, fichas modales de plagas, paneles Verano/Otoño/Invierno de la rueda, y D/E en ancho de móvil.
 - Los originales de fal están en `assets-src/fal/` (fuera de git).
