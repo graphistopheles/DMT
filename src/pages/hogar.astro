@@ -407,7 +407,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
       <template id={`sheet-${apps.plagas.indexOf(p)}`}>
         <div class="sheet">
           <div class="sheet__head"><span class="sheet__art">{p.imagen
-            ? <Image src={img(p.imagen)} alt="" width={144} height={144} densities={[1, 2]} />
+            ? <Image src={img(p.imagen)} alt="" width={180} height={180} densities={[1, 2]} />
             : <Fragment set:html={artSvg(p.dibujo, '')} />}</span><div><p class="label">{c.plagas.fichaEtiqueta}</p><h2 class="h3x" id="modalTitle">{p.nombre}</h2><p class="spec__latin">{p.cientifico}</p></div></div>
           <span class="sheet__where"><Icon id="i-pin" />{c.plagas.fichaDonde} {p.donde}</span>
           <p class="lead">{fill(p.tratamiento)}</p>

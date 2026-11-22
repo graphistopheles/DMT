@@ -52,3 +52,10 @@ Gasto acumulado (estimado): **US$ 4,15**
 - **Videos:** V1 y V2 generados con el "sí" del usuario (1 intento cada uno), aprobados y activos (MP4 1,3 MB / WebM 0,6–0,9 MB). En V2 el técnico se aleja caminando y el fundido de bucle puede notarse. **Sin generar:** R1 (fotos del equipo, no se generan con IA).
 - **Sin verificar:** vista previa de industrias en táctil, `prefers-reduced-motion`, fichas modales de plagas, paneles Verano/Otoño/Invierno de la rueda, y D/E en ancho de móvil.
 - Los originales de fal están en `assets-src/fal/` (fuera de git).
+
+## Ajustes sin costo tras la revisión visual (22-11-2026)
+
+- **OG A1–A3:** las bases sin texto se guardaron en `assets-src/og-base/`; `public/og/*.jpg` ahora llevan logo, etiqueta y título del héroe, compuestos con `node scripts/componer-og.mjs` (tipografía Cabin del sitio). Si cambia el título en el YAML, se vuelve a ejecutar el script.
+- **V2:** se rehízo el bucle en local, de ida y vuelta con el tramo 2,0–5,5 s del original (7 s, sin fundido), para que el técnico no aparezca duplicado. Comando: `ffmpeg -i assets-src/fal/V2.mp4 -filter_complex "[0:v]trim=2:5.5,setpts=PTS-STARTPTS,fps=25,scale=1920:-2,split[f][r0];[r0]reverse[r];[f][r]concat=n=2:v=1[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart src/assets/video/empresas.mp4`, y el WebM desde ese MP4 como antes.
+- **E4 (Invierno):** se recortó desde `assets-src/fal/E4.png` para que el círculo ocupe lo mismo que en E1–E3.
+- **Pendiente con gasto (requiere autorización):** volver a generar la base de A2 (hoy muestra la aplicación junto al plato del perro), D2 (jeringa en una grieta) y, si se quiere, V2 sin la persona.

@@ -104,6 +104,7 @@ const data = {
           <li class="ind__row"><button type="button" class="ind__btn" data-prog={r.programa} data-peek={peeks[i] || undefined}>
             <span class="ind__n">{pad(i + 1)}</span>
             <span class="ind__main"><span class="ind__t">{r.titulo}</span><span class="ind__d">{fill(r.texto)}</span></span>
+            {peeks[i] && <img class="ind__thumb" src={peeks[i]} alt="" width="168" height="112" loading="lazy" decoding="async" />}
             <span class="ind__tag">{c.industrias.programa} <em>{sitio.marcaCorta} {r.programa}</em><span class="ind__ic"><Icon id={r.icono} /></span></span>
           </button></li>
         ))}
@@ -123,7 +124,7 @@ const data = {
     <div class="hsteps__vp">
       <ol class="hsteps__track" data-htrack>
         {c.metodo.pasos.map((p: Paso, i: number) => (
-          <li class="hstep">{p.imagen && <Image src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
+          <li class="hstep">{p.imagen && <Image src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 24vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
         ))}
       </ol>
     </div>

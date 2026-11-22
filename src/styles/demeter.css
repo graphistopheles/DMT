@@ -1063,22 +1063,40 @@ html.js .loader{animation:loaderSafety .01s 6s forwards}
 /* ---------- Imágenes y videos generados (ver ASSETS-VISUALES.md) ---------- */
 /* Héroes: capa entre el satén y el velo */
 .hero__photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none}
-.hero__photo--inicio{opacity:.45; mix-blend-mode:screen}
+/* Inicio: textura discreta solo bajo el escáner (mitad derecha); con "screen" los negros se volvían un verde lechoso
+   y la grieta quedaba detrás del titular. En móvil no aporta: solo satén. */
+.hero__photo--inicio{opacity:.5; mix-blend-mode:soft-light; -webkit-mask-image:linear-gradient(90deg, transparent 52%, #000 88%); mask-image:linear-gradient(90deg, transparent 52%, #000 88%)}
+@media (max-width:767px){ .hero__photo--inicio{display:none} }
+/* Empresas: velo lateral para que la bajada y el gris del titular se lean sobre las estanterías */
 .hero__photo--biz{opacity:.9}
+.hero--biz .hero__veil{background:linear-gradient(90deg, rgba(12,10,8,.85) 0%, rgba(12,10,8,.7) 40%, rgba(12,10,8,.35) 52%, rgba(12,10,8,0) 68%), linear-gradient(180deg, rgba(12,10,8,.35), transparent 30%)}
+.hero--biz .ghost{color:color-mix(in srgb, currentColor 66%, transparent)}
+@media (max-width:1079px){
+  .hero__photo--biz{object-position:72% 50%}
+  .hero--biz .hero__veil{background:linear-gradient(180deg, rgba(12,10,8,.55), rgba(12,10,8,.78) 45%, rgba(12,10,8,.6))}
+}
 .hero__video{display:none}
 .hero__video.is-on{display:block}
 /* Láminas de plagas y ficha */
 .spec__art--img{aspect-ratio:1; height:auto; object-fit:contain}
-.sheet__art img{width:72px; height:72px; object-fit:contain}
+.sheet__art:has(img){width:112px; height:112px}
+.sheet__art img{width:100%; height:100%; object-fit:contain}
+@media (min-width:560px){ .sheet__art:has(img){width:180px; height:180px} }
 /* Industrias: vista previa que sigue al cursor */
 .ind__peek{position:fixed; left:0; top:0; z-index:30; width:320px; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-md); pointer-events:none; opacity:0; visibility:hidden; transform:scale(.92); box-shadow:0 24px 60px rgba(12,10,8,.35)}
 @media (hover:none){ .ind__peek{display:none} }
-/* Método */
-/* La foto va de fondo, teñida con el color de cada tarjeta y difuminada hacia el texto, para no agrandar la tarjeta
-   (la sección queda fija en pantalla mientras se desplaza en horizontal). */
-.hstep{isolation:isolate}
-.hstep__img{position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; opacity:.38; mix-blend-mode:luminosity; -webkit-mask-image:linear-gradient(180deg, #000 10%, transparent 78%); mask-image:linear-gradient(180deg, #000 10%, transparent 78%)}
+/* En pantallas táctiles la vista previa no existe: la foto va como miniatura dentro de la fila */
+.ind__thumb{display:none}
+@media (hover:none){
+  .ind__btn{grid-template-columns:auto 1fr auto auto}
+  .ind__thumb{display:block; width:clamp(84px, 22vw, 168px); height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-sm)}
+}
+/* Método: la foto se muestra como foto (recuadro arriba a la derecha), sin teñir; el ícono sobra cuando hay foto */
+.hstep__img{position:absolute; top:clamp(24px,3vw,42px); right:clamp(24px,3vw,42px); width:50%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); box-shadow:0 18px 40px rgba(12,10,8,.22)}
+.hstep:has(.hstep__img) .hstep__ic{display:none}
+.hstep:nth-child(3) .hstep__n{color:var(--fern)}
+@media (max-width:1023px){ .hstep__img{position:static; width:100%; aspect-ratio:16/9; order:-1} }
 /* Rueda de estaciones */
-.wheel__vig{width:120px; height:120px; border-radius:50%; object-fit:cover; background:var(--paper)}
+.wheel__vig{width:168px; height:168px; border-radius:50%; object-fit:cover; background:var(--paper)}
 /* 404 */
 .lost-ant{width:110px; height:auto; margin-bottom:24px; transform:rotate(-12deg)}
