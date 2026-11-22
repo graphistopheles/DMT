@@ -58,4 +58,13 @@ Gasto acumulado (estimado): **US$ 4,15**
 - **OG A1–A3:** las bases sin texto se guardaron en `assets-src/og-base/`; `public/og/*.jpg` ahora llevan logo, etiqueta y título del héroe, compuestos con `node scripts/componer-og.mjs` (tipografía Cabin del sitio). Si cambia el título en el YAML, se vuelve a ejecutar el script.
 - **V2:** se rehízo el bucle en local, de ida y vuelta con el tramo 2,0–5,5 s del original (7 s, sin fundido), para que el técnico no aparezca duplicado. Comando: `ffmpeg -i assets-src/fal/V2.mp4 -filter_complex "[0:v]trim=2:5.5,setpts=PTS-STARTPTS,fps=25,scale=1920:-2,split[f][r0];[r0]reverse[r];[f][r]concat=n=2:v=1[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart src/assets/video/empresas.mp4`, y el WebM desde ese MP4 como antes.
 - **E4 (Invierno):** se recortó desde `assets-src/fal/E4.png` para que el círculo ocupe lo mismo que en E1–E3.
-- **Pendiente con gasto (requiere autorización):** volver a generar la base de A2 (hoy muestra la aplicación junto al plato del perro), D2 (jeringa en una grieta) y, si se quiere, V2 sin la persona.
+- **Regeneraciones autorizadas por el usuario (V2 se mantiene como está):**
+
+| ID | intento | endpoint | request_id | seed | costo US$ | resultado |
+|---|---|---|---|---|---:|---|
+| A2b | 1 | fal-ai/nano-banana-2 (16:9, 2K) | 01a2046f-f3b4-7703-873b-10239d9e2039 | n/d | 0,12 | APROBADO: cocina luminosa con perro durmiendo, sin técnico ni producto (assets-src/fal/A2b.png → assets-src/og-base/hogar.jpg → public/og/hogar.jpg con velo claro) |
+| D2b | 1 | fal-ai/nano-banana-2/edit (4:3, 2K, ref. D1 subida de nuevo) | 01a20470-f41b-7bd3-b5d9-abec4e61391d | n/d | 0,12 | APROBADO: aplicador de pistola en una bisagra, cocina cerrada con sillas apiladas (assets-src/fal/D2b.png → src/assets/img/metodo/controlamos.jpg) |
+
+  Prompts: A2b cambia el proceso por el resultado (sin personas, químicos ni equipo); D2b pide aplicador de pistola, nitrilo negro y señales de "fuera de horario", sin jeringa.
+
+  Gasto acumulado (estimado): **US$ 4,39**. Las bases anteriores de A2 y D2 siguen en assets-src/fal/A2.png y D2.png.

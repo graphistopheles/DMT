@@ -11,7 +11,7 @@ seo:
   titulo: "Control de plagas para tu casa · DEMETER Pest Management"
   descripcion: "Ratones, araña de rincón, cucarachas, hormigas o avispas. Respuesta en menos de {respuestaHogarMin} minutos, productos registrados en el ISP y certificado el mismo día."
   imagen: "/og/hogar.jpg"
-  imagenAlt: "Mano con guante aplicando un punto de gel bajo un mueble de cocina"
+  imagenAlt: "Cocina familiar luminosa y ordenada con un perro durmiendo sobre la alfombra"
 
 navegacion:
   - { texto: "Plagas",    ancla: "plagas" }
