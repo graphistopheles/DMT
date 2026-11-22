@@ -85,6 +85,7 @@ pasos:
 #       "¿No sabes qué es?", que abre WhatsApp para mandar una foto.
 plagas:
   - dibujo: rat
+    imagen: plagas/rata.png
     nombre: "Ratones y ratas"
     cientifico: "Rattus norvegicus · Mus musculus"
     donde: "Entretecho, bodega y jardín"
@@ -92,6 +93,7 @@ plagas:
     chip: "Ratones"
     senales: "Fecas oscuras del tamaño de un grano de arroz, ruidos en el entretecho de noche y bolsas o cables roídos."
   - dibujo: spider
+    imagen: plagas/arana.png
     nombre: "Araña de rincón"
     cientifico: "Loxosceles laeta"
     donde: "Dormitorios, closets y rincones"
@@ -99,6 +101,7 @@ plagas:
     chip: "Arañas"
     senales: "Araña café de patas largas que huye de la luz. Telas desordenadas detrás de muebles, cuadros y ropa guardada."
   - dibujo: roach
+    imagen: plagas/cucaracha.png
     nombre: "Cucarachas"
     cientifico: "Blattella germanica"
     donde: "Cocina y baños"
@@ -106,6 +109,7 @@ plagas:
     chip: "Cucarachas"
     senales: "Puntos negros como granos de pimienta, olor a humedad y cápsulas de huevos detrás de los artefactos."
   - dibujo: ant
+    imagen: plagas/hormiga.png
     nombre: "Hormigas"
     cientifico: "Linepithema humile"
     donde: "Cocina, terraza y jardín"
@@ -113,6 +117,7 @@ plagas:
     chip: "Hormigas"
     senales: "Filas hacia la cocina o el basurero y tierra fina en las juntas del piso o de la terraza."
   - dibujo: wasp
+    imagen: plagas/avispa.png
     nombre: "Avispas y plagas de temporada"
     cientifico: "Vespula germanica"
     donde: "Aleros, jardín y quincho"
@@ -120,6 +125,7 @@ plagas:
     chip: "Avispas"
     senales: "Avispas que entran y salen siempre del mismo punto del alero, del suelo o de un muro."
   - dibujo: bird
+    imagen: plagas/paloma.png
     nombre: "Palomas"
     cientifico: "Columba livia"
     donde: "Techos, aleros y paneles solares"
@@ -184,12 +190,12 @@ lupaSegundosPorHallazgo: 3.6
 # --- Industrias (Empresas) ----------------------------------------------------
 # programa: debe coincidir con el "nombre" de uno de los programas de abajo.
 industrias:
-  - { icono: i-food,      titulo: "Restaurantes y cocinas",            texto: "Llega a la fiscalización con tu carpeta sanitaria al día.", programa: "Food Safe" }
-  - { icono: i-building,  titulo: "Condominios y edificios",           texto: "Calendario fijo, certificados y reportes para la administración y el comité.", programa: "Comunidades" }
-  - { icono: i-warehouse, titulo: "Bodegas y centros de distribución", texto: "Control de roedores y aves que protege tu mercadería.", programa: "Industry" }
-  - { icono: i-wheat,     titulo: "Industria de alimentos",            texto: "Programas alineados con HACCP, BPM y las auditorías de tus clientes.", programa: "Food Safe" }
-  - { icono: i-store,     titulo: "Oficinas y retail",                 texto: "Tratamientos fuera de horario, sin olor en tus espacios.", programa: "Business" }
-  - { icono: i-medical,   titulo: "Clínicas y centros médicos",        texto: "Protocolos compatibles con áreas clínicas y de atención.", programa: "Business" }
+  - { icono: i-food,      titulo: "Restaurantes y cocinas",            texto: "Llega a la fiscalización con tu carpeta sanitaria al día.", programa: "Food Safe", imagen: industrias/restaurantes.jpg }
+  - { icono: i-building,  titulo: "Condominios y edificios",           texto: "Calendario fijo, certificados y reportes para la administración y el comité.", programa: "Comunidades", imagen: industrias/condominios.jpg }
+  - { icono: i-warehouse, titulo: "Bodegas y centros de distribución", texto: "Control de roedores y aves que protege tu mercadería.", programa: "Industry", imagen: industrias/bodegas.jpg }
+  - { icono: i-wheat,     titulo: "Industria de alimentos",            texto: "Programas alineados con HACCP, BPM y las auditorías de tus clientes.", programa: "Food Safe", imagen: industrias/alimentos.jpg }
+  - { icono: i-store,     titulo: "Oficinas y retail",                 texto: "Tratamientos fuera de horario, sin olor en tus espacios.", programa: "Business", imagen: industrias/oficinas.jpg }
+  - { icono: i-medical,   titulo: "Clínicas y centros médicos",        texto: "Protocolos compatibles con áreas clínicas y de atención.", programa: "Business", imagen: industrias/clinicas.jpg }
 
 # --- Programas (Empresas) -------------------------------------------------------
 # tipoFormulario: opción que se preselecciona en "Tipo de instalación".

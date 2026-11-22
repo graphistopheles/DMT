@@ -10,6 +10,8 @@
 seo:
   titulo: "Control de plagas para empresas y comunidades · DEMETER Pest Management"
   descripcion: "Certificados válidos ante la SEREMI, reportes listos para auditoría y visitas fuera de tu horario. Propuesta técnica en {propuestaEmpresasHoras} horas hábiles."
+  imagen: "/og/empresas.jpg"
+  imagenAlt: "Técnico revisando una estación de control en una cocina industrial de noche"
 
 navegacion:
   - { texto: "Industrias",   ancla: "industrias" }

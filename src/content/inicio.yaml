@@ -8,6 +8,8 @@
 seo:
   titulo: "DEMETER Pest Management · Control de plagas en Santiago"
   descripcion: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso. Control de plagas para casas, empresas y comunidades en Santiago, con autorización SEREMI."
+  imagen: "/og/inicio.jpg"
+  imagenAlt: "Haz de luz de una linterna sobre el zócalo de una casa en penumbra"
 
 heroe:
   etiqueta: "Control de plagas · Santiago"
