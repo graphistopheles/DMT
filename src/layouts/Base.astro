@@ -8,6 +8,8 @@ import Arrow from '../components/Arrow.astro';
 import { sitio, D, negocio, ENDPOINT } from '../lib/content';
 import { fill, rich, link, telHref, mailHref, waHref, isExternal } from '../lib/rich';
 import { safeJson } from '../lib/geo';
+import { Image } from 'astro:assets';
+import { heroImg } from '../lib/img';
 import { HEAD_SCRIPT, ARRIVE_SCRIPT } from '../lib/inline-scripts.mjs';
 
 type Page = 'index' | 'hogar' | 'empresas' | 'privacidad';
@@ -26,6 +28,8 @@ interface Props {
 const { page, seo, nav, cta, plan = false, data = {}, footer = {}, mbar, noindex = false } = Astro.props;
 const s = sitio;
 const isSeg = page === 'hogar' || page === 'empresas';
+/* fondo del footer: la foto del héroe de la página, muy difuminada */
+const ftrImg = heroImg(page === 'index' ? 'inicio' : page);
 const title = fill(seo.titulo);
 const description = fill(seo.descripcion);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -171,6 +175,7 @@ const clientData = {
 
 <footer class="ftr" id="footer">
   <canvas class="satin" data-satin="deep" aria-hidden="true"></canvas>
+  {ftrImg && <Image src={ftrImg} alt="" class="ftr__photo" width={640} loading="lazy" decoding="async" aria-hidden="true" />}
   <div class="wrap ftr__in">
     <div class="ftr__top">
       <div class="ftr__claim">
@@ -195,27 +200,31 @@ const clientData = {
           </>}
         </div>
       </div>
-      <div class="ftr__col">
-        <p class="label">{s.pie.contacto}</p>
-        <ul>
-          <li><span>{s.pie.telefono}</span><a href={telHref()} data-call="footer">{D.telefono}</a></li>
-          <li><span>{s.pie.whatsapp}</span><a href={waHref(page === 'empresas' ? 'empresas' : 'hogar')} data-wa-mode target="_blank" rel="noopener noreferrer">+{D.whatsapp}</a></li>
-          <li><span>{s.pie.correo}</span><a href={mailHref()}>{D.correo}</a></li>
-          <li><span>{s.pie.horario}</span>{D.horario}</li>
-          <li class="ftr__hl"><span>{s.pie.contratos}</span>{s.pie.contratosValor}</li>
-          {L.google && <li><a href={L.google} target="_blank" rel="noopener noreferrer">{s.pie.resena}</a></li>}
-        </ul>
-      </div>
-      <div class="ftr__col">
-        <p class="label">{s.pie.sitio}</p>
-        <ul>
-          <li><a href="/hogar/" data-nav>{s.pie.paraCasa}</a></li>
-          <li><a href="/empresas/" data-nav>{s.pie.paraEmpresas}</a></li>
-          {L.portal && <li><a href={L.portal} {...ext(L.portal)}>{s.cabecera.portal}</a></li>}
-          {L.trabaja && <li><a href={L.trabaja} {...ext(L.trabaja)}>{s.pie.trabaja}</a></li>}
-          {L.privacidad && <li><a href={L.privacidad} {...ext(L.privacidad)}>{s.pie.privacidad}</a></li>}
-          {L.terminos && <li><a href={L.terminos} {...ext(L.terminos)}>{s.pie.terminos}</a></li>}
-        </ul>
+      <div class="ftr__right">
+        <div class="ftr__sub">
+          <p class="label">{s.pie.contacto}</p>
+          <div class="ftr__acts">
+            <a class="ftr__act" href={telHref()} data-call="footer"><span class="ftr__ic"><Icon id="i-phone" /></span><span><small>{s.pie.telefono}</small>{D.telefono}</span><Icon id="i-arrow" class="ftr__go" /></a>
+            <a class="ftr__act" href={waHref(page === 'empresas' ? 'empresas' : 'hogar')} data-wa-mode target="_blank" rel="noopener noreferrer"><span class="ftr__ic"><Icon id="i-wa" /></span><span><small>{s.pie.whatsapp}</small>+{D.whatsapp}</span><Icon id="i-arrow" class="ftr__go" /></a>
+          </div>
+        </div>
+        <nav class="ftr__sub" aria-label={s.pie.sitio}>
+          <p class="label">{s.pie.sitio}</p>
+          <ul class="ftr__links">
+            <li><a href="/hogar/" data-nav>{s.pie.paraCasa}<Icon id="i-arrow" class="ftr__go" /></a></li>
+            <li><a href="/empresas/" data-nav>{s.pie.paraEmpresas}<Icon id="i-arrow" class="ftr__go" /></a></li>
+            {L.portal && <li><a href={L.portal} {...ext(L.portal)}>{s.cabecera.portal}<Icon id="i-arrow" class="ftr__go" /></a></li>}
+            {L.trabaja && <li><a href={L.trabaja} {...ext(L.trabaja)}>{s.pie.trabaja}<Icon id="i-arrow" class="ftr__go" /></a></li>}
+            {L.privacidad && <li><a href={L.privacidad} {...ext(L.privacidad)}>{s.pie.privacidad}<Icon id="i-arrow" class="ftr__go" /></a></li>}
+            {L.terminos && <li><a href={L.terminos} {...ext(L.terminos)}>{s.pie.terminos}<Icon id="i-arrow" class="ftr__go" /></a></li>}
+          </ul>
+        </nav>
+        <dl class="ftr__facts">
+          <div><dt>{s.pie.correo}</dt><dd><a href={mailHref()}>{D.correo}</a></dd></div>
+          <div><dt>{s.pie.horario}</dt><dd>{D.horario}</dd></div>
+          <div class="ftr__hl"><dt>{s.pie.contratos}</dt><dd>{s.pie.contratosValor}</dd></div>
+        </dl>
+        {L.google && <a class="ftr__review" href={L.google} target="_blank" rel="noopener noreferrer">{s.pie.resena}</a>}
       </div>
     </div>
     <div class="ftr__legal">

@@ -126,6 +126,7 @@ body::after{content:""; position:fixed; inset:-50%; z-index:var(--z-cursor); poi
 .ibtn:hover{background:var(--tan)}
 .ibtn:active{transform:scale(.94)}
 .ibtn svg{width:19px; height:19px}
+.hdr__act a.ibtn svg{width:25px; height:25px} /* teléfono y WhatsApp de la cabecera: +30 % */
 
 /* ---------- glass ---------- */
 .glass{background:color-mix(in srgb, var(--white) 70%, transparent); -webkit-backdrop-filter:blur(20px) saturate(1.5); backdrop-filter:blur(20px) saturate(1.5);
@@ -262,8 +263,8 @@ html.is-arriving .curtain{clip-path:inset(0 0 0 0); animation:curtainSafety .01s
 .lens__stage{position:relative; aspect-ratio:600/480; border-radius:var(--r-md); overflow:hidden; cursor:none; touch-action:pan-y pinch-zoom;
   background:linear-gradient(rgba(42,55,35,.06) 1px, transparent 1px) 0 0/20px 20px, linear-gradient(90deg, rgba(42,55,35,.06) 1px, transparent 1px) 0 0/20px 20px, var(--white)}
 .lens__base, .lens__hidden{position:absolute; inset:0; width:100%; height:100%}
-.lens__base{color:var(--sage)}
-.lens__base use{stroke:var(--sage)}
+.lens__base{color:var(--fern)}
+.lens__base use{stroke:var(--fern)}
 .lens__base .pl-wall{stroke-width:6}
 .lens__base{--wall:6}
 .lens__stage .pl-wall{stroke-width:5}
@@ -325,9 +326,9 @@ html.is-arriving .curtain{clip-path:inset(0 0 0 0); animation:curtainSafety .01s
 .door__n{font-size:13px; font-weight:700; letter-spacing:.1em; opacity:.6; font-variant-numeric:tabular-nums}
 .door__vis{position:relative; flex:1 1 auto; min-height:200px; border-radius:var(--r-lg); overflow:hidden}
 .door--home .door__vis{background:var(--white)}
-.door__plan{position:absolute; inset:8% 6%; width:88%; height:84%; color:var(--sage); transition:transform 1.2s var(--ease)}
-.door__plan use{stroke:var(--sage)}
-.door__plan .pl-wall{stroke-width:6} .door__plan .pl-thin{stroke-width:1.4}
+.door__plan{position:absolute; inset:8% 6%; width:88%; height:84%; color:var(--fern); transition:transform 1.2s var(--ease)}
+.door__plan use{stroke:var(--fern)}
+.door__plan .pl-wall{stroke-width:6} .door__plan .pl-thin{stroke-width:2}
 .door:hover .door__plan{transform:scale(1.05)}
 .door__ping{position:absolute; width:14px; height:14px; margin:-7px; border-radius:50%; background:var(--copper); box-shadow:0 0 0 0 rgba(168,116,74,.6); animation:ping2 2.4s infinite}
 .door__ping:nth-of-type(3){animation-delay:1.1s}
@@ -441,8 +442,15 @@ html.is-arriving .curtain{clip-path:inset(0 0 0 0); animation:curtainSafety .01s
 .tile .h3{margin-top:auto}
 .tile p{color:var(--muted)}
 .tile__n{position:absolute; top:24px; right:26px; font-size:12px; font-weight:700; letter-spacing:.16em; opacity:.6; font-variant-numeric:tabular-nums}
-.tile__ic{display:grid; place-items:center; width:56px; height:56px; border-radius:16px; background:var(--white); color:var(--forest)}
-.tile__ic svg{width:27px; height:27px}
+.tile__ic{display:grid; place-items:center; width:73px; height:73px; border-radius:21px; background:var(--white); color:var(--forest)}
+.tile__ic svg{width:35px; height:35px}
+/* móvil (una columna): alto automático, ícono pegado al texto (17 px) e íconos un 30 % más grandes */
+@media (max-width:639px){
+  .tile{min-height:auto}
+  .tile .h3{margin-top:5px}
+  .tile__ic{width:95px; height:95px; border-radius:27px}
+  .tile__ic svg{width:46px; height:46px}
+}
 .tile--sage{background:var(--sage)} .tile--sage p{color:#383b31}
 .tile--forest{background:var(--forest)} .tile--forest p{color:var(--muted-dk)} .tile--forest .tile__ic{background:var(--moss); color:var(--tan)}
 .tile--paper{background:var(--paper)}
@@ -617,6 +625,34 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 input[type=file].inp{padding:10px 12px; font-size:14.5px}
 input[type=file].inp::file-selector-button{border:0; border-radius:999px; background:var(--forest); color:var(--bone); padding:9px 16px; margin-right:12px; font-weight:600; cursor:pointer}
 .inp[aria-invalid="true"]{background:#fbefe9; box-shadow:inset 0 0 0 2px var(--danger)}
+/* Buscador de comuna (src/scripts/combo.js): campo de texto + lista filtrable; el <select> queda oculto como fuente del valor */
+.combo{position:relative}
+.combo__native{position:absolute!important; inset:auto auto 0 0; width:1px!important; height:1px!important; min-height:0!important; padding:0!important; opacity:0; pointer-events:none; overflow:hidden; clip-path:inset(50%)}
+.combo__inp{padding-right:88px; text-overflow:ellipsis; scroll-margin-top:150px} /* en móvil se detiene bajo la cabecera, con la pregunta visible */
+.combo.is-open .combo__inp{border-radius:14px 14px 0 0; background:#fff; box-shadow:inset 0 0 0 2px var(--forest)}
+.combo__tog, .combo__clear{position:absolute; top:4px; display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:12px; background:none; color:var(--forest); cursor:pointer}
+.combo__tog{right:4px} .combo__clear{right:44px; color:var(--muted)}
+.combo__chev{width:16px; height:16px; background:currentColor; transition:transform .3s var(--ease); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+.combo__clear svg{width:16px; height:16px}
+.combo.is-open .combo__chev{transform:rotate(180deg)}
+.combo__tog:hover, .combo__clear:hover{background:rgba(42,55,35,.07)}
+.combo__clear[hidden]{display:none}
+.combo__list{position:fixed; z-index:58; left:0; top:0; box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:6px; background:#fff; border-radius:0 0 16px 16px; box-shadow:inset 0 0 0 2px var(--forest), 0 24px 48px -18px rgba(12,10,8,.35); scroll-padding-top:34px}
+.combo__list[hidden]{display:none}
+.combo__g[hidden]{display:none}
+.combo__grp{position:sticky; top:-6px; z-index:1; padding:10px 12px 6px; background:#fff; font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--copper-dk)}
+.combo__opt{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; padding:10px 12px; border-radius:10px; color:var(--ink); font-size:16px; line-height:1.25; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.combo__opt[hidden]{display:none}
+.combo__opt.is-active{background:var(--bone)}
+.combo__opt[aria-selected="true"]{font-weight:600}
+.combo__opt[aria-selected="true"]::after{content:""; flex:none; width:16px; height:16px; background:var(--forest); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+.combo__opt mark{background:none; color:inherit; font-weight:700; text-decoration:underline; text-decoration-color:var(--tan); text-decoration-thickness:3px; text-underline-offset:3px}
+.combo__tag{flex:none; padding:3px 8px; border-radius:999px; background:#eef0e6; color:var(--fern); font-size:11.5px; font-weight:600}
+.combo__list:not(.is-search) .combo__tag{display:none}
+.combo__opt--out{margin-top:4px; border-top:1px solid rgba(12,10,8,.08); border-radius:0 0 10px 10px; color:var(--copper-dk); font-weight:600}
+.combo__empty{padding:12px; font-size:14.5px; color:var(--muted); line-height:1.45}
+.combo__empty[hidden]{display:none}
+.card-form--dk .combo.is-open .combo__inp{background:#fff}
 .prefix{display:flex}
 .prefix > span{display:grid; place-items:center; padding:0 14px; border-radius:14px 0 0 14px; background:var(--sage); color:var(--ink); font-weight:600; font-size:14.5px; box-shadow:inset 0 0 0 1.5px #868a76}
 .prefix .inp{border-radius:0 14px 14px 0}
@@ -679,23 +715,53 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
 .marquee__track i{display:inline-block; width:.16em; height:.16em; background:var(--copper); transform:rotate(45deg)}
 .ftr{position:relative; overflow:hidden; background:var(--deep); color:var(--bone); border-radius:var(--r-xl) var(--r-xl) 0 0}
 .ftr__in{position:relative; z-index:1; padding-top:clamp(72px,9vw,128px); padding-bottom:28px}
-.ftr__top{display:grid; gap:48px}
-@media (min-width:1024px){ .ftr__top{grid-template-columns:1.5fr 1fr 1fr; gap:56px} }
-.ftr__claim{display:grid; gap:22px; justify-items:start}
-.ftr__brand{display:inline-flex; align-items:center; gap:14px; color:var(--bone)}
-.ftr__iso{width:38px; height:46px; color:var(--tan)}
-.ftr__word{width:146px; height:auto; aspect-ratio:343/113}
-.ftr__claim .h2{max-width:13ch}
-.ftr__tag{font-style:italic; color:var(--muted-dk); font-size:1.1rem}
-.ftr__cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
-.ftr__col{display:grid; gap:18px; align-content:start}
-.ftr__col ul{display:grid; gap:10px}
-.ftr__col li{display:grid; gap:2px}
-.ftr__col li > span:first-child{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-dk); font-weight:600}
-.ftr__col a{display:inline-flex; align-items:center; min-height:44px; transition:color .3s} .ftr__col a:hover{color:var(--tan)}
-.ftr__hl{color:var(--tan)}
-.ftr__legal{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; margin-top:clamp(56px,7vw,96px); padding-top:22px; border-top:1px solid rgba(232,229,221,.12); font-size:13.5px; color:var(--muted-dk)}
-.ftr__top-link{display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--bone); font-weight:600}
+.ftr__top{display:grid; gap:56px}
+@media (min-width:1024px){ .ftr__top{grid-template-columns:1fr 1.45fr; gap:clamp(56px,6vw,96px)} }
+/* columna izquierda: marca, titular, lema y botones */
+.ftr__claim{display:flex; flex-direction:column; align-items:flex-start}
+.ftr__brand{display:inline-flex; align-items:center; gap:15px; color:var(--bone); margin-bottom:clamp(28px,3vw,40px)}
+.ftr__iso{width:42px; height:51px; color:var(--tan)}
+.ftr__word{width:161px; height:auto; aspect-ratio:343/113}
+/* el titular siempre en dos líneas: el tamaño se ajusta al ancho de la columna (unidades de contenedor) */
+.ftr__claim{container-type:inline-size}
+.ftr__claim .h2{max-width:11em; font-size:min(var(--fs-h2), 10cqi); text-wrap:balance}
+.ftr__tag{font-style:italic; color:var(--muted-dk); font-size:clamp(1.2rem, 1.6vw, 1.4rem); margin-top:16px}
+.ftr__cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(28px,3vw,36px)}
+@media (max-width:767px){ .ftr__cta{width:100%} .ftr__cta .btn{width:100%; justify-content:space-between} }
+/* fondo: foto del héroe de la página, muy difuminada, entre el satén y el contenido */
+.ftr__photo{position:absolute; inset:-12%; width:124%; height:124%; object-fit:cover; filter:blur(36px) saturate(.9); opacity:.42; pointer-events:none}
+.ftr::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(21,29,16,.25), rgba(21,29,16,.7) 70%, rgba(21,29,16,.9))}
+/* columna derecha: contacto y sitio con el mismo alto; debajo, los datos en tres columnas */
+.ftr__right{display:grid; gap:40px}
+@media (min-width:768px){ .ftr__right{grid-template-columns:1fr 1fr; gap:36px clamp(32px,4vw,56px)} }
+.ftr__sub{display:grid; grid-template-rows:auto 1fr; gap:14px}
+.ftr__acts, .ftr__links{display:grid; grid-auto-rows:1fr; border-top:1px solid rgba(232,229,221,.14)}
+.ftr__act{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid rgba(232,229,221,.14); font-size:clamp(1.2rem, 1.6vw, 1.4rem); letter-spacing:-.02em; transition:color .3s}
+.ftr__act small{display:block; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-dk); font-weight:700; margin-bottom:2px}
+.ftr__ic{display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:rgba(232,229,221,.08); border:1px solid rgba(232,229,221,.16); color:var(--tan); transition:background .3s, color .3s}
+.ftr__ic svg{width:20px; height:20px}
+.ftr__go{width:18px; height:18px; flex:none; opacity:.6; transition:transform .4s var(--ease), opacity .3s}
+.ftr__act:hover{color:var(--tan)} .ftr__act:hover .ftr__ic{background:var(--tan); color:var(--ink)} .ftr__act:hover .ftr__go{transform:translateX(4px); opacity:1}
+.ftr__links a{display:flex; align-items:center; justify-content:space-between; gap:12px; height:100%; min-height:56px; border-bottom:1px solid rgba(232,229,221,.14); font-size:13.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; transition:color .3s, padding .4s var(--ease)}
+.ftr__links a:hover{color:var(--tan); padding-left:6px} .ftr__links a:hover .ftr__go{transform:translateX(4px); opacity:1}
+.ftr__facts{display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; margin:0}
+.ftr__facts > div:first-child{grid-column:1 / -1}
+@media (min-width:768px){ .ftr__facts{grid-column:1 / -1; grid-template-columns:repeat(3, 1fr)} .ftr__facts > div:first-child{grid-column:auto} }
+.ftr__facts dt{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-dk); font-weight:700}
+.ftr__facts dd{margin:6px 0 0; font-size:15.5px; overflow-wrap:anywhere}
+.ftr__facts a{transition:color .3s} .ftr__facts a:hover{color:var(--tan)}
+/* desktop: las dos columnas miden lo mismo; los botones y la fila de datos se apoyan en la misma línea inferior */
+@media (min-width:1024px){
+  .ftr__cta{margin-top:auto; padding-top:clamp(28px,3vw,36px)}
+  .ftr__right{grid-template-rows:auto 1fr}
+  .ftr__facts{align-self:end}
+}
+.ftr__hl dd{color:var(--tan); font-weight:600}
+.ftr__review{font-size:14px; text-decoration:underline; text-underline-offset:3px}
+.ftr__legal{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-top:clamp(56px,7vw,96px); padding-top:22px; border-top:1px solid rgba(232,229,221,.12); font-size:13.5px; color:var(--muted-dk)}
+/* botón Arriba: contorno con el mismo filete que la línea de arriba */
+.ftr__top-link{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:1px solid rgba(232,229,221,.24); border-radius:999px; color:var(--bone); font-weight:600; transition:border-color .3s, color .3s}
+.ftr__top-link:hover{border-color:var(--tan); color:var(--tan)}
 .ftr__top-link svg{transform:rotate(-90deg)}
 
 /* ---------- barra móvil ---------- */
@@ -988,6 +1054,16 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
 @keyframes scanbeam{0%{transform:translateX(-2%); opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(102%); opacity:0}}
 @keyframes scanping{0%{opacity:0; box-shadow:0 0 0 0 rgba(168,116,74,.7)}4%{opacity:1}30%{opacity:1; box-shadow:0 0 0 22px rgba(168,116,74,0)}55%,100%{opacity:0}}
 @media (max-width:1099px){ .scan{display:none} }
+/* Con el escáner visible, todo queda a escuadra: el borde derecho del plano coincide con el de la columna de contenido
+   (botones de la cabecera y "Para mi empresa…"), y el titular se achica lo necesario para que "cargo de las plagas."
+   (≈ 7,1 em) termine 40 px antes del borde izquierdo del plano. --inset = margen lateral real de .wrap. */
+@media (min-width:1100px){
+  /* el dibujo deja ~34/600 de margen interno a cada lado del viewBox: se compensa para que las líneas visibles
+     (no la caja) toquen la línea de los botones; --scan-v es el ancho visible del dibujo */
+  .hero--router{--inset:max(var(--gutter), (100vw - 1480px) / 2 + var(--gutter)); --scan-w:min(40vw, 600px); --scan-pad:calc(var(--scan-w) * 34 / 600); --scan-v:calc(var(--scan-w) - 2 * var(--scan-pad))}
+  .scan{right:calc(var(--inset) - var(--scan-pad)); width:var(--scan-w)}
+  .hero--router .display{font-size:min(var(--fs-display), calc((100vw - 2 * var(--inset) - var(--scan-v) - 40px) / 7.1))}
+}
 @media (prefers-reduced-motion:reduce){ .scan__beam, .scan__ping{display:none} .scan__lit{-webkit-mask-image:none; mask-image:none; opacity:.25} }
 
 /* ---------- método Hogar: pasos conectados ---------- */
@@ -1067,7 +1143,17 @@ html.js .loader{animation:loaderSafety .01s 6s forwards}
    En móvil no aporta: solo satén. */
 .hero__photo--inicio{opacity:.8}
 .hero--router .hero__veil{background:linear-gradient(90deg, rgba(12,10,8,.72) 0%, rgba(12,10,8,.45) 40%, rgba(12,10,8,.1) 70%), linear-gradient(180deg, rgba(12,10,8,.35), transparent 30%), linear-gradient(0deg, rgba(12,10,8,.5), transparent 35%)}
-@media (max-width:767px){ .hero__photo--inicio{display:none} }
+/* En móvil el texto queda abajo y la mitad superior estaba vacía: la foto/video ocupa esa franja y se funde hacia el texto */
+@media (max-width:767px){
+  .hero__photo--inicio{height:60%; object-position:44% 50%; opacity:.9; -webkit-mask-image:linear-gradient(180deg, #000 55%, transparent); mask-image:linear-gradient(180deg, #000 55%, transparent)}
+  .hero--router .hero__veil{background:linear-gradient(180deg, rgba(12,10,8,.4), transparent 22%)}
+}
+/* Textos cortos del héroe en móvil (campo bajadaMovil del YAML); los puntos y la nota se repiten más abajo */
+.t-mob{display:none}
+@media (max-width:767px){
+  .t-desk{display:none} .t-mob{display:inline}
+  .hero-biz__copy .ticks, .hero-biz__copy .micro, .hero-home__copy .ticks, .hero-home__copy .micro{display:none}
+}
 /* Empresas: velo lateral para que la bajada y el gris del titular se lean sobre las estanterías */
 .hero__photo--biz{opacity:.9}
 .hero--biz .hero__veil{background:linear-gradient(90deg, rgba(12,10,8,.85) 0%, rgba(12,10,8,.7) 40%, rgba(12,10,8,.35) 52%, rgba(12,10,8,0) 68%), linear-gradient(180deg, rgba(12,10,8,.35), transparent 30%)}
@@ -1077,10 +1163,13 @@ html.js .loader{animation:loaderSafety .01s 6s forwards}
   .hero--biz .hero__veil{background:linear-gradient(180deg, rgba(12,10,8,.55), rgba(12,10,8,.78) 45%, rgba(12,10,8,.6))}
 }
 /* Hogar: cocina luminosa de fondo; velo hueso a la izquierda para el texto oscuro (el plano de la derecha es opaco).
-   En móvil se ve solo el fondo claro de siempre. */
+   Bajo 1080 px el héroe pasa a una columna y el texto ocupa todo el ancho: ahí va sin fondo, solo el claro de siempre. */
 .hero-home{position:relative; z-index:1}
-.hero__veil--home{background:linear-gradient(90deg, rgba(232,229,221,.96) 0%, rgba(232,229,221,.9) 44%, rgba(232,229,221,.45) 62%, rgba(232,229,221,.25) 100%), linear-gradient(180deg, rgba(232,229,221,.6), transparent 22%)}
-@media (max-width:767px){ .hero__photo--home, .hero__veil--home{display:none} }
+.hero__veil--home{background:linear-gradient(90deg, rgba(232,229,221,.96) 0%, rgba(232,229,221,.9) 44%, rgba(232,229,221,.3) 58%, rgba(232,229,221,0) 72%), linear-gradient(180deg, rgba(232,229,221,.6), transparent 18%)}
+/* Pie del plano sobre el video: pastillas claras para que la pista y "Pausar recorrido" se lean */
+.hero--home .lens__hint, .hero--home .lens__pause{background:rgba(243,241,235,.92); color:var(--forest); font-weight:600; border-radius:999px; box-shadow:0 6px 18px -10px rgba(12,10,8,.35)}
+.hero--home .lens__hint{padding:10px 16px}
+@media (max-width:1079px){ .hero__photo--home, .hero__veil--home{display:none} }
 .hero__video{display:none}
 .hero__video.is-on{display:block}
 /* Láminas de plagas y ficha */

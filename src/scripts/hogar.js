@@ -3,6 +3,7 @@ import {
   DATA, $, $$, reduced, fine, fmt, h, icon, go, openModal, closeModal, onReady, setErr, announce,
   toast, submitLead, celOk, mailOk, MSG, fileErr, ctx, gsap, ScrollTrigger, isImageFile
 } from './core.js';
+import { initComunas } from './combo.js';
 
 const Q = DATA.q || {};
 const state = { plan: null };
@@ -228,6 +229,12 @@ wiz.addEventListener('change', (e) => {
     if (t.checked) $$('input[name="plaga"]', wiz).forEach((o) => { if (o !== t && (t.value === ns || o.value === ns)) o.checked = false; });
   }
   if (t.id === 'wComuna') checkComuna();
+});
+/* buscador de comuna: al volver a escribir sobre una comuna elegida, se ocultan los avisos de la anterior */
+initComunas(document);
+wiz.addEventListener('input', (e) => {
+  if (e.target.id !== 'wComuna') return;
+  $('#comunaOk').hidden = true; $('#outWrap').hidden = true; $('#e2').hidden = true;
 });
 function checkComuna() {
   const sel = $('#wComuna'), opt = sel.selectedOptions[0], v = sel.value;

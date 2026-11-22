@@ -8,7 +8,9 @@ const rest = apps.comunas.filter((x) => !x.mismoDia).map((x) => x.nombre)
   .concat(apps.comunasResto)
   .sort((a, b) => a.localeCompare(b, 'es'));
 ---
-<select class="inp" id={id} name={id} aria-describedby={describedby} data-comunas>
+<select class="inp" id={id} name={id} aria-describedby={describedby} data-comunas
+  data-placeholder={c.selectorBuscar} data-vacio={withOut ? c.selectorSinResultados : c.selectorSinResultados.split(". ")[0] + "."}
+  data-cuenta={c.selectorCuenta} data-mostrar={c.selectorMostrar} data-borrar={c.selectorBorrar}>
   <option value="">{c.selectorVacio}</option>
   <optgroup label={c.selectorMismoDia}>{today.map((n) => <option data-today>{n}</option>)}</optgroup>
   <optgroup label={c.selectorResto}>{rest.map((n) => <option>{n}</option>)}</optgroup>

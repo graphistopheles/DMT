@@ -26,6 +26,8 @@ heroe:
   titulo: "Sin plagas en casa."
   tituloGris: "Pensado para familias con niños y mascotas."
   bajada: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso. Con autorización SEREMI y productos registrados en el ISP."
+  # Versión corta del héroe en móvil (bajo 768 px). Ahí se ocultan los puntos y la nota.
+  bajadaMovil: "Encontramos por dónde entran y cerramos el paso, con productos de baja toxicidad."
   puntos:
     - "Productos registrados en el ISP, de baja toxicidad"
     - "De vuelta a tu rutina en {reingresoHoras} horas"

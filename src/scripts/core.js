@@ -647,11 +647,11 @@ export async function submitLead(o) {
    Arranque: se ejecuta cuando todos los módulos de la página ya registraron su comportamiento
    ======================================================== */
 let started = false;
-/* Video del héroe: solo en escritorio, sin movimiento reducido y sin ahorro de datos.
+/* Video del héroe: desde el ancho de data-min (1100 px por defecto), sin movimiento reducido y sin ahorro de datos.
    La imagen del héroe queda debajo, así que si el video no carga no se nota. */
 function heroVideo() {
   const v = $('[data-hero-video]');
-  if (!v || reduced || !matchMedia('(min-width: 1100px)').matches || navigator.connection?.saveData) return;
+  if (!v || reduced || !matchMedia(`(min-width: ${v.dataset.min || 1100}px)`).matches || navigator.connection?.saveData) return;
   v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
   v.play().catch(() => {});
 }

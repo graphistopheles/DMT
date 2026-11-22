@@ -26,6 +26,8 @@ heroe:
   titulo: "Tu carpeta sanitaria al día."
   tituloGris: "Tu operación, sin pausas."
   bajada: "Control de plagas con método, certificados válidos ante la SEREMI y reportes listos para fiscalizaciones y auditorías. Trabajamos cuando tu operación descansa."
+  # Versión corta del héroe en móvil (bajo 768 px). Ahí se ocultan los puntos y la nota.
+  bajadaMovil: "Certificados SEREMI y reportes listos para auditoría. Trabajamos de noche, sin parar tu operación."
   puntos:
     - "Certificados válidos ante la SEREMI y para fiscalizaciones DS 594"
     - "Reportes digitales listos para auditoría"

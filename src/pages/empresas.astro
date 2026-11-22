@@ -59,7 +59,7 @@ const data = {
       <div class="hero-biz__copy">
         <p class="label" data-hero>{c.heroe.etiqueta}</p>
         <Title tag="h1" class="h1" id="h1" split="hero" t={c.heroe.titulo} g={c.heroe.tituloGris} />
-        <p class="lead" data-hero>{fill(c.heroe.bajada)}</p>
+        <p class="lead" data-hero>{c.heroe.bajadaMovil ? <><span class="t-desk">{fill(c.heroe.bajada)}</span><span class="t-mob">{fill(c.heroe.bajadaMovil)}</span></> : fill(c.heroe.bajada)}</p>
         <ul class="ticks" data-hero>{c.heroe.puntos.map((t: string) => <li>{fill(t)}</li>)}</ul>
         <div class="hero__ctas" data-hero>
           <a href="#evaluacion" class="btn btn--tan" data-magnetic>{c.heroe.cta}<Arrow /></a>

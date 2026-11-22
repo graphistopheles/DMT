@@ -67,7 +67,7 @@ pie:
   privacidad: "Política de privacidad"
   terminos: "Términos del servicio"
   legal: "{razonSocial} · RUT {rut} · Resolución Sanitaria SEREMI RM N.º {resolucionSeremi} · {direccion}"
-  volverArriba: "Volver arriba"
+  volverArriba: "Arriba"
 
 barraMovil:
   aria: "Contacto rápido"
@@ -100,6 +100,12 @@ cobertura:
   selectorResto: "Resto del Gran Santiago"
   selectorFuera: "Fuera del Gran Santiago"
   selectorFueraOpcion: "Mi comuna está fuera del Gran Santiago"
+  # Buscador de comuna (se escribe parte del nombre; tildes y mayúsculas dan igual)
+  selectorBuscar: "Escribe o elige tu comuna"
+  selectorSinResultados: "No encontramos esa comuna. Revisa cómo se escribe o elige la opción de abajo."
+  selectorCuenta: "{n} comunas encontradas"
+  selectorMostrar: "Mostrar comunas"
+  selectorBorrar: "Borrar comuna"
 
 equipo:
   credencial: "Credencial SEREMI vigente"

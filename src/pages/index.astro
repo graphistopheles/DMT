@@ -18,7 +18,7 @@ const ph = c.puertas.hogar, pe = c.puertas.empresas;
     <canvas class="satin" data-satin="hero" aria-hidden="true"></canvas>
     {hero && <Image src={hero} alt="" class="hero__photo hero__photo--inicio" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
     {video && (
-      <video class="hero__photo hero__photo--inicio hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
+      <video class="hero__photo hero__photo--inicio hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-min="0">
         <source src={video.webm} type="video/webm" />
         <source src={video.mp4} type="video/mp4" />
       </video>
@@ -34,7 +34,7 @@ const ph = c.puertas.hogar, pe = c.puertas.empresas;
       <p class="label" data-hero>{c.heroe.etiqueta}</p>
       <h1 class="display" id="h1" data-split="hero">{fill(c.heroe.titulo)}</h1>
       <div class="hero__foot">
-        <p class="lead" data-hero>{fill(c.heroe.bajada)}</p>
+        <p class="lead" data-hero>{c.heroe.bajadaMovil ? <><span class="t-desk">{fill(c.heroe.bajada)}</span><span class="t-mob">{fill(c.heroe.bajadaMovil)}</span></> : fill(c.heroe.bajada)}</p>
         <div class="hero__ctas" data-hero>
           <a href="/hogar/" data-nav class="btn btn--tan" data-magnetic>{c.heroe.ctaCasa}<Arrow /></a>
           <a href="/empresas/" data-nav class="btn btn--light" data-magnetic>{c.heroe.ctaEmpresa}<Arrow /></a>

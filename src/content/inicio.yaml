@@ -15,6 +15,8 @@ heroe:
   etiqueta: "Control de plagas · Santiago"
   titulo: "Nos hacemos cargo de las plagas."
   bajada: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso. En tu casa o en tu empresa, con autorización SEREMI y productos registrados en el ISP."
+  # Versión corta del héroe en móvil (bajo 768 px).
+  bajadaMovil: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso."
   ctaCasa: "Para mi casa"
   ctaEmpresa: "Para mi empresa o comunidad"
   pista: "Cómo trabajamos"
