@@ -68,3 +68,12 @@ Gasto acumulado (estimado): **US$ 4,15**
   Prompts: A2b cambia el proceso por el resultado (sin personas, químicos ni equipo); D2b pide aplicador de pistola, nitrilo negro y señales de "fuera de horario", sin jeringa.
 
   Gasto acumulado (estimado): **US$ 4,39**. Las bases anteriores de A2 y D2 siguen en assets-src/fal/A2.png y D2.png.
+
+## Héroe de Hogar con video (22-11-2026, rama ajustes-heroes-metodo)
+
+| ID | intento | endpoint | request_id | seed | costo US$ | resultado |
+|---|---|---|---|---|---:|---|
+| V3 | 1 | alibaba/wan-3.0-prime/image-to-video (1080p, 16:9, 8 s, sin audio, base A2b) | 01a204f4-c3be-72d2-b54e-56dca72845e1 | 1905828404 | 0,36 | APROBADO: cámara fija, el perro respira, la luz y las plantas se mueven apenas (assets-src/fal/V3.mp4 → src/assets/video/hogar.mp4 + .webm, bucle con fundido de 1 s como V1) |
+
+- La imagen del héroe es A2b a 2560 px (`src/assets/img/heroes/hogar.jpg`), debajo del video; velo hueso a la izquierda; oculta en móvil.
+- Gasto acumulado (estimado): **US$ 4,75**.

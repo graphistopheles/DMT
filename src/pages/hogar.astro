@@ -12,9 +12,10 @@ import { apps, paginas, sitio, ENDPOINT } from '../lib/content';
 import { fill, rich, link, telHref, waHref } from '../lib/rich';
 import { wheelSvg, artSvg } from '../lib/geo';
 import { Image } from 'astro:assets';
-import { img } from '../lib/img';
+import { img, heroImg, heroVideo } from '../lib/img';
 
 const c = paginas.hogar;
+const hero = heroImg('hogar'), video = heroVideo('hogar');
 const q = c.cotizador;
 const u = c.urgencia;
 const hasTeam = apps.equipo.length > 0;
@@ -43,6 +44,14 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
 ---
 <Base page="hogar" seo={c.seo} nav={c.navegacion} cta={c.cta} plan data={data} footer={c.pie} mbar={c.barraMovil}>
   <section class="hero hero--home" id="inicio" aria-labelledby="h1">
+    {hero && <Image src={hero} alt="" class="hero__photo hero__photo--home" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    {video && (
+      <video class="hero__photo hero__photo--home hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
+        <source src={video.webm} type="video/webm" />
+        <source src={video.mp4} type="video/mp4" />
+      </video>
+    )}
+    {hero && <div class="hero__veil hero__veil--home" aria-hidden="true"></div>}
     <div class="wrap hero-home">
       <div class="hero-home__copy">
         <p class="label" data-hero>{c.heroe.etiqueta}</p>

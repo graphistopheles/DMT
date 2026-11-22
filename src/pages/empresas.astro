@@ -124,7 +124,7 @@ const data = {
     <div class="hsteps__vp">
       <ol class="hsteps__track" data-htrack>
         {c.metodo.pasos.map((p: Paso, i: number) => (
-          <li class="hstep">{p.imagen && <Image src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 24vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
+          <li class="hstep">{p.imagen && <Image src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
         ))}
       </ol>
     </div>
