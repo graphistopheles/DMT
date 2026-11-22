@@ -1,0 +1,37 @@
+# =====================================================================
+#  POLÍTICA DE PRIVACIDAD (/privacidad/)
+#  BORRADOR: revisar con asesoría legal antes de publicar.
+#  Formato: {dato} en cualquier texto. **negrita** y [enlace](/ruta/) solo en
+#  párrafos largos (respuestas, avisos, textos legales); en titulares y botones se quitan.
+#  Cada bloque de "secciones" puede tener "parrafos" y/o "lista".
+# =====================================================================
+
+seo:
+  titulo: "Política de privacidad · DEMETER Pest Management"
+  descripcion: "Cómo tratamos los datos que nos entregas al cotizar o solicitar una evaluación técnica."
+
+etiqueta: "Política de privacidad"
+titulo: "Tus datos, solo para lo que nos pediste."
+bajada: "Esta política explica qué datos recibimos cuando cotizas, pides una llamada o solicitas una evaluación técnica, para qué los usamos y cómo puedes ejercer tus derechos según la Ley 19.628 sobre protección de la vida privada y, desde su entrada en vigencia, la Ley 21.719 de protección de datos personales."
+
+secciones:
+  - titulo: "Quién es responsable"
+    parrafos:
+      - "{razonSocial}, RUT {rut}, con domicilio en {direccion}. Contacto: [{correo}](mailto:{correo})."
+  - titulo: "Qué datos recibimos"
+    lista:
+      - "En el cotizador de Hogar: tipo de vivienda, comuna, plaga, nombre, celular y, si la adjuntas, una foto."
+      - "En la solicitud de evaluación de Empresas: nombre de la empresa o comunidad, RUT (opcional), tu nombre y cargo, correo, teléfono, tipo de instalación, superficie, número de sedes y, si lo adjuntas, un documento."
+      - "En los avisos de cobertura: tu correo."
+  - titulo: "Para qué los usamos"
+    parrafos:
+      - "Solo para responder tu solicitud: contactarte, coordinar la visita, preparar la cotización o la propuesta y emitir el certificado del servicio. No usamos tus datos para enviarte publicidad que no pediste y no los vendemos ni los cedemos a terceros. Para recibir tus solicitudes nos apoyamos en proveedores, como WhatsApp, el correo electrónico o un servicio de formularios, que los procesan solo para ese fin."
+      - "Las fotos que adjuntas se procesan en tu navegador antes de enviarlas para quitarles los metadatos de ubicación (GPS) y del dispositivo."
+  - titulo: "Cuánto tiempo los guardamos"
+    parrafos:
+      - "Mientras dure la relación comercial y el tiempo que exija la normativa sanitaria y tributaria para los certificados y documentos del servicio."
+  - titulo: "Tus derechos"
+    parrafos:
+      - "Puedes pedir acceso, rectificación, cancelación u oposición al tratamiento de tus datos escribiendo a [{correo}](mailto:{correo}). Te respondemos por el mismo medio, dentro del plazo que establece la ley."
+
+actualizacion: "Última actualización: {fechaPrivacidad}."

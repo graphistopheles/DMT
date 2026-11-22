@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { icon?: string }
+const { icon = 'i-arrow' } = Astro.props;
+---
+<span class="btn__chip"><Icon id={icon} /></span>

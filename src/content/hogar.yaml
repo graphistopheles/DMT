@@ -1,0 +1,222 @@
+# =====================================================================
+#  PÁGINA HOGAR (/hogar/)
+#  Formato: {dato} en cualquier texto. **negrita** y [enlace](/ruta/) solo en
+#  párrafos largos (respuestas, avisos, textos legales); en titulares y botones se quitan.
+#  "titulo" + "tituloGris": la segunda parte se muestra en gris claro.
+#  Los datos de las mini apps (plagas, estaciones, lupa, cotizador)
+#  están en apps.yaml.
+# =====================================================================
+
+seo:
+  titulo: "Control de plagas para tu casa · DEMETER Pest Management"
+  descripcion: "Ratones, araña de rincón, cucarachas, hormigas o avispas. Respuesta en menos de {respuestaHogarMin} minutos, productos registrados en el ISP y certificado el mismo día."
+
+navegacion:
+  - { texto: "Plagas",    ancla: "plagas" }
+  - { texto: "Seguridad", ancla: "seguridad" }
+  - { texto: "Método",    ancla: "como-trabajamos" }
+  - { texto: "Planes",    ancla: "planes" }
+  - { texto: "Preguntas", ancla: "preguntas" }
+cta: { texto: "Cotizar", ancla: "cotizar" }
+
+heroe:
+  etiqueta: "Para tu casa"
+  titulo: "Sin plagas en casa."
+  tituloGris: "Pensado para familias con niños y mascotas."
+  bajada: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso. Con autorización SEREMI y productos registrados en el ISP."
+  puntos:
+    - "Productos registrados en el ISP, de baja toxicidad"
+    - "De vuelta a tu rutina en {reingresoHoras} horas"
+    - "Técnicos identificados y vehículos sin logos llamativos"
+  cta: "Cotizar mi visita"
+  whatsapp: "Escribir por WhatsApp"
+  nota: "Respuesta en menos de {respuestaHogarMin} minutos en horario hábil. En el sector oriente, la visita puede ser hoy."
+
+lupa:
+  numeroEtiqueta: "Hallazgo típico"
+  inicialTitulo: "Mueve la lupa sobre el plano"
+  inicialTexto: "Así mira tu casa un técnico DEMETER: primero, la causa."
+  pistaMouse: "Pasa el cursor por el plano."
+  pistaTactil: "Toca el plano o un número."
+  pausar: "Pausar recorrido"
+  reanudar: "Reanudar recorrido"
+  puntosAria: "Ver hallazgos de la inspección"
+  hallazgoAria: "Hallazgo"
+
+pruebas:
+  garantia: "**Si la plaga vuelve, nosotros también.** {garantiaDias} días de garantía, por escrito en tu certificado."
+  cobertura: "**Todo el Gran Santiago.** En el sector oriente, la visita puede ser hoy."
+
+plagas:
+  etiqueta: "Plagas"
+  titulo: "¿Qué viste en casa?"
+  bajada: "Elige lo que más se parece y te contamos cómo lo tratamos. ¿No sabes qué es? Mándanos una foto y lo identificamos."
+  cursorFicha: "Ver ficha"
+  cursorFoto: "Enviar"
+  verTratamiento: "Ver tratamiento"
+  mandarFoto: "Mandar una foto"
+  ctaEtiqueta: "Cotizador"
+  ctaTitulo: "¿Ya sabes qué es? Cotiza en 2 minutos."
+  ctaBoton: "Cotizar mi visita"
+  # Ficha (ventana emergente)
+  fichaEtiqueta: "Ficha de la plaga"
+  fichaDonde: "Suele aparecer en:"
+  fichaSenales: "Cómo reconocerla"
+  fichaCotizar: "Cotizar mi visita"
+  fichaWhatsapp: "Escribir por WhatsApp"
+
+seguridad:
+  etiqueta: "Seguridad"
+  titulo: "Seguro para tu familia."
+  tituloGris: "Discreto con tus vecinos."
+  bajada: "Lo que más te preocupa viene después de la plaga: tus niños, tus mascotas y lo que piensen los vecinos. Por eso trabajamos así:"
+  # color: sage | forest | paper | tan
+  tarjetas:
+    - { icono: i-paw,   color: sage,   titulo: "Niños y mascotas",          texto: "Cebos dentro de estaciones con llave y fórmulas con amargante, para que nadie se los coma por error." }
+    - { icono: i-clock, color: forest, titulo: "Vuelves rápido",            texto: "Ventilas {reingresoHoras} horas y retomas tu rutina. Antes de empezar te decimos el tiempo exacto." }
+    - { icono: i-leaf,  color: paper,  titulo: "Casi sin olor, sin manchas", texto: "Fórmulas de bajo olor, aplicadas solo donde hace falta." }
+    - { icono: i-eye,   color: tan,    titulo: "Discreción",                texto: "Vehículos sin logos llamativos. Técnicos uniformados e identificados." }
+  productos:
+    boton: "Qué productos usamos"
+    leyenda: "Productos utilizados en el servicio Hogar"
+    columnas: ["Producto", "Principio activo", "Categoría toxicológica", "N° registro ISP", "Tiempo de reingreso"]
+
+metodo:
+  etiqueta: "Método"
+  titulo: "Eliminamos la plaga."
+  tituloGris: "Después, le cerramos la puerta."
+  bajada: "Cuatro pasos, siempre en el mismo orden. El primero es el que más importa."
+  pasos:
+    - { icono: i-eye,    titulo: "Inspeccionamos", texto: "Buscamos por dónde entran, dónde se esconden y qué las atrae. Sin ese diagnóstico, cualquier aplicación es a ciegas." }
+    - { icono: i-flask,  titulo: "Controlamos",    texto: "Aplicamos solo donde hace falta, con productos de baja toxicidad y registrados en el ISP." }
+    - { icono: i-shield, titulo: "Prevenimos",     texto: "Sellamos accesos y te dejamos recomendaciones pensadas para tu casa." }
+    - { icono: i-doc,    titulo: "Registramos",    texto: "El certificado digital te llega al correo el mismo día, con la garantía por escrito." }
+
+planes:
+  etiqueta: "Planes"
+  titulo: "Resuelve hoy."
+  tituloGris: "Prevén todo el año."
+  bajada: "Cuéntanos cómo es tu casa y te enviamos el valor exacto."
+  boton: "Cotizar este plan"
+  lista:
+    - nombre: "Visita de control"
+      para: "Para un problema puntual"
+      texto: "Diagnóstico, tratamiento, certificado y {garantiaDias} días de garantía."
+    - nombre: "Plan 4 Estaciones"
+      para: "Para no volver a pensar en plagas"
+      texto: "Una visita por temporada, antes de que aparezca la plaga de cada época. Si vuelve entre visitas, volvemos sin costo."
+      destacado: true
+      sello: "Recomendado"
+    - nombre: "Plan Parcela"
+      para: "Para casas con terreno en Chicureo, Lo Barnechea y Colina"
+      texto: "Perímetro, bodegas, quincho y canales de regadío. La frecuencia la define tu terreno."
+  rueda:
+    aria: "Estaciones del año"
+    hoy: "HOY"
+    estasAqui: "estás aquí"
+    enLaVisita: "En la visita:"
+    nota: "Calendario orientativo para Santiago. Cada casa se evalúa en la primera visita."
+
+equipo:
+  etiqueta: "Equipo"
+  titulo: "Quién entra a tu casa"
+  conEquipo: "Detrás de DEMETER hay un equipo con {aniosEquipo} años en control de plagas. Estas son las personas que van a tocar tu timbre."
+  sinEquipo: "A tu casa entran técnicos uniformados, identificados y con credencial SEREMI vigente. Llegan en vehículos sin logos llamativos."
+  certificadoTitulo: "Tu certificado llega al correo el mismo día."
+  certificadoTexto: "Firmado por el aplicador y válido ante tu administración, la municipalidad o la SEREMI. Útil si arriendas, vendes o tu condominio lo pide."
+  garantiaTitulo: "Si la plaga vuelve, nosotros también."
+  garantiaTexto: "Si la plaga tratada reaparece dentro de {garantiaDias} días, repetimos el tratamiento sin costo. Queda por escrito en tu certificado."
+
+preguntas:
+  etiqueta: "Preguntas"
+  lista:
+    - { p: "¿Es seguro para mis hijos y mis mascotas?", r: "Trabajamos pensando en ellos. Usamos productos registrados en el ISP, de baja toxicidad, y cebos dentro de estaciones con llave. Antes de empezar te decimos cuánto tiempo mantenerlos fuera del área tratada." }
+    - { p: "¿Tengo que salir de la casa?", r: "Solo del área tratada y por {reingresoHoras} horas, mientras ventila. Para ratones y cebos no tienes que salir." }
+    - { p: "¿Deja olor o manchas?", r: "Muy poco olor y ninguna mancha. Usamos fórmulas de bajo olor y aplicamos solo donde hace falta, sin tocar muebles ni superficies." }
+    - { p: "¿Cuánto cuesta?", r: "Depende de la plaga y del tamaño de tu casa. Una visita parte en ${precioDesde}. Cotiza en 2 minutos y te damos el valor exacto." }
+    - { p: "¿Pueden venir hoy?", r: "En el sector oriente, sí. Escríbenos antes de las {horaCorteMismoDia} y coordinamos la visita para el mismo día. En el resto del Gran Santiago te damos el primer horario disponible." }
+    - { p: "¿Qué pasa si la plaga vuelve?", r: "Volvemos sin costo dentro de los {garantiaDias} días de garantía. Queda por escrito en tu certificado." }
+    - { p: "¿Qué hago antes de la visita?", r: "Guarda alimentos y utensilios y despeja el acceso a las zonas afectadas. Te mandamos la lista completa por WhatsApp." }
+    - { p: "¿Es lo mismo que fumigar?", r: "Fumigar es una de nuestras herramientas. Además buscamos la causa y cerramos los accesos para que la plaga no vuelva." }
+
+cotizador:
+  etiqueta: "Cotizador"
+  titulo: "Cotiza en 2 minutos"
+  bajada: "Te respondemos en menos de {respuestaHogarMin} minutos en horario hábil."
+  paso: "Paso {n} de {total}"
+  paso1: "¿Dónde es?"
+  paso1Error: "Elige una opción para continuar."
+  avisoEmpresas: "¿Es para tu empresa? [Pásate a Empresas](/empresas/#evaluacion) y te armamos un programa a la medida de tu operación."
+  paso2: "¿En qué comuna?"
+  comuna: "Comuna"
+  comunaError: "Elige tu comuna para confirmar que llegamos."
+  comunaFuera: "Por ahora atendemos solo el Gran Santiago. Déjanos tu correo y te avisamos cuando lleguemos a tu comuna."
+  comunaOkMismoDia: "Llegamos a {comuna}. Si nos escribes antes de las {horaCorteMismoDia}, puede ser hoy."
+  comunaOkProgramada: "Llegamos a {comuna}. Te damos el primer horario disponible."
+  correo: "Tu correo"
+  correoPlaceholder: "nombre@correo.cl"
+  avisenme: "Avísenme"
+  correoError: "Revisa tu correo: le falta la @ o el dominio."
+  avisoAsunto: "Aviso de cobertura"
+  avisoTitulo: "Envíanos tu correo y te avisamos"
+  avisoPromesa: "te escribiremos apenas lleguemos a tu comuna."
+  avisoIntro: "Hola DEMETER, quiero que me avisen cuando atiendan mi comuna."
+  avisoListo: "Listo. Te avisamos apenas lleguemos a tu comuna."
+  paso3: "¿Qué estás viendo?"
+  paso3Ayuda: "Puedes marcar más de una."
+  paso3Error: "Elige al menos una opción para continuar."
+  paso4: "¿Cómo te contactamos?"
+  nombre: "Nombre"
+  nombreError: "Escribe tu nombre para saber a quién llamar."
+  celular: "Celular"
+  celularPlaceholder: "9 1234 5678"
+  foto: "Foto de la plaga"
+  opcional: "(opcional)"
+  fotoAyuda: "Con una foto llegamos con lo necesario desde la primera visita."
+  fotoTipoError: "Sube una imagen JPG, PNG, WEBP o HEIC."
+  volver: "Volver"
+  continuar: "Continuar"
+  enviar: "Recibir mi cotización"
+  legal: "Sin compromiso. Usamos tus datos solo para esta cotización."
+  privacidad: "Política de privacidad"
+  planElegido: "Plan: {plan}"
+  plagaElegida: "Plaga: {plaga}"
+  # Mensaje que se envía
+  asunto: "Cotización Hogar · {nombre}"
+  intro: "Hola DEMETER, quiero cotizar un control de plagas."
+  casiListo: "¡Casi listo, {nombre}!"
+  promesa: "un técnico te contactará en menos de {respuestaHogarMin} minutos en horario hábil."
+  listoTitulo: "¡Listo, {nombre}!"
+  listoTexto: "Recibimos tu solicitud. Un técnico te contactará en menos de {respuestaHogarMin} minutos en horario hábil."
+  listoConsejo: "Mientras tanto, guarda alimentos y utensilios y despeja el acceso a la zona afectada."
+  # Nombres de los campos en el mensaje que recibe DEMETER (WhatsApp, correo o formulario)
+  campos:
+    lugar: "Lugar"
+    comuna: "Comuna"
+    plaga: "Plaga"
+    plan: "Plan"
+    nombre: "Nombre"
+    celular: "Celular"
+    correo: "Correo"
+
+urgencia:
+  texto: "**¿No puedes esperar?** [Escríbenos por WhatsApp](#whatsapp) o llama al [{telefono}](#llamar)."
+  # Con endpoint configurado: formulario "te llamamos"
+  formTitulo: "¿Es urgente? Déjanos tu número y te llamamos."
+  formBoton: "Llámenme ahora"
+  formNota: "Un técnico te llama en menos de {callbackMin} minutos ({horario})."
+  formFallo: "No pudimos enviar tu número. Llámanos o escríbenos por WhatsApp."
+  asunto: "Llamada urgente"
+  titulo: "Pide tu llamada"
+  promesa: "un técnico te llama en menos de {callbackMin} minutos ({horario})."
+  intro: "Hola DEMETER, es urgente: por favor llámenme."
+  listo: "Listo. Un técnico te llama en menos de {callbackMin} minutos."
+  # Sin endpoint: botón para llamar directamente
+  llamarTitulo: "¿Es urgente? Llámanos ahora."
+  llamarNota: "Atendemos {horario}. Fuera de ese horario, escríbenos por WhatsApp y te llamamos apenas abramos."
+  llamarBoton: "Llamar al {telefono}"
+
+pie:
+  cta: "Cotizar mi visita"
+  whatsapp: "Escribir por WhatsApp"
+barraMovil: "Cotizar"

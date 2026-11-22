@@ -1,0 +1,5 @@
+---
+interface Props { id: string; class?: string; viewBox?: string }
+const { id, class: cls, viewBox } = Astro.props;
+---
+<svg class={cls} viewBox={viewBox} aria-hidden="true" focusable="false"><use href={`#${id}`} /></svg>

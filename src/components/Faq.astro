@@ -1,0 +1,13 @@
+---
+import { rich } from '../lib/rich';
+interface Props { items: { p: string; r: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq" id="faqList" data-reveal>
+  {items.map((q, i) => (
+    <div class="acc">
+      <button type="button" class="acc__btn" id={`faqb${i}`} aria-expanded="false" aria-controls={`faq${i}`}><span>{q.p}</span><span class="acc__pm" aria-hidden="true"></span></button>
+      <div class="acc__panel" id={`faq${i}`} role="region" aria-labelledby={`faqb${i}`} inert><div><p set:html={rich(q.r)} /></div></div>
+    </div>
+  ))}
+</div>

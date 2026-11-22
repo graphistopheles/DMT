@@ -1,0 +1,59 @@
+# =====================================================================
+#  PÁGINA DE INICIO (/)
+#  Formato: {dato} en cualquier texto. **negrita** y [enlace](/ruta/) solo en
+#  párrafos largos (respuestas, avisos, textos legales); en titulares y botones se quitan.
+#  "titulo" + "tituloGris": la segunda parte se muestra en gris claro.
+# =====================================================================
+
+seo:
+  titulo: "DEMETER Pest Management · Control de plagas en Santiago"
+  descripcion: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso. Control de plagas para casas, empresas y comunidades en Santiago, con autorización SEREMI."
+
+heroe:
+  etiqueta: "Control de plagas · Santiago"
+  titulo: "Nos hacemos cargo de las plagas."
+  bajada: "Encontramos por dónde entran, eliminamos la plaga y cerramos el paso. En tu casa o en tu empresa, con autorización SEREMI y productos registrados en el ISP."
+  ctaCasa: "Para mi casa"
+  ctaEmpresa: "Para mi empresa o comunidad"
+  pista: "Cómo trabajamos"
+  datos: "Respuesta en menos de {respuestaHogarMin} minutos · Propuesta en {propuestaEmpresasHoras} horas hábiles"
+
+idea:
+  etiqueta: "Nuestra forma de trabajar"
+  titulo: "Fumigar es fácil. Lo difícil es que no vuelvan."
+  bajada: "Por eso no partimos aplicando. Partimos buscando: por dónde entran, dónde se esconden y qué las atrae. Recién entonces eliminamos la plaga y sellamos el camino de vuelta."
+  pasos:
+    - { titulo: "Inspeccionamos", texto: "Por dónde entran, dónde se esconden, qué las atrae." }
+    - { titulo: "Controlamos",    texto: "Solo donde hace falta, con productos registrados en el ISP." }
+    - { titulo: "Prevenimos",     texto: "Sellamos los accesos para que no vuelvan." }
+    - { titulo: "Registramos",    texto: "Certificado digital el mismo día." }
+
+puertas:
+  etiqueta: "Elige tu camino"
+  titulo: "¿Dónde está la plaga?"
+  hogar:
+    etiqueta: "Para tu casa"
+    cursor: "Hogar"
+    titulo: "Sin plagas en casa. Pensado para familias con niños y mascotas."
+    puntos:
+      - "Productos registrados en el ISP, de baja toxicidad"
+      - "De vuelta a tu rutina en {reingresoHoras} horas"
+      - "Técnicos identificados y vehículos sin logos llamativos"
+    boton: "Entrar a Hogar"
+    nota: "Respuesta en menos de {respuestaHogarMin} minutos en horario hábil. En el sector oriente, la visita puede ser hoy."
+  empresas:
+    etiqueta: "Para empresas y comunidades"
+    cursor: "Empresas"
+    titulo: "Tu carpeta sanitaria al día. Tu operación, sin pausas."
+    puntos:
+      - "Certificados válidos ante la SEREMI y para fiscalizaciones DS 594"
+      - "Reportes digitales listos para auditoría"
+      - "Trabajamos cuando tu operación descansa"
+    boton: "Entrar a Empresas"
+    nota: "Propuesta en {propuestaEmpresasHoras} horas hábiles. Emitimos factura."
+  condominio: "**¿Vives en un condominio?** Si la plaga está en tu departamento o tu casa, entra por [Hogar](/hogar/). Si está en salas de basura, estacionamientos o espacios comunes, la administración puede cotizar en [Empresas y comunidades](/empresas/)."
+
+respaldo:
+  etiqueta: "Respaldo"
+  titulo: "Cinco respaldos, por escrito."
+  bajada: "Un control de plagas sin autorización no te sirve ante una fiscalización ni ante tu administración. Estos son nuestros respaldos."

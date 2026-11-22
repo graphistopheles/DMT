@@ -1,0 +1,142 @@
+# =====================================================================
+#  DEMETER · TEXTOS COMUNES A TODO EL SITIO
+#  Cabecera, menú, pie, barra móvil, mensajes de formularios y avisos.
+#
+#  Formato:
+#    {dato}          → un dato de negocio (ver negocio.yaml). Funciona en todos los textos.
+#    **texto**       → negrita       ┐ solo en párrafos largos (bajadas de prueba, respuestas
+#    [texto](/ruta/) → enlace        ┘ de FAQ, avisos, textos legales). En titulares, botones
+#                                      y etiquetas las marcas se quitan y queda el texto.
+# =====================================================================
+
+marca: "DEMETER Pest Management"
+marcaCorta: "DEMETER"
+lema: "Control. Prevención. Protección."
+idioma: "es-CL"
+colorTema: "#2a3723"
+
+# Etiqueta que aparece en la cortina al cambiar de página.
+cortina:
+  "/": "Control. Prevención. Protección."
+  "/hogar/": "Para tu casa"
+  "/empresas/": "Para empresas y comunidades"
+  "/privacidad/": "Política de privacidad"
+
+franja:
+  credencial: "Autorizados por la SEREMI de Salud RM · Res. N.º {resolucionSeremi}"
+  horarioHogar: "Atendemos {horario}"
+  horarioEmpresas: "Emergencias 24/7 con contrato"
+
+cabecera:
+  inicioAria: "DEMETER Pest Management, inicio"
+  segmentoAria: "Tipo de cliente"
+  hogar: "Hogar"
+  empresas: "Empresas y comunidades"
+  portal: "Portal clientes"
+  llamarAria: "Llamar a DEMETER"
+  whatsappAria: "Escribir por WhatsApp"
+  menuAbrir: "Abrir menú"
+  menuCerrar: "Cerrar menú"
+  saltar: "Saltar al contenido"
+
+menu:
+  titulo: "Navegación"
+  llamanos: "Llámanos"
+  inicio: "Inicio"
+  paraCasa: "Para tu casa"
+  paraEmpresas: "Para empresas y comunidades"
+  irAHogar: "Ir a Hogar"
+  irAEmpresas: "Ir a Empresas y comunidades"
+
+marquesina: ["Control", "Prevención", "Protección"]
+
+pie:
+  titulo: "Nos hacemos cargo de las plagas."
+  contacto: "Contacto"
+  telefono: "Teléfono"
+  whatsapp: "WhatsApp"
+  correo: "Correo"
+  horario: "Horario"
+  contratos: "Contratos"
+  contratosValor: "Emergencias 24/7"
+  resena: "Déjanos una reseña en Google"
+  sitio: "Sitio"
+  paraCasa: "Para tu casa"
+  paraEmpresas: "Para empresas y comunidades"
+  trabaja: "Trabaja con nosotros"
+  privacidad: "Política de privacidad"
+  terminos: "Términos del servicio"
+  legal: "{razonSocial} · RUT {rut} · Resolución Sanitaria SEREMI RM N.º {resolucionSeremi} · {direccion}"
+  volverArriba: "Volver arriba"
+
+barraMovil:
+  aria: "Contacto rápido"
+  whatsapp: "WhatsApp"
+  llamar: "Llamar"
+
+# Bloque de cobertura (Hogar y Empresas)
+cobertura:
+  etiqueta: "Cobertura"
+  titulo: "Dónde atendemos"
+  bajada: "Todo el Gran Santiago. En el sector oriente, si nos escribes antes de las {horaCorteMismoDia}, la visita puede ser hoy."
+  mismoDia: "Visita el mismo día"
+  programada: "Visita programada"
+  destacadas: "Comunas destacadas"
+  nota: "¿No ves la tuya? Atendemos las 35 comunas del Gran Santiago con visita programada."
+  tarjetaK: "Selecciona una comuna"
+  tarjetaT: "Gran Santiago"
+  tarjetaD: "Elige una comuna para ver cuándo podemos visitarte."
+  descMismoDia: "Si nos escribes antes de las {horaCorteMismoDia}, podemos visitarte hoy."
+  descProgramada: "Coordinamos la visita en el primer horario disponible."
+  ctaHogar: "Cotizar en {comuna}"
+  ctaEmpresas: "Solicitar evaluación"
+  pie: "Referencia geográfica aproximada. Cordillera de los Andes al oriente."
+  mapaRio: "Río Mapocho"
+  mapaCordillera: "Cordillera"
+  mapaCentro: "Santiago centro"
+  # Selector de comuna en formularios
+  selectorVacio: "Elige tu comuna"
+  selectorMismoDia: "Visita el mismo día"
+  selectorResto: "Resto del Gran Santiago"
+  selectorFuera: "Fuera del Gran Santiago"
+  selectorFueraOpcion: "Mi comuna está fuera del Gran Santiago"
+
+equipo:
+  credencial: "Credencial SEREMI vigente"
+
+preguntas:
+  titulo: "Preguntas frecuentes"
+
+# Mensajes de los formularios y avisos
+mensajes:
+  celular: "Ingresa un celular de 9 dígitos, por ejemplo 9 1234 5678."
+  archivoPesado: "El archivo pesa más de {mb} MB. Envíalo comprimido o por correo después."
+  revisaCampos: "Revisa los campos marcados."
+  envioFallido: "No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp."
+  envioDemasiadoRapido: "Espera unos segundos antes de enviar e inténtalo de nuevo."
+  redactadoTexto: "Tu solicitud ya está redactada. Envíala por el canal que prefieras y {promesa}"
+  recuerdaAdjuntar: "Recuerda adjuntar tu archivo ({archivo}) en el mensaje."
+  enviarWhatsapp: "Enviar por WhatsApp"
+  enviarCorreo: "Enviar por correo"
+  cerrar: "Cerrar"
+  campoFoto: "Foto"
+  fotoNoEnviada: "Tu solicitud llegó, pero no pudimos procesar la foto en este navegador. Mándala por WhatsApp, por favor."
+  fotoNoEnviadaCampo: "No adjunta (formato no compatible con el navegador; se pedirá por WhatsApp)"
+
+# Página de error 404
+noEncontrada:
+  seoTitulo: "Página no encontrada · DEMETER Pest Management"
+  seoDescripcion: "La página que buscas no existe."
+  etiqueta: "Error 404"
+  titulo: "Esta página no existe."
+  bajada: "Puede que el enlace esté roto o que la página haya cambiado de lugar."
+
+# Textos para lectores de pantalla (no se ven, pero se leen en voz alta)
+aria:
+  navegacion: "Navegación principal"
+  menu: "Menú"
+  menuPrincipal: "Menú principal"
+  respaldo: "Respaldo"
+  manifiesto: "Manifiesto"
+  preguntasCotizador: "Preguntas y cotizador"
+  trampa: "No completar este campo"

@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import Seals from '../components/Seals.astro';
+import { apps, paginas } from '../lib/content';
+import { fill, rich } from '../lib/rich';
+import { Image } from 'astro:assets';
+import { heroImg, heroVideo } from '../lib/img';
+const c = paginas.inicio;
+const hero = heroImg('inicio'), video = heroVideo('inicio');
+/* el escáner del héroe marca los mismos hallazgos de la lupa; el retardo sigue la posición del haz (6,5 s) */
+const pings = apps.hallazgos.map((f) => ({ x: f.x, y: f.y, d: (f.x * 0.065).toFixed(2) }));
+const ph = c.puertas.hogar, pe = c.puertas.empresas;
+---
+<Base page="index" seo={c.seo} plan>
+  <section class="hero hero--router on-dark" id="inicio" aria-labelledby="h1">
+    <canvas class="satin" data-satin="hero" aria-hidden="true"></canvas>
+    {hero && <Image src={hero} alt="" class="hero__photo hero__photo--inicio" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    {video && (
+      <video class="hero__photo hero__photo--inicio hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
+        <source src={video.webm} type="video/webm" />
+        <source src={video.mp4} type="video/mp4" />
+      </video>
+    )}
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true">
+      <svg class="scan__base" viewBox="0 0 600 480"><use href="#plan" /></svg>
+      <svg class="scan__lit" viewBox="0 0 600 480"><use href="#plan" /></svg>
+      {pings.map((p) => <span class="scan__ping" style={`left:${p.x}%;top:${p.y}%;--d:${p.d}s`}></span>)}
+      <span class="scan__beam"><i></i></span>
+    </div>
+    <div class="wrap hero__in">
+      <p class="label" data-hero>{c.heroe.etiqueta}</p>
+      <h1 class="display" id="h1" data-split="hero">{fill(c.heroe.titulo)}</h1>
+      <div class="hero__foot">
+        <p class="lead" data-hero>{fill(c.heroe.bajada)}</p>
+        <div class="hero__ctas" data-hero>
+          <a href="/hogar/" data-nav class="btn btn--tan" data-magnetic>{c.heroe.ctaCasa}<Arrow /></a>
+          <a href="/empresas/" data-nav class="btn btn--light" data-magnetic>{c.heroe.ctaEmpresa}<Arrow /></a>
+        </div>
+      </div>
+      <div class="hero__meta" data-hero>
+        <a href="#idea" class="cue"><i aria-hidden="true"></i>{c.heroe.pista}</a>
+        <span>{fill(c.heroe.datos)}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper sec--round idea" id="idea" aria-labelledby="idea-t">
+    <div class="wrap idea__in">
+      <p class="label" data-reveal>{c.idea.etiqueta}</p>
+      <h2 class="idea__t" id="idea-t" data-scrub>{fill(c.idea.titulo)}</h2>
+      <div class="idea__cols">
+        <p class="lead" data-reveal>{fill(c.idea.bajada)}</p>
+        <ol class="idea__steps" data-stagger>
+          {c.idea.pasos.map((p: { titulo: string; texto: string }, i: number) => (
+            <li><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.titulo}</strong><em>{fill(p.texto)}</em></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec doors-sec" id="puertas" aria-labelledby="doors-t">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label" data-reveal>{c.puertas.etiqueta}</p>
+        <h2 class="h2" id="doors-t" data-split>{c.puertas.titulo}</h2>
+      </div>
+      <div class="doors">
+        <a href="/hogar/" data-nav class="door door--home" data-cursor={ph.cursor} aria-labelledby="dh">
+          <div class="door__top"><span class="label label--dk">{ph.etiqueta}</span><span class="door__n">01</span></div>
+          <div class="door__vis" aria-hidden="true">
+            <svg class="door__plan" viewBox="0 0 600 480"><use href="#plan" /></svg>
+            <span class="door__ping" style="left:62%;top:44%"></span>
+            <span class="door__ping" style="left:30%;top:70%"></span>
+          </div>
+          <div class="door__body">
+            <h3 class="h3" id="dh">{fill(ph.titulo)}</h3>
+            <ul class="ticks">{ph.puntos.map((t: string) => <li>{fill(t)}</li>)}</ul>
+            <div class="door__foot">
+              <span class="btn">{ph.boton}<Arrow /></span>
+              <p class="micro">{fill(ph.nota)}</p>
+            </div>
+          </div>
+        </a>
+        <a href="/empresas/" data-nav class="door door--biz on-dark" data-cursor={pe.cursor} aria-labelledby="de">
+          <div class="door__top"><span class="label">{pe.etiqueta}</span><span class="door__n">02</span></div>
+          <div class="door__vis" aria-hidden="true">
+            <div class="door__grid">
+              {[0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0].map((hot) => <i class={hot ? 'hot' : undefined}></i>)}
+            </div>
+          </div>
+          <div class="door__body">
+            <h3 class="h3" id="de">{fill(pe.titulo)}</h3>
+            <ul class="ticks">{pe.puntos.map((t: string) => <li>{fill(t)}</li>)}</ul>
+            <div class="door__foot">
+              <span class="btn btn--tan">{pe.boton}<Arrow /></span>
+              <p class="micro">{fill(pe.nota)}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <aside class="hint" data-reveal>
+        <Icon id="i-building" class="ic20" />
+        <p set:html={rich(c.puertas.condominio)} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec sec--paper proof" aria-labelledby="proof-t">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label" data-reveal>{c.respaldo.etiqueta}</p>
+          <h2 class="h2" id="proof-t" data-split>{c.respaldo.titulo}</h2>
+        </div>
+        <p class="lead" data-reveal>{fill(c.respaldo.bajada)}</p>
+      </div>
+      <Seals />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+---
+import { apps, sitio } from '../lib/content';
+import { fill } from '../lib/rich';
+import { coverageSvg } from '../lib/geo';
+const c = sitio.cobertura;
+---
+<section class="sec cov" id="cobertura" aria-labelledby="cov-t">
+  <div class="wrap cov__grid">
+    <div class="cov__copy">
+      <p class="label" data-reveal>{c.etiqueta}</p>
+      <h2 class="h2" id="cov-t" data-split>{c.titulo}</h2>
+      <p class="lead" data-reveal>{fill(c.bajada)}</p>
+      <ul class="cov__legend" data-reveal>
+        <li><i class="dot dot--today" aria-hidden="true"></i>{c.mismoDia}</li>
+        <li><i class="dot" aria-hidden="true"></i>{c.programada}</li>
+      </ul>
+      <p class="cov__lk">{c.destacadas}</p>
+      <ul class="cov__list" id="comunaList" data-stagger>
+        {apps.comunas.map((x, i) => (
+          <li><button type="button" class="comuna" data-i={i} data-name={x.nombre} data-today={x.mismoDia ? '1' : undefined} aria-pressed="false"><i class:list={['dot', { 'dot--today': x.mismoDia }]} aria-hidden="true"></i>{x.nombre}<span class="sr">{x.mismoDia ? `, ${c.mismoDia.toLowerCase()}` : `, ${c.programada.toLowerCase()}`}</span></button></li>
+        ))}
+      </ul>
+      <p class="micro">{fill(c.nota)}</p>
+    </div>
+    <figure class="cov__map" data-reveal="clip">
+      <div class="cov__svg" id="covMap" set:html={coverageSvg()} />
+      <div class="cov__card" id="covCard" aria-live="polite">
+        <p class="cov__card-k">{c.tarjetaK}</p>
+        <p class="cov__card-t" id="covName">{c.tarjetaT}</p>
+        <p class="cov__card-d" id="covDesc">{c.tarjetaD}</p>
+        <button type="button" class="btn btn--sm" id="covCta" hidden><span class="cov__cta-t"></span><span class="btn__chip"><svg aria-hidden="true" focusable="false"><use href="#i-arrow" /></svg></span></button>
+      </div>
+      <figcaption class="cov__cap">{c.pie}</figcaption>
+    </figure>
+  </div>
+</section>

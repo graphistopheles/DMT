@@ -1,0 +1,10 @@
+---
+/* Titular con segunda parte en gris (tituloGris). */
+import { fill } from '../lib/rich';
+interface Props { t: string; g?: string; tag?: 'h1' | 'h2' | 'h3'; class?: string; id?: string; split?: string | boolean; flow?: boolean }
+const { t, g, tag: Tag = 'h2', class: cls, id, split = true, flow = false } = Astro.props;
+const splitAttr = split === true ? '' : split === false ? undefined : split;
+---
+{flow
+  ? <Tag class={cls} id={id} data-split={splitAttr}><span class="flow__l">{fill(t)}</span>{g && ' '}{g && <span class="flow__l ghost">{fill(g)}</span>}</Tag>
+  : <Tag class={cls} id={id} data-split={splitAttr}>{fill(t)}{g && ' '}{g && <span class="ghost">{fill(g)}</span>}</Tag>}

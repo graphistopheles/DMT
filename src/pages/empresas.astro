@@ -1,0 +1,328 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import Title from '../components/Title.astro';
+import Seals from '../components/Seals.astro';
+import Faq from '../components/Faq.astro';
+import Team from '../components/Team.astro';
+import Coverage from '../components/Coverage.astro';
+import { apps, paginas, sitio, D } from '../lib/content';
+import { fill, rich, link, isExternal } from '../lib/rich';
+import { Image, getImage } from 'astro:assets';
+import { img, heroImg, heroVideo } from '../lib/img';
+
+const c = paginas.empresas;
+const ev = c.evaluacion;
+const hasTeam = apps.equipo.length > 0;
+const priv = link('privacidad', 'empresas');
+const reporte = link('reporte', 'empresas');
+const carpeta = link('carpeta', 'empresas');
+const google = link('google', 'empresas');
+const ext = (u: string) => (isExternal(u) ? { target: '_blank', rel: 'noopener noreferrer' } : u.startsWith('/') ? { 'data-nav': '' } : {});
+const pad = (n: number) => String(n).padStart(2, '0');
+const N = apps.carpeta.length;
+const R = apps.reporte;
+const MESES = R.meses;
+/* posición de la marca "Te llamamos" en la línea del SLA (escala no lineal) */
+const call = parseFloat(D.slaLlamadaHoras) || 2, field = parseFloat(D.slaTerrenoHoras) || 24;
+const slaMark = Math.max(24, Math.min(60, Math.sqrt(call / field) * 100)).toFixed(1);
+const hero = heroImg('empresas'), video = heroVideo('empresas');
+/* vista previa de cada industria (sigue al cursor); se pre-optimiza a WebP de 640 px */
+const peeks = await Promise.all(apps.industrias.map(async (r) =>
+  r.imagen ? (await getImage({ src: img(r.imagen), width: 640, format: 'webp' })).src : ''));
+type Paso = { icono: string; titulo: string; texto: string; imagen?: string };
+
+const data = {
+  ev: {
+    empresaError: ev.empresaError, rutError: ev.rutError, nombreError: ev.nombreError, correoError: ev.correoError,
+    telefonoError: ev.telefonoError, tipoError: ev.tipoError, superficieError: ev.superficieError, sedesError: ev.sedesError,
+    adjuntoTipoError: ev.adjuntoTipoError, errores: ev.errores, error1: ev.error1,
+    asunto: ev.asunto, intro: ev.intro, casiListo: ev.casiListo, promesa: fill(ev.promesa),
+    listoTitulo: ev.listoTitulo, listoTexto: ev.listoTexto, campos: ev.campos
+  },
+  adjuntoMaxMB: apps.evaluacion.adjuntoMaxMB
+};
+---
+<Base page="empresas" seo={c.seo} nav={c.navegacion} cta={c.cta} data={data} footer={c.pie} mbar={c.barraMovil}>
+  <section class="hero hero--biz on-dark" id="inicio" aria-labelledby="h1">
+    <canvas class="satin" data-satin="hero" aria-hidden="true"></canvas>
+    {hero && <Image src={hero} alt="" class="hero__photo hero__photo--biz" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    {video && (
+      <video class="hero__photo hero__photo--biz hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
+        <source src={video.webm} type="video/webm" />
+        <source src={video.mp4} type="video/mp4" />
+      </video>
+    )}
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="wrap hero-biz">
+      <div class="hero-biz__copy">
+        <p class="label" data-hero>{c.heroe.etiqueta}</p>
+        <Title tag="h1" class="h1" id="h1" split="hero" t={c.heroe.titulo} g={c.heroe.tituloGris} />
+        <p class="lead" data-hero>{fill(c.heroe.bajada)}</p>
+        <ul class="ticks" data-hero>{c.heroe.puntos.map((t: string) => <li>{fill(t)}</li>)}</ul>
+        <div class="hero__ctas" data-hero>
+          <a href="#evaluacion" class="btn btn--tan" data-magnetic>{c.heroe.cta}<Arrow /></a>
+          <a href={reporte} class="btn btn--line" {...ext(reporte)}>{c.heroe.reporte}</a>
+        </div>
+        <p class="micro" data-hero>{fill(c.heroe.nota)}</p>
+      </div>
+      <div class="hero-biz__vis" data-hero aria-hidden="true">
+        <div class="gcard gcard--a" data-depth="0.6">
+          <p class="gcard__k">{c.heroe.tarjetas.visitaK}</p>
+          <p class="gcard__t">{c.heroe.tarjetas.visitaT}</p>
+          <p class="gcard__d">{c.heroe.tarjetas.visitaD}</p>
+        </div>
+        <div class="gcard gcard--b" data-depth="1">
+          <div class="gcard__row"><span class="gcard__ic"><Icon id="i-doc" /></span><div><p class="gcard__k">{c.heroe.tarjetas.certK}</p><p class="gcard__t">{c.heroe.tarjetas.certT}</p></div></div>
+          <div class="gcard__bar"><span></span></div>
+          <ul class="gcard__list">{c.heroe.tarjetas.certLista.map((t: string) => <li><Icon id="i-check" />{t}</li>)}</ul>
+        </div>
+        <div class="gcard gcard--c" data-depth="1.4">
+          <p class="gcard__k">{c.heroe.tarjetas.emergenciaK}</p>
+          <p class="gcard__t">{fill(c.heroe.tarjetas.emergenciaT)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" id="respaldo" aria-label={sitio.aria.respaldo}>
+    <div class="wrap"><Seals /></div>
+  </section>
+
+  <section class="sec sec--paper sec--round" id="industrias" aria-labelledby="ind-t">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label" data-reveal>{c.industrias.etiqueta}</p>
+          <h2 class="h2" id="ind-t" data-split>{c.industrias.titulo}</h2>
+        </div>
+        <p class="lead" data-reveal>{fill(c.industrias.bajada)}</p>
+      </div>
+      <ol class="ind" id="indList">
+        {apps.industrias.map((r, i) => (
+          <li class="ind__row"><button type="button" class="ind__btn" data-prog={r.programa} data-peek={peeks[i] || undefined}>
+            <span class="ind__n">{pad(i + 1)}</span>
+            <span class="ind__main"><span class="ind__t">{r.titulo}</span><span class="ind__d">{fill(r.texto)}</span></span>
+            <span class="ind__tag">{c.industrias.programa} <em>{sitio.marcaCorta} {r.programa}</em><span class="ind__ic"><Icon id={r.icono} /></span></span>
+          </button></li>
+        ))}
+      </ol>
+      {peeks.some(Boolean) && <img class="ind__peek" alt="" aria-hidden="true" width="320" height="213" decoding="async" />}
+    </div>
+  </section>
+
+  <section class="sec hsteps" id="metodo" aria-labelledby="mip-t" data-hsteps>
+    <div class="wrap hsteps__head">
+      <div>
+        <p class="label" data-reveal>{c.metodo.etiqueta}</p>
+        <Title class="h2" id="mip-t" t={c.metodo.titulo} g={c.metodo.tituloGris} />
+      </div>
+      <div class="hsteps__meter" aria-hidden="true"><span data-hprog></span></div>
+    </div>
+    <div class="hsteps__vp">
+      <ol class="hsteps__track" data-htrack>
+        {c.metodo.pasos.map((p: Paso, i: number) => (
+          <li class="hstep">{p.imagen && <Image src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--paper sec--round" id="cumplimiento" aria-labelledby="cum-t">
+    <div class="wrap folder-sec">
+      <div class="folder-sec__copy">
+        <p class="label" data-reveal>{c.cumplimiento.etiqueta}</p>
+        <Title class="h2" id="cum-t" t={c.cumplimiento.titulo} g={c.cumplimiento.tituloGris} />
+        <p class="lead" data-reveal>{fill(c.cumplimiento.bajada)}</p>
+        {carpeta && (
+          <div class="folder-sec__dl" data-reveal>
+            <a href={carpeta} {...ext(carpeta)} class="btn" data-magnetic>{c.cumplimiento.descargar}<Arrow icon="i-down" /></a>
+            <p class="micro">{c.cumplimiento.descargarNota}</p>
+          </div>
+        )}
+      </div>
+      <div class="folder" id="folder" data-reveal>
+        <div class="folder__tabs" role="tablist" aria-label={c.cumplimiento.pestanasAria} id="folderTabs">
+          {apps.carpeta.map((d, i) => <button type="button" role="tab" class="folder__tab" id={`ft${i}`} aria-controls={`fs${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-d={i}><b>{i + 1}</b>{d.documento}</button>)}
+        </div>
+        <div class="folder__body">
+          <div class="folder__back" aria-hidden="true"></div>
+          {apps.carpeta.map((d, i) => (
+            <div class="folder__sheet" role="tabpanel" id={`fs${i}`} aria-labelledby={`ft${i}`} tabindex="0" hidden={i !== 0}>
+              <p class="doc-k"><span>{fill(c.cumplimiento.documento, { i: i + 1, n: N })}</span><span class="doc-ok"><Icon id="i-check" />{c.cumplimiento.incluido}</span></p>
+              <p class="doc-t">{d.documento}</p><span class="doc-s">{fill(d.sello)}</span><p class="doc-d">{fill(d.texto)}</p>
+              <div class="doc-lines" aria-hidden="true"><i class="w92"></i><i class="w78"></i><i class="w85"></i><i class="w60"></i></div>
+            </div>
+          ))}
+          <div class="folder__front" aria-hidden="true">
+            <Icon id="iso" class="folder__iso" />
+            <p>{c.cumplimiento.portada}</p>
+            <p class="folder__count">{fill(c.cumplimiento.contador, { n: N })}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark on-dark" id="programas" aria-labelledby="prog-t">
+    <canvas class="satin" data-satin="deep" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label" data-reveal>{c.programas.etiqueta}</p>
+          <h2 class="h2" id="prog-t" data-split>{c.programas.titulo}</h2>
+        </div>
+        <p class="lead" data-reveal>{fill(c.programas.bajada)}</p>
+      </div>
+      <div class="progs" id="progGrid" data-stagger>
+        {apps.programas.map((p) => (
+          <article class="prog" data-program={p.nombre}>
+            <p class="prog__for">{c.programas.para} {p.para}</p>
+            <h3 class="prog__t"><small>{sitio.marcaCorta}</small>{p.nombre}</h3>
+            <p>{fill(p.texto)}</p>
+            <button type="button" class="btn btn--sm btn--light" data-quote-prog={p.tipoFormulario}>{c.programas.boton}<Arrow /></button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="portal" aria-labelledby="portal-t">
+    <div class="wrap portal">
+      <div class="portal__copy">
+        <p class="label" data-reveal>{c.portal.etiqueta}</p>
+        <Title class="h2" id="portal-t" t={c.portal.titulo} g={c.portal.tituloGris} />
+        <p class="lead" data-reveal>{fill(c.portal.bajada)}</p>
+        <ul class="feats" data-stagger>
+          {c.portal.funciones.map((f: { icono: string; texto: string }) => <li><span class="feats__ic"><Icon id={f.icono} /></span>{f.texto}</li>)}
+        </ul>
+        {reporte !== '#portal' && <span data-reveal><a href={reporte} {...ext(reporte)} class="btn">{c.portal.descargar}<Arrow icon="i-down" /></a></span>}
+      </div>
+      <div class="portal__vis" data-reveal="clip">
+        <div class="mock" id="mock">
+          <div class="mock__head">
+            <div class="mock__id"><span class="mock__logo"><Icon id="iso" /></span><div><p class="mock__k">{R.etiqueta}</p><p class="mock__t">{R.titulo}</p></div></div>
+            <span class="mock__ok"><i></i>{R.estado}</span>
+          </div>
+          <div class="mock__plan" role="group" aria-label={c.portal.planoAria}>
+            {R.zonas.map((z) => <span class="mock__room" style={`left:${z.x}%;top:${z.y}%;width:${z.ancho}%;height:${z.alto}%`}><span>{z.nombre}</span></span>)}
+            {R.estaciones.map((s) => <button type="button" class:list={['st', { alert: s.alerta }]} style={`left:${s.x}%;top:${s.y}%`} aria-label={`${c.portal.estacionAria} ${s.codigo}: ${s.nota}`} aria-pressed="false"><span class="st__tip"><b>{s.codigo}</b>{s.nota}</span></button>)}
+          </div>
+          <p class="mock__legend"><span><i></i>{c.portal.leyendaOk}</span><span><i class="a"></i>{c.portal.leyendaAlerta}</span></p>
+          <div class="mock__row">
+            <div class="mock__chart"><p class="mock__k">{c.portal.actividad}</p>
+              <div class="mock__bars" role="img" aria-label={c.portal.graficoAria}>
+                {R.actividadMensual.map((v, i) => <i class={R.mesesDestacados.includes(i + 1) ? 'hi' : undefined} style={`height:${v}%`} title={MESES[i]}></i>)}
+              </div>
+            </div>
+            <div class="mock__docs">{R.documentos.map((d) => <span class="mock__doc"><Icon id="i-doc" />{d}</span>)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" id="garantia-sla" aria-labelledby="sla-t">
+    <div class="wrap">
+      <div class="sla" data-reveal>
+        <Icon id="iso" class="sla__iso" />
+        <div class="sla__copy">
+          <p class="label label--dk">{c.sla.etiqueta}</p>
+          <h2 class="h2" id="sla-t" data-split>{c.sla.titulo}</h2>
+          <p set:html={rich(c.sla.texto)} />
+        </div>
+        <div class="sla__line" aria-hidden="true">
+          <div class="sla__track"><span class="sla__fill" id="slaFill"></span></div>
+          <div class="sla__marks">
+            <span style="left:0"><b>0 h</b>{c.sla.avisas}</span>
+            <span style={`left:${slaMark}%`}><b>{D.slaLlamadaHoras} h</b>{c.sla.llamamos}</span>
+            <span style="left:100%"><b>{D.slaTerrenoHoras} h</b>{c.sla.terreno}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipo-empresas" aria-labelledby="eqe-t">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label" data-reveal>{c.equipo.etiqueta}</p>
+          <h2 class="h2" id="eqe-t" data-split>{c.equipo.titulo}</h2>
+        </div>
+        <p class="lead" data-reveal>{fill(hasTeam ? c.equipo.conEquipo : c.equipo.sinEquipo)}</p>
+      </div>
+      <Team class="team--4" />
+      {google && (
+        <a href={google} target="_blank" rel="noopener noreferrer" class="proofcard proofcard--inline">
+          <span class="proofcard__ic"><Icon id="i-star" /></span>
+          <span set:html={rich(c.equipo.resena)} />
+          <Icon id="i-arrow" class="ic16 proofcard__go" />
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="sec sec--paper sec--round" id="preguntas" aria-labelledby="faqe-t">
+    <div class="wrap faqe">
+      <div>
+        <p class="label" data-reveal>{c.preguntas.etiqueta}</p>
+        <h2 class="h2" id="faqe-t" data-split>{sitio.preguntas.titulo}</h2>
+      </div>
+      <Faq items={c.preguntas.lista} />
+    </div>
+  </section>
+
+  <section class="sec sec--dark on-dark" id="evaluacion" aria-labelledby="ev-t">
+    <canvas class="satin" data-satin="deep" aria-hidden="true"></canvas>
+    <div class="wrap evalg">
+      <div class="evalg__copy">
+        <p class="label" data-reveal>{ev.etiqueta}</p>
+        <h2 class="h2" id="ev-t" data-split>{ev.titulo}</h2>
+        <p class="lead" data-reveal>{fill(ev.bajada)}</p>
+        <ol class="evalg__steps" data-stagger>
+          {ev.pasos.map((p: string, i: number) => <li><span>{i + 1}</span>{p}</li>)}
+        </ol>
+      </div>
+      <div class="frame" data-reveal>
+        <form class="card-form" id="biz" novalidate autocomplete="on">
+          <div class="banner" id="bizFail" role="alert" tabindex="-1" hidden>{sitio.mensajes.envioFallido}</div>
+          <div class="hp" aria-hidden="true"><label>{sitio.aria.trampa}<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="row2">
+            <div class="field"><label for="bEmpresa">{ev.empresa}</label><input class="inp" id="bEmpresa" autocomplete="organization" maxlength="120" aria-describedby="err-bEmpresa" /><p class="err" id="err-bEmpresa" hidden></p></div>
+            <div class="field"><label for="bRut">{ev.rut} <span class="opt-l">{ev.opcional}</span></label><input class="inp" id="bRut" maxlength="14" aria-describedby="h-bRut err-bRut" placeholder={ev.rutPlaceholder} /><p class="help" id="h-bRut">{ev.rutAyuda}</p><p class="err" id="err-bRut" hidden></p></div>
+            <div class="field"><label for="bNombre">{ev.nombre}</label><input class="inp" id="bNombre" autocomplete="name" maxlength="80" aria-describedby="err-bNombre" /><p class="err" id="err-bNombre" hidden></p></div>
+            <div class="field"><label for="bCargo">{ev.cargo} <span class="opt-l">{ev.opcional}</span></label><input class="inp" id="bCargo" autocomplete="organization-title" maxlength="80" aria-describedby="err-bCargo" /><p class="err" id="err-bCargo" hidden></p></div>
+            <div class="field"><label for="bEmail">{ev.correo}</label><input class="inp" id="bEmail" type="email" autocomplete="email" maxlength="120" aria-describedby="h-bEmail err-bEmail" placeholder={ev.correoPlaceholder} /><p class="help" id="h-bEmail">{ev.correoAyuda}</p><p class="err" id="err-bEmail" hidden></p></div>
+            <div class="field"><label for="bTel">{ev.telefono}</label><div class="prefix"><span>+56</span><input class="inp" id="bTel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="err-bTel" /></div><p class="err" id="err-bTel" hidden></p></div>
+            <div class="field"><label for="bTipo">{ev.tipo}</label>
+              <select class="inp" id="bTipo" aria-describedby="err-bTipo">
+                <option value="">{ev.tipoVacio}</option>
+                {apps.evaluacion.tiposInstalacion.map((t) => <option>{t}</option>)}
+              </select><p class="err" id="err-bTipo" hidden></p></div>
+            <div class="field"><label for="bSup">{ev.superficie} <span class="opt-l">{ev.opcional}</span></label><input class="inp" id="bSup" inputmode="numeric" maxlength="9" aria-describedby="h-bSup err-bSup" /><p class="help" id="h-bSup">{ev.superficieAyuda}</p><p class="err" id="err-bSup" hidden></p></div>
+          </div>
+          <fieldset class="fs">
+            <legend class="flabel">{ev.sedes}</legend>
+            <div class="chips">
+              {apps.evaluacion.sedes.map((s) => <label class="opt"><input type="radio" name="sedes" value={s} /><span>{s}</span></label>)}
+            </div>
+            <p class="err" id="err-sedes" hidden></p>
+          </fieldset>
+          <div class="field"><label for="bAdj">{ev.adjunto} <span class="opt-l">{ev.opcional}</span></label><input class="inp" id="bAdj" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" aria-describedby="h-bAdj err-bAdj" /><p class="help" id="h-bAdj">{fill(ev.adjuntoAyuda, { mb: apps.evaluacion.adjuntoMaxMB })}</p><p class="err" id="err-bAdj" hidden></p></div>
+          <div id="bizNav" class="wiz__nav wiz__nav--start">
+            <button type="submit" class="btn">{ev.enviar}<Arrow /></button>
+          </div>
+          <p class="micro">{ev.legal}{priv && <span> <a href={priv} data-nav class="tlink">{ev.privacidad}</a></span>}</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Coverage />
+
+  <script>
+    import '../scripts/empresas.js';
+  </script>
+</Base>

@@ -1,0 +1,77 @@
+# =====================================================================
+#  DEMETER · DATOS DE NEGOCIO
+#  ---------------------------------------------------------------------
+#  Este archivo concentra los números y datos de contacto que se repiten
+#  en todo el sitio. Cámbialos aquí y se actualizan en todas las páginas.
+#
+#  Para usar uno de estos datos dentro de cualquier texto del sitio,
+#  escribe su nombre entre llaves. Ejemplo:  "Garantía de {garantiaDias} días"
+#
+#  Los valores con XXXX o X son PROVISORIOS: reemplázalos antes de publicar.
+#  Si un dato provisorio queda sin cambiar, el build muestra una advertencia.
+# =====================================================================
+
+datos:
+  resolucionSeremi: "XXXX"
+  telefono: "+56 2 2XXX XXXX"
+  whatsapp: "569XXXXXXXX"          # solo números, con código de país (56)
+  correo: "contacto@demeter.cl"
+  horario: "lun a sáb, 8:00 a 20:00"
+
+  respuestaHogarMin: "20"          # minutos para responder una cotización Hogar
+  callbackMin: "15"                # minutos para devolver una llamada urgente
+  horaCorteMismoDia: "14:00"       # hasta qué hora se agenda visita el mismo día
+  reingresoHoras: "2"              # horas antes de volver al área tratada
+  garantiaDias: "30"
+  slaLlamadaHoras: "2"             # Empresas: horas para llamar ante emergencia
+  slaTerrenoHoras: "24"            # Empresas: horas para estar en terreno
+  propuestaEmpresasHoras: "48"
+  respuestaEmpresasHoras: "24"
+  seguroRcUF: "10.000"             # confirmar con la póliza vigente
+  precioDesde: "X"
+  aniosEquipo: "X"
+
+  razonSocial: "Razón social"
+  rut: "XX.XXX.XXX-X"
+  direccion: "Dirección"
+  fechaPrivacidad: "octubre de 2026"
+
+# ---------------------------------------------------------------------
+#  ENLACES
+#  Si un enlace queda vacío (""), no se muestra en el sitio.
+#  Excepción: "reporte" vacío lleva al reporte interactivo de Empresas.
+#  Solo se aceptan rutas del sitio (/...), https://, mailto: o tel:.
+# ---------------------------------------------------------------------
+enlaces:
+  portal: ""
+  google: ""
+  privacidad: "/privacidad/"      # borrador: revisar con asesoría legal
+  terminos: ""
+  trabaja: ""
+  reporte: ""                     # ej.: "/docs/reporte-ejemplo.pdf" (archivo en public/docs)
+  carpeta: ""                     # ej.: "/docs/carpeta-acreditaciones.pdf"
+
+# ---------------------------------------------------------------------
+#  FORMULARIOS
+#  URL (https) que recibe las solicitudes por POST: Formspree, Getform,
+#  tu CRM, etc. También se puede definir con la variable de entorno
+#  PUBLIC_FORM_ENDPOINT al hacer el build (tiene prioridad sobre este valor).
+#  Si queda vacía, el sitio NO finge envíos: abre un aviso con el mensaje
+#  ya redactado para enviarlo por WhatsApp o correo.
+# ---------------------------------------------------------------------
+formularios:
+  endpoint: ""
+
+# ---------------------------------------------------------------------
+#  MENSAJES PRELLENADOS DE WHATSAPP
+#  {comuna}, {plaga} y {tipo} se completan solos según lo que eligió la persona.
+# ---------------------------------------------------------------------
+whatsapp:
+  hogar: "Hola DEMETER, quiero cotizar un control de plagas para mi casa{comuna}."
+  plaga: "Hola DEMETER, tengo {plaga} en mi casa y quiero cotizar."
+  foto: "Hola DEMETER, les mando una foto de una plaga que no reconozco."
+  empresas: "Hola DEMETER, quiero cotizar un programa de control de plagas para mi {tipo}."
+  # Textos de relleno cuando aún no se sabe la comuna, la plaga o el tipo de instalación
+  conectorComuna: " en {comuna}"
+  plagaPorDefecto: "una plaga"
+  tipoPorDefecto: "empresa"

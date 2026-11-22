@@ -1,0 +1,427 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import Title from '../components/Title.astro';
+import Seals from '../components/Seals.astro';
+import Faq from '../components/Faq.astro';
+import Team from '../components/Team.astro';
+import Coverage from '../components/Coverage.astro';
+import ComunaSelect from '../components/ComunaSelect.astro';
+import { apps, paginas, sitio, ENDPOINT } from '../lib/content';
+import { fill, rich, link, telHref, waHref } from '../lib/rich';
+import { wheelSvg, artSvg } from '../lib/geo';
+import { Image } from 'astro:assets';
+import { img } from '../lib/img';
+
+const c = paginas.hogar;
+const q = c.cotizador;
+const u = c.urgencia;
+const hasTeam = apps.equipo.length > 0;
+const priv = link('privacidad', 'hogar');
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const data = {
+  lupa: c.lupa,
+  hallazgos: apps.hallazgos.map((f) => ({ x: f.x, y: f.y, t: fill(f.titulo), d: fill(f.texto) })),
+  lupaMs: Math.round(apps.lupaSegundosPorHallazgo * 1000),
+  estaciones: apps.estaciones.map((s) => ({ n: s.nombre, m: s.meses })),
+  rueda: { hoy: c.planes.rueda.hoy },
+  q: {
+    paso: q.paso, paso1Error: q.paso1Error, comunaError: q.comunaError, comunaFuera: q.comunaFuera,
+    comunaOkMismoDia: q.comunaOkMismoDia, comunaOkProgramada: q.comunaOkProgramada, correoError: q.correoError,
+    avisoAsunto: q.avisoAsunto, avisoTitulo: q.avisoTitulo, avisoPromesa: q.avisoPromesa, avisoIntro: q.avisoIntro, avisoListo: q.avisoListo,
+    nombreError: q.nombreError, fotoTipoError: q.fotoTipoError, planElegido: q.planElegido, plagaElegida: q.plagaElegida,
+    asunto: q.asunto, intro: q.intro, casiListo: q.casiListo, promesa: fill(q.promesa),
+    listoTitulo: q.listoTitulo, listoTexto: fill(q.listoTexto), listoConsejo: q.listoConsejo, campos: q.campos
+  },
+  noSeguro: apps.cotizador.opcionNoSeguro,
+  fotoMaxMB: apps.cotizador.fotoMaxMB,
+  u: { asunto: u.asunto, titulo: u.titulo, promesa: fill(u.promesa), intro: u.intro, listo: fill(u.listo), comunaError: q.comunaError }
+};
+const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.round(f.y * 4.8), r: [46, 48, 40, 34, 42][i % 5] }));
+---
+<Base page="hogar" seo={c.seo} nav={c.navegacion} cta={c.cta} plan data={data} footer={c.pie} mbar={c.barraMovil}>
+  <section class="hero hero--home" id="inicio" aria-labelledby="h1">
+    <div class="wrap hero-home">
+      <div class="hero-home__copy">
+        <p class="label" data-hero>{c.heroe.etiqueta}</p>
+        <Title tag="h1" class="h1" id="h1" split="hero" t={c.heroe.titulo} g={c.heroe.tituloGris} />
+        <p class="lead" data-hero>{fill(c.heroe.bajada)}</p>
+        <ul class="ticks" data-hero>{c.heroe.puntos.map((t: string) => <li>{fill(t)}</li>)}</ul>
+        <div class="hero__ctas" data-hero>
+          <a href="#cotizar" class="btn" data-magnetic>{c.heroe.cta}<Arrow /></a>
+          <a href={waHref('hogar')} class="btn btn--line" data-wa="hogar" target="_blank" rel="noopener noreferrer"><Icon id="i-wa" class="ic18" />{c.heroe.whatsapp}</a>
+        </div>
+        <p class="micro" data-hero>{fill(c.heroe.nota)}</p>
+      </div>
+
+      <figure class="lens" id="lens" data-hero aria-labelledby="lens-cap">
+        <div class="lens__frame">
+          <div class="lens__stage" id="lensStage">
+            <svg class="lens__base" viewBox="0 0 600 480" aria-hidden="true"><use href="#plan" /></svg>
+            <div class="lens__reveal" id="lensReveal" aria-hidden="true">
+              <svg class="lens__hidden" viewBox="0 0 600 480">
+                <use href="#plan" />
+                <g class="finds">
+                  <radialGradient id="heat"><stop offset="0" stop-color="#a8744a" stop-opacity=".55" /><stop offset="1" stop-color="#a8744a" stop-opacity="0" /></radialGradient>
+                  {heat.map((p) => <circle cx={p.cx} cy={p.cy} r={p.r} fill="url(#heat)" />)}
+                  <path class="trail" d="M150 404V386C150 376 140 372 128 372H58V276H292V182H316V96" />
+                  <g class="bugs"><ellipse cx="452" cy="96" rx="4" ry="6" transform="rotate(30 452 96)" /><ellipse cx="482" cy="104" rx="4" ry="6" transform="rotate(-20 482 104)" /><ellipse cx="466" cy="112" rx="3.5" ry="5.5" transform="rotate(70 466 112)" /><ellipse cx="494" cy="88" rx="3" ry="5" transform="rotate(10 494 88)" /></g>
+                  <g class="spider" transform="translate(534 346)"><circle r="5" /><circle cy="-7" r="3" /><path d="M-4-2l-9-7-4 3M-5 1h-11l-3 4M-4 3l-7 8-1 5M4-2l9-7 4 3M5 1h11l3 4M4 3l7 8 1 5" /></g>
+                  <g class="pipe"><circle cx="520" cy="282" r="9" /><circle cx="520" cy="282" r="15" stroke-dasharray="3 4" /></g>
+                  <path class="crack" d="M176 452L188 440L184 432L198 424L194 414L206 406" />
+                  <g class="ants"><circle cx="212" cy="398" r="2" /><circle cx="218" cy="386" r="2" /><circle cx="222" cy="372" r="2" /><circle cx="230" cy="360" r="2" /><circle cx="236" cy="346" r="2" /><circle cx="244" cy="334" r="2" /></g>
+                </g>
+              </svg>
+            </div>
+            <div class="lens__glass" id="lensGlass" aria-hidden="true"><span class="lens__tick"></span></div>
+          </div>
+          <div class="lens__card" id="lensCard">
+            <p class="lens__k"><span id="lensNum">00</span> · {c.lupa.numeroEtiqueta}</p>
+            <p class="lens__t" id="lensTitle">{c.lupa.inicialTitulo}</p>
+            <p class="lens__d" id="lensDesc">{c.lupa.inicialTexto}</p>
+          </div>
+        </div>
+        <figcaption class="lens__cap" id="lens-cap">
+          <span class="lens__hint"><span class="hint-fine">{c.lupa.pistaMouse}</span><span class="hint-touch">{c.lupa.pistaTactil}</span></span>
+          <span class="lens__ctrl">
+            <button type="button" class="lens__pause" id="lensPause" aria-pressed="false">{c.lupa.pausar}</button>
+            <span class="lens__spots" role="group" aria-label={c.lupa.puntosAria} id="lensSpots">
+              {apps.hallazgos.map((f, i) => <button type="button" class="lens__spot" data-f={i} aria-pressed="false" aria-label={`${c.lupa.hallazgoAria} ${i + 1}: ${fill(f.titulo)}`}>{i + 1}</button>)}
+            </span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" id="respaldo" aria-label={sitio.aria.respaldo}>
+    <div class="wrap">
+      <Seals />
+      <div class="proofrow">
+        <a href="#garantia" class="proofcard" data-reveal>
+          <span class="proofcard__ic"><Icon id="i-shield" /></span>
+          <span set:html={rich(c.pruebas.garantia)} />
+          <Icon id="i-arrow" class="ic16 proofcard__go" />
+        </a>
+        <a href="#cobertura" class="proofcard proofcard--dk" data-reveal>
+          <span class="proofcard__ic"><Icon id="i-pin" /></span>
+          <span set:html={rich(c.pruebas.cobertura)} />
+          <Icon id="i-arrow" class="ic16 proofcard__go" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper sec--round" id="plagas" aria-labelledby="plagas-t">
+    <div class="wrap">
+      <div class="sec__head flow__head">
+        <div>
+          <p class="label" data-reveal>{c.plagas.etiqueta}</p>
+          <h2 class="h2" id="plagas-t" data-split>{c.plagas.titulo}</h2>
+          <p class="lead" data-reveal>{fill(c.plagas.bajada)}</p>
+        </div>
+        <svg class="flow__check draw-ic draw-ic--light" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M12 47L42 20L72 47" pathLength="1" style="--d:0s" />
+          <path d="M19 41V82H64" pathLength="1" style="--d:.35s" />
+          <path d="M36 82V64H48V82" pathLength="1" style="--d:.7s" />
+          <path d="M65 41V48" pathLength="1" style="--d:.55s" />
+          <circle class="lens" cx="70" cy="64" r="15" pathLength="1" style="--d:1s" />
+          <path class="lens" d="M80.6 74.6L91 85" pathLength="1" style="--d:1.6s" />
+        </svg>
+      </div>
+      <div class="specimens" id="specimens" data-stagger>
+        {apps.plagas.map((p, i) => {
+          const ask = !p.chip;
+          return (
+            <button type="button" class:list={['spec', { 'spec--ask': ask }]} data-pest={i} data-cursor={ask ? c.plagas.cursorFoto : c.plagas.cursorFicha} {...(ask ? { 'data-wa': 'foto' } : {})}>
+              <span class="spec__plate"><span class="spec__no">N.º {pad(i + 1)}</span><span class="spec__pin" aria-hidden="true"></span>{p.imagen
+                ? <Image src={img(p.imagen)} alt="" class="spec__art spec__art--img" widths={[320, 480, 640]} sizes="(min-width: 960px) 20vw, 45vw" loading="lazy" />
+                : <Fragment set:html={artSvg(p.dibujo)} />}</span>
+              <span class="spec__body">
+                <span class="spec__name">{p.nombre}</span><span class="spec__latin">{p.cientifico}</span>
+                {!ask && <span class="spec__wh"><Icon id="i-pin" />{p.donde}</span>}
+                <span class="spec__go">{ask ? c.plagas.mandarFoto : c.plagas.verTratamiento}<Icon id="i-arrow" /></span>
+              </span>
+            </button>
+          );
+        })}
+        <div class="spec spec--cta on-dark">
+          <p class="label">{c.plagas.ctaEtiqueta}</p>
+          <div><p class="spec__name">{c.plagas.ctaTitulo}</p><a href="#cotizar" class="btn btn--tan btn--sm spec__btn">{c.plagas.ctaBoton}<Arrow /></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="seguridad" aria-labelledby="seg-t">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label" data-reveal>{c.seguridad.etiqueta}</p>
+          <Title class="h2" id="seg-t" t={c.seguridad.titulo} g={c.seguridad.tituloGris} />
+        </div>
+        <p class="lead" data-reveal>{fill(c.seguridad.bajada)}</p>
+      </div>
+      <div class="bento4" data-stagger>
+        {c.seguridad.tarjetas.map((t: { icono: string; color: string; titulo: string; texto: string }, i: number) => (
+          <article class:list={['tile', `tile--${t.color}`, { 'on-dark': t.color === 'forest' }]}><span class="tile__n">{pad(i + 1)}</span><span class="tile__ic"><Icon id={t.icono} /></span><h3 class="h3">{t.titulo}</h3><p>{fill(t.texto)}</p></article>
+        ))}
+      </div>
+      {apps.productos.length > 0 && (
+        <div class="acc acc--single" id="prodAcc" data-reveal>
+          <button type="button" class="acc__btn" id="prodBtn" aria-expanded="false" aria-controls="prodPanel"><span>{c.seguridad.productos.boton}</span><span class="acc__pm" aria-hidden="true"></span></button>
+          <div class="acc__panel" id="prodPanel" role="region" aria-labelledby="prodBtn" inert><div>
+            <div class="tablewrap">
+              <table class="prod">
+                <caption class="sr">{c.seguridad.productos.leyenda}</caption>
+                <thead><tr>{c.seguridad.productos.columnas.map((col: string) => <th scope="col">{col}</th>)}</tr></thead>
+                <tbody>{apps.productos.map((r) => <tr><td>{r.producto}</td><td>{r.principioActivo}</td><td>{r.categoria}</td><td>{r.registroIsp}</td><td>{r.reingreso}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div></div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="sec sec--dark on-dark steps-sec" id="como-trabajamos" aria-labelledby="met-t">
+    <canvas class="satin" data-satin="deep" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec__head flow__head">
+        <div>
+          <p class="label" data-reveal>{c.metodo.etiqueta}</p>
+          <Title class="h2 flow__t" id="met-t" flow t={c.metodo.titulo} g={c.metodo.tituloGris} />
+          <p class="lead" data-reveal>{fill(c.metodo.bajada)}</p>
+        </div>
+        <svg class="flow__check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1" /><path d="M30 51.5L44 65.5L71 36.5" pathLength="1" /></svg>
+      </div>
+      <ol class="flow" id="stepsList">
+        {c.metodo.pasos.map((p: { icono: string; titulo: string; texto: string }, i: number) => (
+          <li class="flow__step"><span class="flow__node" aria-hidden="true"><Icon id={p.icono} /></span><div class="flow__card"><span class="flow__n">{pad(i + 1)}</span><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="planes" aria-labelledby="planes-t">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label" data-reveal>{c.planes.etiqueta}</p>
+          <Title class="h2" id="planes-t" t={c.planes.titulo} g={c.planes.tituloGris} />
+        </div>
+        <p class="lead" data-reveal>{fill(c.planes.bajada)}</p>
+      </div>
+      <div class="plans">
+        {c.planes.lista.map((pl: { nombre: string; para: string; texto: string; destacado?: boolean; sello?: string }) => pl.destacado ? (
+          <article class="plan plan--star on-dark" data-reveal>
+            {pl.sello && <span class="plan__badge">{pl.sello}</span>}
+            <p class="label">{pl.para}</p>
+            <h3 class="h2 plan__t">{pl.nombre}</h3>
+            <p>{fill(pl.texto)}</p>
+            <div class="wheel" id="wheel">
+              <div class="wheel__dial" id="wheelDial" aria-hidden="true" set:html={wheelSvg(c.planes.rueda.hoy)} />
+              <div class="wheel__info">
+                <div class="wheel__tabs" role="tablist" aria-label={c.planes.rueda.aria} id="wheelTabs">
+                  {apps.estaciones.map((s, i) => <button type="button" role="tab" class="wheel__tab" id={`wt${i}`} aria-controls={`wp${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-s={i}>{s.nombre}</button>)}
+                </div>
+                {apps.estaciones.map((s, i) => (
+                  <div class="wheel__panel" role="tabpanel" id={`wp${i}`} aria-labelledby={`wt${i}`} hidden={i !== 0}>
+                    {s.imagen && <Image src={img(s.imagen)} alt="" class="wheel__vig" width={240} height={240} densities={[1, 2]} loading="lazy" />}
+                    <p class="when">{s.rotulo}<span class="now-tag" hidden> · {c.planes.rueda.estasAqui}</span></p>
+                    <p>{fill(s.aparece)}</p>
+                    <p><strong>{c.planes.rueda.enLaVisita}</strong> {fill(s.hacemos)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p class="wheel__note">{c.planes.rueda.nota}</p>
+            <button type="button" class="btn btn--tan" data-plan={pl.nombre}>{c.planes.boton}<Arrow /></button>
+          </article>
+        ) : (
+          <article class="plan" data-reveal>
+            <p class="label label--dk">{pl.para}</p>
+            <h3 class="h2 plan__t">{pl.nombre}</h3>
+            <p>{fill(pl.texto)}</p>
+            <button type="button" class="btn btn--line" data-plan={pl.nombre}>{c.planes.boton}</button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper sec--round" id="equipo" aria-labelledby="eq-t">
+    <div class="wrap team-sec">
+      <div class="team-sec__main">
+        <p class="label" data-reveal>{c.equipo.etiqueta}</p>
+        <h2 class="h2" id="eq-t" data-split>{c.equipo.titulo}</h2>
+        <p class="lead" data-reveal>{fill(hasTeam ? c.equipo.conEquipo : c.equipo.sinEquipo)}</p>
+        <Team />
+      </div>
+      <div class="team-sec__side">
+        <article class="promise" id="certificado" data-reveal>
+          <span class="tile__ic"><Icon id="i-doc" /></span>
+          <h3 class="h3">{c.equipo.certificadoTitulo}</h3>
+          <p>{fill(c.equipo.certificadoTexto)}</p>
+        </article>
+        <article class="promise promise--tan" id="garantia" data-reveal>
+          <span class="tile__ic"><Icon id="i-shield" /></span>
+          <h3 class="h3">{c.equipo.garantiaTitulo}</h3>
+          <p>{fill(c.equipo.garantiaTexto)}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hogar-faq" aria-label={sitio.aria.preguntasCotizador}>
+    <div class="wrap faqq">
+      <div id="preguntas" class="faqq__faq">
+        <p class="label" data-reveal>{c.preguntas.etiqueta}</p>
+        <h2 class="h3x" data-split>{sitio.preguntas.titulo}</h2>
+        <Faq items={c.preguntas.lista} />
+      </div>
+
+      <div id="cotizar" class="faqq__form">
+        <p class="label" data-reveal>{q.etiqueta}</p>
+        <h2 class="h3x" data-split>{q.titulo}</h2>
+        <p class="lead" data-reveal>{fill(q.bajada)}</p>
+
+        <div class="frame" data-reveal>
+          <form class="card-form" id="wiz" novalidate autocomplete="on">
+            <div class="banner" id="wizFail" role="alert" tabindex="-1" hidden>{sitio.mensajes.envioFallido}</div>
+            <div class="hp" aria-hidden="true"><label>{sitio.aria.trampa}<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="wiz__top">
+              <p class="label label--dk" aria-live="polite" id="wStep">{fill(q.paso, { n: 1, total: 4 })}</p>
+              <p class="wiz__pre" id="wPlan" hidden></p>
+            </div>
+            <div class="bar" aria-hidden="true"><span id="wBar"></span></div>
+
+            <fieldset data-step="1">
+              <legend class="q" tabindex="-1">{q.paso1}</legend>
+              <div class="bento">
+                {apps.cotizador.lugares.map((l) => (
+                  <label class="opt"><input type="radio" name="lugar" value={l.valor} data-empresas={l.avisoEmpresas ? '1' : undefined} /><span><span class="tile-top"><i class="tile-ic"><Icon id={l.icono} /></i><b class="tile-check"><Icon id="i-check" /></b></span><span class="tile-lbl">{l.valor}</span><Icon id={l.icono} class="tile-ghost" /></span></label>
+                ))}
+              </div>
+              <div class="notice" id="officeNotice" hidden set:html={rich(q.avisoEmpresas)} />
+              <p class="err" id="e1" hidden>{q.paso1Error}</p>
+            </fieldset>
+
+            <fieldset data-step="2" hidden>
+              <legend class="q" tabindex="-1">{q.paso2}</legend>
+              <div class="field">
+                <label for="wComuna">{q.comuna}</label>
+                <ComunaSelect id="wComuna" describedby="e2" withOut />
+              </div>
+              <p class="ok" id="comunaOk" hidden></p>
+              <p class="err" id="e2" hidden></p>
+              <div class="field" id="outWrap" hidden>
+                <label for="outEmail">{q.correo}</label>
+                <div class="inline">
+                  <input class="inp" id="outEmail" type="email" autocomplete="email" maxlength="120" placeholder={q.correoPlaceholder} />
+                  <button type="button" class="btn btn--sm btn--line" id="outBtn">{q.avisenme}</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset data-step="3" hidden>
+              <legend class="q" tabindex="-1">{q.paso3}</legend>
+              <p class="help">{q.paso3Ayuda}</p>
+              <div class="chips" id="pestChips">
+                {apps.cotizador.plagas.map((p) => <label class="opt"><input type="checkbox" name="plaga" value={p} /><span>{p}</span></label>)}
+              </div>
+              <p class="err" id="e3" hidden>{q.paso3Error}</p>
+            </fieldset>
+
+            <fieldset data-step="4" hidden>
+              <legend class="q" tabindex="-1">{q.paso4}</legend>
+              <div class="row2">
+                <div class="field">
+                  <label for="wNombre">{q.nombre}</label>
+                  <input class="inp" id="wNombre" name="nombre" autocomplete="given-name" maxlength="80" aria-describedby="eNombre" />
+                  <p class="err" id="eNombre" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="wCel">{q.celular}</label>
+                  <div class="prefix"><span>+56</span><input class="inp" id="wCel" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="eCel" placeholder={q.celularPlaceholder} /></div>
+                  <p class="err" id="eCel" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="wFoto">{q.foto} <span class="opt-l">{q.opcional}</span></label>
+                <input class="inp" id="wFoto" type="file" accept="image/*,.heic,.heif" aria-describedby="hFoto eFoto" />
+                <p class="help" id="hFoto">{q.fotoAyuda}</p>
+                <p class="err" id="eFoto" hidden></p>
+              </div>
+            </fieldset>
+
+            <div class="wiz__nav" id="wizNav">
+              <button type="button" class="btn btn--line" id="wBack" hidden>{q.volver}</button>
+              <button type="button" class="btn" id="wNext">{q.continuar}<Arrow /></button>
+              <button type="button" class="btn" id="wSubmit" hidden>{q.enviar}<Arrow /></button>
+            </div>
+            <p class="micro" id="wLegal" hidden>{q.legal}{priv && <span> <a href={priv} data-nav class="tlink">{q.privacidad}</a></span>}</p>
+          </form>
+        </div>
+
+        <div class="urgent" data-reveal>
+          <p set:html={rich(u.texto)} />
+        </div>
+        {ENDPOINT ? (
+          <>
+            <div class="banner" id="cbFail" role="alert" tabindex="-1" hidden>{u.formFallo}</div>
+            <form class="card-form card-form--dk on-dark cb" id="cbForm" novalidate>
+              <div class="hp" aria-hidden="true"><label>{sitio.aria.trampa}<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+              <h3 class="h3">{u.formTitulo}</h3>
+              <div class="field">
+                <label for="cbCel">{q.celular}</label>
+                <div class="prefix"><span>+56</span><input class="inp" id="cbCel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="cbCelErr" placeholder={q.celularPlaceholder} /></div>
+                <p class="err" id="cbCelErr" hidden></p>
+              </div>
+              <div class="field">
+                <label for="cbComuna">{q.comuna}</label>
+                <ComunaSelect id="cbComuna" describedby="cbComunaErr" />
+                <p class="err" id="cbComunaErr" hidden></p>
+              </div>
+              <button class="btn btn--tan btn--full" type="submit">{u.formBoton}<Arrow icon="i-phone" /></button>
+              <p class="micro">{fill(u.formNota)}</p>
+            </form>
+          </>
+        ) : (
+          <div class="card-form card-form--dk on-dark cb" id="cbForm">
+            <h3 class="h3">{u.llamarTitulo}</h3>
+            <p class="micro">{fill(u.llamarNota)}</p>
+            <a class="btn btn--tan btn--full" href={telHref()} data-call="urgente">{fill(u.llamarBoton)}<Arrow icon="i-phone" /></a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <Coverage />
+
+  <Fragment slot="templates">
+    {apps.plagas.filter((p) => p.chip).map((p) => (
+      <template id={`sheet-${apps.plagas.indexOf(p)}`}>
+        <div class="sheet">
+          <div class="sheet__head"><span class="sheet__art">{p.imagen
+            ? <Image src={img(p.imagen)} alt="" width={144} height={144} densities={[1, 2]} />
+            : <Fragment set:html={artSvg(p.dibujo, '')} />}</span><div><p class="label">{c.plagas.fichaEtiqueta}</p><h2 class="h3x" id="modalTitle">{p.nombre}</h2><p class="spec__latin">{p.cientifico}</p></div></div>
+          <span class="sheet__where"><Icon id="i-pin" />{c.plagas.fichaDonde} {p.donde}</span>
+          <p class="lead">{fill(p.tratamiento)}</p>
+          {p.senales && <div class="sheet__sign"><p class="label label--dk">{c.plagas.fichaSenales}</p><p>{fill(p.senales)}</p></div>}
+          <ol class="sheet__steps">{apps.pasos.map((s, i) => <li><b>{pad(i + 1)}</b><strong>{s.titulo}</strong><p>{fill(s.texto)}</p></li>)}</ol>
+          <div class="sheet__cta">
+            <button type="button" class="btn" data-quote-pest={p.chip}>{c.plagas.fichaCotizar}<Arrow /></button>
+            <a href={waHref('plaga', p.nombre.toLowerCase())} class="btn btn--line" data-wa="plaga" data-wa-arg={p.nombre.toLowerCase()} target="_blank" rel="noopener noreferrer">{c.plagas.fichaWhatsapp}</a>
+          </div>
+        </div>
+      </template>
+    ))}
+  </Fragment>
+  <script>
+    import '../scripts/hogar.js';
+  </script>
+</Base>

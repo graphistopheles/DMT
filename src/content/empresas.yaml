@@ -1,0 +1,183 @@
+# =====================================================================
+#  PÁGINA EMPRESAS Y COMUNIDADES (/empresas/)
+#  Formato: {dato} en cualquier texto. **negrita** y [enlace](/ruta/) solo en
+#  párrafos largos (respuestas, avisos, textos legales); en titulares y botones se quitan.
+#  "titulo" + "tituloGris": la segunda parte se muestra en gris claro.
+#  Los datos de las mini apps (industrias, programas, carpeta, reporte)
+#  están en apps.yaml.
+# =====================================================================
+
+seo:
+  titulo: "Control de plagas para empresas y comunidades · DEMETER Pest Management"
+  descripcion: "Certificados válidos ante la SEREMI, reportes listos para auditoría y visitas fuera de tu horario. Propuesta técnica en {propuestaEmpresasHoras} horas hábiles."
+
+navegacion:
+  - { texto: "Industrias",   ancla: "industrias" }
+  - { texto: "Método",       ancla: "metodo" }
+  - { texto: "Cumplimiento", ancla: "cumplimiento" }
+  - { texto: "Programas",    ancla: "programas" }
+  - { texto: "Portal",       ancla: "portal" }
+cta: { texto: "Solicitar evaluación", ancla: "evaluacion", menu: "Evaluación" }
+
+heroe:
+  etiqueta: "Para empresas y comunidades"
+  titulo: "Tu carpeta sanitaria al día."
+  tituloGris: "Tu operación, sin pausas."
+  bajada: "Control de plagas con método, certificados válidos ante la SEREMI y reportes listos para fiscalizaciones y auditorías. Trabajamos cuando tu operación descansa."
+  puntos:
+    - "Certificados válidos ante la SEREMI y para fiscalizaciones DS 594"
+    - "Reportes digitales listos para auditoría"
+    - "Visitas de noche, fines de semana o en cambio de turno"
+  cta: "Solicitar evaluación técnica"
+  reporte: "Ver un reporte de ejemplo"
+  nota: "Propuesta en {propuestaEmpresasHoras} horas hábiles. Emitimos factura y trabajamos con orden de compra."
+  tarjetas:
+    visitaK: "Próxima visita"
+    visitaT: "Martes · 23:00 h"
+    visitaD: "Turno noche, sin interrumpir la operación"
+    certK: "Certificado de visita"
+    certT: "Listo para auditoría"
+    certLista: ["Plano de estaciones", "Productos aplicados", "Acciones correctivas"]
+    emergenciaK: "Emergencia"
+    emergenciaT: "Te llamamos en {slaLlamadaHoras} h"
+
+industrias:
+  etiqueta: "Industrias"
+  titulo: "Cada operación tiene su riesgo. Y su fiscalizador."
+  bajada: "Diseñamos el programa según lo que te exige tu fiscalizador y lo que piden tus clientes."
+  programa: "Programa"
+
+metodo:
+  etiqueta: "Método"
+  titulo: "Manejo Integrado de Plagas:"
+  tituloGris: "primero, el diagnóstico."
+  pasos:
+    - { icono: i-eye,    titulo: "Inspeccionamos", texto: "Levantamos riesgos y puntos críticos, y dibujamos el plano de estaciones de control." }
+    - { icono: i-moon,   titulo: "Controlamos",    texto: "Aplicación focalizada, en el horario que no interrumpe tu operación." }
+    - { icono: i-shield, titulo: "Prevenimos",     texto: "Medidas de exclusión y acciones correctivas, ordenadas por prioridad." }
+    - { icono: i-doc,    titulo: "Registramos",    texto: "Reporte y certificado en tu portal, listos para auditoría." }
+
+cumplimiento:
+  etiqueta: "Cumplimiento"
+  titulo: "Todo lo que te va a pedir el fiscalizador,"
+  tituloGris: "en una carpeta."
+  bajada: "Revisa cada documento. Si falta uno el día de la fiscalización, el problema es tuyo. Con nosotros no falta ninguno."
+  descargar: "Descargar carpeta de acreditaciones"
+  descargarNota: "PDF directo, sin formularios."
+  pestanasAria: "Documentos de la carpeta"
+  portada: "Carpeta de acreditaciones"
+  contador: "{n} de {n} documentos incluidos"
+  documento: "Documento {i} de {n}"
+  incluido: "Incluido"
+
+programas:
+  etiqueta: "Programas"
+  titulo: "Un contrato. Cero pendientes."
+  bajada: "Calendario, visitas, certificados y reportes los gestionamos nosotros. Tú solo revisas el portal. Frecuencia mensual, bimestral o trimestral, según tu nivel de riesgo."
+  para: "Para"
+  boton: "Cotizar este programa"
+
+portal:
+  etiqueta: "Portal"
+  titulo: "Un reporte digital"
+  tituloGris: "en cada visita."
+  bajada: "Tu carpeta sanitaria, también en digital. Todo queda registrado y a un clic cuando te lo pidan. Toca una estación del plano para ver su estado."
+  funciones:
+    - { icono: i-qr,    texto: "Plano de estaciones con código QR" }
+    - { icono: i-chart, texto: "Tendencias de actividad por zona y por mes" }
+    - { icono: i-doc,   texto: "Certificados, fichas técnicas y hojas de seguridad descargables" }
+    - { icono: i-bell,  texto: "Alertas cuando un técnico registra un hallazgo" }
+  descargar: "Descargar reporte de ejemplo"
+  planoAria: "Plano de estaciones de ejemplo. Toca una estación para ver su estado."
+  estacionAria: "Estación"
+  leyendaOk: "Sin actividad"
+  leyendaAlerta: "Hallazgo con acción correctiva"
+  actividad: "Actividad por mes"
+  graficoAria: "Gráfico de ejemplo de actividad mensual"
+
+sla:
+  etiqueta: "Garantía y SLA"
+  titulo: "Tiempos de respuesta firmados en tu contrato."
+  texto: "Ante una emergencia te llamamos en **{slaLlamadaHoras} horas** y estamos en terreno en **{slaTerrenoHoras} horas**. Queda firmado en tu contrato, con refuerzos sin costo entre visitas."
+  avisas: "Nos avisas"
+  llamamos: "Te llamamos"
+  terreno: "En terreno"
+
+equipo:
+  etiqueta: "Equipo"
+  titulo: "Quién responde por tu operación"
+  conEquipo: "Detrás de DEMETER hay un equipo con {aniosEquipo} años en control de plagas. Estas son las personas que van a estar en terreno."
+  sinEquipo: "Aplicadores con credencial SEREMI vigente, uniformados e identificados, que trabajan en el horario de tu operación."
+  resena: "**¿Ya trabajamos juntos?** Cuéntalo en Google."
+
+preguntas:
+  etiqueta: "Preguntas"
+  lista:
+    - { p: "¿Sus certificados son válidos ante la SEREMI?", r: "Sí. Emitimos un certificado foliado con nuestra Resolución Sanitaria N.º {resolucionSeremi} y la firma del aplicador acreditado." }
+    - { p: "¿Pueden trabajar fuera de horario?", r: "Sí. Coordinamos visitas de noche, en fines de semana o en tus cambios de turno." }
+    - { p: "¿Qué incluye el reporte?", r: "Plano de estaciones, hallazgos, productos aplicados, acciones correctivas y tendencias. Todo queda en tu portal." }
+    - { p: "¿Tienen seguro de responsabilidad civil?", r: "Sí, por {seguroRcUF} UF. Te enviamos la póliza vigente junto con la propuesta." }
+    - { p: "¿Atienden varias sucursales?", r: "Sí. Un solo contrato, un solo portal y reportes separados por sede." }
+    - { p: "¿Participan en licitaciones?", r: "Sí. Adjunta las bases en el formulario y respondemos con propuesta técnica y económica." }
+    - { p: "¿Emiten factura y trabajan con orden de compra?", r: "Sí, ambas." }
+
+evaluacion:
+  etiqueta: "Evaluación técnica"
+  titulo: "Solicita una evaluación técnica"
+  bajada: "Visitamos tu instalación, levantamos los riesgos y te enviamos una propuesta en {propuestaEmpresasHoras} horas hábiles."
+  pasos: ["Completas el formulario", "Coordinamos la visita técnica", "Recibes la propuesta técnica y económica"]
+  empresa: "Empresa o comunidad"
+  empresaError: "Escribe el nombre de la empresa o comunidad."
+  rut: "RUT de la empresa"
+  rutAyuda: "Con o sin puntos."
+  rutPlaceholder: "76.123.456-0"
+  rutError: "Revisa el RUT: el dígito verificador no coincide."
+  nombre: "Tu nombre"
+  nombreError: "Escribe tu nombre."
+  cargo: "Tu cargo"
+  correo: "Correo de trabajo"
+  correoAyuda: "Aquí te llegará la propuesta."
+  correoPlaceholder: "nombre@empresa.cl"
+  correoError: "Al correo le falta la @ o el dominio. Ejemplo: nombre@empresa.cl."
+  telefono: "Teléfono directo"
+  telefonoError: "Ingresa un teléfono de 9 dígitos."
+  tipo: "Tipo de instalación"
+  tipoVacio: "Elige una opción"
+  tipoError: "Elige el tipo de instalación."
+  superficie: "Superficie aproximada en m²"
+  superficieAyuda: "Un estimado basta."
+  superficieError: "Ingresa un número mayor que 0, o deja el campo vacío."
+  sedes: "¿Cuántas sedes?"
+  sedesError: "Elige cuántas sedes tienes."
+  adjunto: "Bases o términos de referencia"
+  adjuntoAyuda: "PDF, Word o Excel, hasta {mb} MB."
+  adjuntoTipoError: "Sube un archivo PDF, Word o Excel."
+  opcional: "(opcional)"
+  enviar: "Solicitar evaluación técnica"
+  legal: "Tratamos tus datos con confidencialidad. Sin correos comerciales que no pediste."
+  privacidad: "Política de privacidad"
+  errores: "Hay {n} campos por revisar."
+  error1: "Hay 1 campo por revisar."
+  # Mensaje que se envía
+  asunto: "Solicitud de evaluación técnica · {empresa}"
+  intro: "Hola DEMETER, quiero solicitar una evaluación técnica."
+  casiListo: "Casi listo, {nombre}."
+  promesa: "te responderemos en menos de {respuestaEmpresasHoras} horas hábiles para coordinar la visita."
+  listoTitulo: "Gracias, {nombre}."
+  listoTexto: "Tu solicitud ya está con nuestro equipo técnico. Te escribiremos a {correo} en menos de {respuestaEmpresasHoras} horas hábiles para coordinar la visita."
+  # Nombres de los campos en el mensaje que recibe DEMETER
+  campos:
+    empresa: "Empresa"
+    rut: "RUT"
+    contacto: "Contacto"
+    cargo: "Cargo"
+    correo: "Correo"
+    telefono: "Teléfono"
+    tipo: "Tipo de instalación"
+    superficie: "Superficie (m²)"
+    sedes: "Sedes"
+
+pie:
+  cta: "Solicitar evaluación técnica"
+  carpeta: "Descargar acreditaciones"
+barraMovil: "Solicitar"

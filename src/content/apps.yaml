@@ -1,0 +1,254 @@
+# =====================================================================
+#  DEMETER · DATOS DE LAS MINI APPS
+#  ---------------------------------------------------------------------
+#  Aquí viven los números y textos de los elementos interactivos:
+#  lupa de inspección, vitrina de plagas, rueda de estaciones, cotizador,
+#  mapa de cobertura, carpeta de acreditaciones, reporte de ejemplo, etc.
+#
+#  Puedes usar datos de negocio entre llaves, ej.: {garantiaDias}.
+#  Puedes agregar o quitar elementos de cada lista: el sitio se adapta.
+# =====================================================================
+
+# --- Sellos de respaldo (Inicio, Hogar y Empresas) --------------------
+# icono: nombre de un ícono del sprite (i-shield, i-flask, i-badge, i-umbrella, i-doc...)
+sellos:
+  - { icono: i-shield,   titulo: "SEREMI de Salud RM", texto: "Resolución Sanitaria N.º {resolucionSeremi}" }
+  - { icono: i-flask,    titulo: "ISP",                texto: "Solo productos registrados" }
+  - { icono: i-badge,    titulo: "Aplicadores",        texto: "Credencial SEREMI vigente" }
+  - { icono: i-umbrella, titulo: "Seguro",             texto: "Responsabilidad civil por {seguroRcUF} UF" }
+  - { icono: i-doc,      titulo: "Certificado",        texto: "Digital, en cada visita" }
+
+# --- Cobertura: mapa y selectores de comuna ---------------------------
+# Comunas destacadas en el mapa. mismoDia: true = visita el mismo día.
+# lat/lon: coordenadas aproximadas (el mapa cubre el Gran Santiago).
+comunas:
+  - { nombre: "Las Condes",        lat: -33.410, lon: -70.555, mismoDia: true }
+  - { nombre: "Vitacura",          lat: -33.390, lon: -70.595, mismoDia: true }
+  - { nombre: "Lo Barnechea",      lat: -33.352, lon: -70.518, mismoDia: true }
+  - { nombre: "La Reina",          lat: -33.445, lon: -70.540, mismoDia: true }
+  - { nombre: "Providencia",       lat: -33.430, lon: -70.610, mismoDia: true }
+  - { nombre: "Ñuñoa",             lat: -33.456, lon: -70.598, mismoDia: true }
+  - { nombre: "Chicureo (Colina)", lat: -33.285, lon: -70.650, mismoDia: true }
+  - { nombre: "Colina",            lat: -33.200, lon: -70.675, mismoDia: false }
+  - { nombre: "Pudahuel",          lat: -33.440, lon: -70.760, mismoDia: false }
+  - { nombre: "Quilicura",         lat: -33.360, lon: -70.730, mismoDia: false }
+  - { nombre: "San Bernardo",      lat: -33.592, lon: -70.700, mismoDia: false }
+
+# Resto del Gran Santiago (visita programada). Aparecen en los selectores.
+comunasResto:
+  - "Cerrillos"
+  - "Cerro Navia"
+  - "Conchalí"
+  - "El Bosque"
+  - "Estación Central"
+  - "Huechuraba"
+  - "Independencia"
+  - "La Cisterna"
+  - "La Florida"
+  - "La Granja"
+  - "La Pintana"
+  - "Lo Espejo"
+  - "Lo Prado"
+  - "Macul"
+  - "Maipú"
+  - "Pedro Aguirre Cerda"
+  - "Peñalolén"
+  - "Puente Alto"
+  - "Quinta Normal"
+  - "Recoleta"
+  - "Renca"
+  - "San Joaquín"
+  - "San Miguel"
+  - "San Ramón"
+  - "Santiago"
+
+# --- Equipo en terreno ---------------------------------------------------
+# Mientras esté vacío, la grilla de personas no se muestra.
+# Ejemplo:  - { nombre: "Ana Pérez", especialidad: "Técnica aplicadora", foto: "/team/ana.webp" }
+equipo: []
+
+# --- Productos (Hogar · desplegable "Qué productos usamos") ---------------
+# Mientras esté vacío, el desplegable no se muestra.
+# Ejemplo:  - { producto: "X", principioActivo: "X", categoria: "IV", registroIsp: "P-000/00", reingreso: "2 h" }
+productos: []
+
+# --- Pasos del método (ficha de cada plaga en Hogar) ----------------------
+pasos:
+  - { titulo: "Inspeccionamos", texto: "Buscamos por dónde entran, dónde se esconden y qué las atrae." }
+  - { titulo: "Controlamos",    texto: "Aplicamos solo donde hace falta, con productos de baja toxicidad." }
+  - { titulo: "Prevenimos",     texto: "Sellamos accesos y te dejamos recomendaciones para tu casa." }
+  - { titulo: "Registramos",    texto: "El certificado digital te llega al correo el mismo día." }
+
+# --- Vitrina de plagas (Hogar) ---------------------------------------------
+# dibujo: rat | spider | roach | ant | wasp | bird | unknown
+# chip: opción del cotizador que se marca al pulsar "Cotizar". Sin chip = tarjeta
+#       "¿No sabes qué es?", que abre WhatsApp para mandar una foto.
+plagas:
+  - dibujo: rat
+    nombre: "Ratones y ratas"
+    cientifico: "Rattus norvegicus · Mus musculus"
+    donde: "Entretecho, bodega y jardín"
+    tratamiento: "Los eliminamos y sellamos por donde entran. Si el acceso queda abierto, vuelven."
+    chip: "Ratones"
+    senales: "Fecas oscuras del tamaño de un grano de arroz, ruidos en el entretecho de noche y bolsas o cables roídos."
+  - dibujo: spider
+    nombre: "Araña de rincón"
+    cientifico: "Loxosceles laeta"
+    donde: "Dormitorios, closets y rincones"
+    tratamiento: "Revisamos los lugares oscuros y quietos donde se esconde, empezando por los closets."
+    chip: "Arañas"
+    senales: "Araña café de patas largas que huye de la luz. Telas desordenadas detrás de muebles, cuadros y ropa guardada."
+  - dibujo: roach
+    nombre: "Cucarachas"
+    cientifico: "Blattella germanica"
+    donde: "Cocina y baños"
+    tratamiento: "Tratamiento focalizado bajo muebles y artefactos, sin desordenar tu casa."
+    chip: "Cucarachas"
+    senales: "Puntos negros como granos de pimienta, olor a humedad y cápsulas de huevos detrás de los artefactos."
+  - dibujo: ant
+    nombre: "Hormigas"
+    cientifico: "Linepithema humile"
+    donde: "Cocina, terraza y jardín"
+    tratamiento: "Seguimos la fila hasta el nido y lo eliminamos ahí."
+    chip: "Hormigas"
+    senales: "Filas hacia la cocina o el basurero y tierra fina en las juntas del piso o de la terraza."
+  - dibujo: wasp
+    nombre: "Avispas y plagas de temporada"
+    cientifico: "Vespula germanica"
+    donde: "Aleros, jardín y quincho"
+    tratamiento: "Chaqueta amarilla, chinche del arce, pulgas y garrapatas. Llegamos antes de que te arruinen el verano."
+    chip: "Avispas"
+    senales: "Avispas que entran y salen siempre del mismo punto del alero, del suelo o de un muro."
+  - dibujo: bird
+    nombre: "Palomas"
+    cientifico: "Columba livia"
+    donde: "Techos, aleros y paneles solares"
+    tratamiento: "Exclusión física para que no aniden, sin dañar a las aves."
+    chip: "Palomas"
+    senales: "Fecas en balcones y paneles, ramas acumuladas en los aleros y aleteo bajo el techo."
+  - dibujo: unknown
+    nombre: "¿No sabes qué es?"
+    cientifico: "Identificación sin costo"
+    donde: "Donde sea que la hayas visto"
+    tratamiento: "Mándanos una foto por WhatsApp. Un técnico la identifica y te dice qué hacer."
+    chip: ""
+    senales: ""
+
+# --- Cotizador Hogar ---------------------------------------------------------
+cotizador:
+  # Paso 1 · ¿Dónde es?  (icono del sprite: i-house, i-apartment, i-store, i-parcel)
+  lugares:
+    - { valor: "Casa",                       icono: i-house }
+    - { valor: "Departamento",               icono: i-apartment }
+    - { valor: "Oficina o local",            icono: i-store, avisoEmpresas: true }
+    - { valor: "Casa con terreno o parcela", icono: i-parcel }
+  # Paso 3 · ¿Qué estás viendo?  "No estoy seguro" se desmarca con las demás.
+  plagas: ["Ratones", "Arañas", "Cucarachas", "Hormigas", "Avispas", "Palomas", "Otra", "No estoy seguro"]
+  opcionNoSeguro: "No estoy seguro"
+  fotoMaxMB: 10
+
+# --- Rueda de estaciones (Hogar · Plan 4 Estaciones) --------------------------
+# meses: números de mes (1 = enero ... 12 = diciembre). Calendario orientativo para Santiago.
+estaciones:
+  - nombre: "Primavera"
+    rotulo: "sep · oct · nov"
+    meses: [9, 10, 11]
+    aparece: "Las hormigas reactivan sus colonias y aparecen las primeras reinas de avispa buscando dónde anidar."
+    hacemos: "Barrera perimetral y control temprano de nidos."
+  - nombre: "Verano"
+    rotulo: "dic · ene · feb"
+    meses: [12, 1, 2]
+    aparece: "Es la época de la chaqueta amarilla. La araña de rincón y las cucarachas están más activas con el calor."
+    hacemos: "Control de avispas y tratamiento de closets, cocina y baños."
+  - nombre: "Otoño"
+    rotulo: "mar · abr · may"
+    meses: [3, 4, 5]
+    aparece: "Con el frío, los roedores buscan refugio dentro de las casas."
+    hacemos: "Sellado de accesos y estaciones de cebo con llave."
+  - nombre: "Invierno"
+    rotulo: "jun · jul · ago"
+    meses: [6, 7, 8]
+    aparece: "Ratones y ratas se instalan en entretechos y bodegas."
+    hacemos: "Revisión de entretecho y monitoreo de estaciones."
+
+# --- Lupa de inspección (héroe de Hogar y escáner de Inicio) ------------------
+# x, y: posición en % sobre el plano de la casa (0 a 100).
+hallazgos:
+  - { x: 25,   y: 84,   titulo: "Rendija bajo la puerta", texto: "Un ratón cabe por un espacio del grosor de un lápiz. Por eso sellamos los accesos." }
+  - { x: 78.3, y: 18,   titulo: "Bajo el lavaplatos",     texto: "Calor, humedad y migas: el refugio favorito de la cucaracha. Ahí aplicamos, y no en toda la cocina." }
+  - { x: 89,   y: 72,   titulo: "Fondo del closet",       texto: "La araña de rincón busca lugares oscuros y quietos. Revisamos la ropa guardada y los zócalos." }
+  - { x: 86.7, y: 58.7, titulo: "Pasada de cañería",      texto: "Una cañería sin sellar es una autopista para roedores. La sellamos." }
+  - { x: 34,   y: 90,   titulo: "Grieta en la terraza",   texto: "Una fila de hormigas casi siempre termina en una grieta. Seguimos el rastro hasta el nido." }
+lupaSegundosPorHallazgo: 3.6
+
+# --- Industrias (Empresas) ----------------------------------------------------
+# programa: debe coincidir con el "nombre" de uno de los programas de abajo.
+industrias:
+  - { icono: i-food,      titulo: "Restaurantes y cocinas",            texto: "Llega a la fiscalización con tu carpeta sanitaria al día.", programa: "Food Safe" }
+  - { icono: i-building,  titulo: "Condominios y edificios",           texto: "Calendario fijo, certificados y reportes para la administración y el comité.", programa: "Comunidades" }
+  - { icono: i-warehouse, titulo: "Bodegas y centros de distribución", texto: "Control de roedores y aves que protege tu mercadería.", programa: "Industry" }
+  - { icono: i-wheat,     titulo: "Industria de alimentos",            texto: "Programas alineados con HACCP, BPM y las auditorías de tus clientes.", programa: "Food Safe" }
+  - { icono: i-store,     titulo: "Oficinas y retail",                 texto: "Tratamientos fuera de horario, sin olor en tus espacios.", programa: "Business" }
+  - { icono: i-medical,   titulo: "Clínicas y centros médicos",        texto: "Protocolos compatibles con áreas clínicas y de atención.", programa: "Business" }
+
+# --- Programas (Empresas) -------------------------------------------------------
+# tipoFormulario: opción que se preselecciona en "Tipo de instalación".
+programas:
+  - { nombre: "Food Safe",   para: "restaurantes, cafeterías, dark kitchens y plantas de alimentos", texto: "Plano de estaciones, registro de hallazgos y carpeta lista para la SEREMI y tus auditorías.", tipoFormulario: "Restaurante" }
+  - { nombre: "Comunidades", para: "condominios y edificios", texto: "Salas de basura, estacionamientos, bodegas y espacios comunes. Con informe para el comité.", tipoFormulario: "Condominio" }
+  - { nombre: "Business",    para: "oficinas, retail, clínicas y colegios", texto: "Visitas fuera de horario y certificado para tu prevencionista de riesgos.", tipoFormulario: "Oficina o retail" }
+  - { nombre: "Industry",    para: "bodegas, centros de distribución e industria", texto: "Monitoreo con estaciones QR, tendencias de actividad y SLA de emergencias.", tipoFormulario: "Bodega" }
+
+# --- Carpeta de acreditaciones (Empresas) -----------------------------------------
+carpeta:
+  - { documento: "Resolución Sanitaria", sello: "SEREMI de Salud RM · DS 157", texto: "Nuestra autorización para operar, Res. N.º {resolucionSeremi}. Es lo primero que revisa el fiscalizador." }
+  - { documento: "Certificado de cada visita", sello: "Foliado y firmado", texto: "Fecha, área tratada, productos y firma del aplicador. Acredita que cumples el DS 594, art. 11: tu lugar de trabajo libre de roedores e insectos." }
+  - { documento: "Fichas técnicas y hojas de seguridad", sello: "ISP y SAG", texto: "De cada producto aplicado, registrado en el ISP para uso sanitario y en el SAG cuando corresponde." }
+  - { documento: "Credenciales de aplicadores", sello: "SEREMI · vigentes", texto: "Quien entra a tu instalación tiene la credencial SEREMI al día." }
+  - { documento: "Póliza de responsabilidad civil", sello: "{seguroRcUF} UF", texto: "Vigente y verificable. Te la enviamos junto con la propuesta." }
+  - { documento: "Plano de estaciones", sello: "Con código QR", texto: "Ubicación de cada estación de control, con su historial de revisiones y hallazgos." }
+
+# --- Formulario de evaluación (Empresas) -------------------------------------------
+evaluacion:
+  tiposInstalacion: ["Restaurante", "Condominio", "Bodega", "Planta de alimentos", "Oficina o retail", "Clínica", "Otra"]
+  sedes: ["1", "2 a 5", "Más de 5"]
+  adjuntoMaxMB: 10
+
+# --- Reporte de ejemplo del portal (Empresas) ----------------------------------------
+# Todo es ilustrativo. x, y, ancho, alto en % del plano.
+reporte:
+  titulo: "Visita mensual · Local comercial"
+  etiqueta: "Reporte de ejemplo"
+  estado: "Listo para auditoría"
+  zonas:
+    - { nombre: "Cocina",         x: 4,  y: 8,  ancho: 42, alto: 40 }
+    - { nombre: "Bodega seca",    x: 50, y: 8,  ancho: 46, alto: 40 }
+    - { nombre: "Sala de ventas", x: 4,  y: 54, ancho: 62, alto: 40 }
+    - { nombre: "Basura",         x: 70, y: 54, ancho: 26, alto: 40 }
+  # alerta: true = hallazgo con acción correctiva (punto destacado)
+  estaciones:
+    - { codigo: "E-01", x: 12, y: 30, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-02", x: 32, y: 22, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-03", x: 58, y: 30, alerta: true,  nota: "Consumo de cebo. Acción correctiva: sellar junta del portón." }
+    - { codigo: "E-04", x: 80, y: 22, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-05", x: 88, y: 38, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-06", x: 16, y: 74, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-07", x: 40, y: 82, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-08", x: 56, y: 66, alerta: false, nota: "Sin actividad" }
+    - { codigo: "E-09", x: 82, y: 76, alerta: true,  nota: "Rastros de roedor. Refuerzo programado sin costo." }
+    - { codigo: "E-10", x: 30, y: 60, alerta: false, nota: "Sin actividad" }
+  # Actividad mensual (0 a 100), de enero a diciembre. destacados: meses resaltados (1 a 12).
+  actividadMensual: [38, 52, 30, 64, 46, 82, 40, 58, 34, 70, 44, 28]
+  mesesDestacados: [6, 10]
+  documentos: ["Certificado", "Ficha técnica", "Hoja de seguridad"]
+  meses: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+# --- Rótulos del plano de la casa (lupa de Hogar y escáner de Inicio) ------
+plano:
+  living: "LIVING · COMEDOR"
+  cocina: "COCINA"
+  bano: "BAÑO"
+  dormitorio: "DORMITORIO"
+  dormitorio2: "DORMITORIO 2"
+  pasillo: "PASILLO"
+  terraza: "TERRAZA"

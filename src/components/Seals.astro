@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { apps } from '../lib/content';
+import { fill } from '../lib/rich';
+---
+<div class="seals" data-stagger>
+  {apps.sellos.map((s) => (
+    <div class="seal"><span class="seal__ic"><Icon id={s.icono} /></span><strong>{s.titulo}</strong><span>{fill(s.texto)}</span></div>
+  ))}
+</div>

@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { apps, sitio } from '../lib/content';
+interface Props { class?: string }
+const has = apps.equipo.length > 0;
+---
+<div class:list={['team', Astro.props.class]} data-team data-stagger hidden={!has}>
+  {apps.equipo.map((t) => (
+    <figure class="person">
+      <div class="person__ph">
+        {t.foto ? <img src={t.foto} alt={t.nombre} loading="lazy" decoding="async" width="400" height="500" /> : <Icon id="iso" />}
+        <span class="person__badge">{sitio.equipo.credencial}</span>
+      </div>
+      <figcaption><strong>{t.nombre}</strong><span class="role">{t.especialidad}</span></figcaption>
+    </figure>
+  ))}
+</div>

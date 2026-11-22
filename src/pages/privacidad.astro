@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { paginas } from '../lib/content';
+import { fill, rich } from '../lib/rich';
+const c = paginas.privacidad;
+---
+<Base page="privacidad" seo={c.seo}>
+  <section class="sec legal" aria-labelledby="h1">
+    <div class="wrap legal__in">
+      <p class="label" data-hero>{c.etiqueta}</p>
+      <h1 class="h1" id="h1" data-split="hero">{fill(c.titulo)}</h1>
+      <p class="lead" data-hero>{fill(c.bajada)}</p>
+      <div class="legal__body" data-hero>
+        {c.secciones.map((s: { titulo: string; parrafos?: string[]; lista?: string[] }) => (
+          <>
+            <h2 class="h3">{s.titulo}</h2>
+            {s.parrafos?.map((p) => <p set:html={rich(p)} />)}
+            {s.lista && <ul class="ticks">{s.lista.map((li) => <li set:html={rich(li)} />)}</ul>}
+          </>
+        ))}
+        <p class="micro">{fill(c.actualizacion)}</p>
+      </div>
+    </div>
+  </section>
+</Base>

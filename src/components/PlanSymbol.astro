@@ -1,0 +1,48 @@
+---
+import { apps } from '../lib/content';
+// Plano de la casa (lupa de Hogar, escáner y puertas de Inicio). Debe ir en línea: el CSS estiliza sus trazos.
+---
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="plan" viewBox="0 0 600 480">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- muros exteriores -->
+      <path class="pl-wall" d="M40 40H560V400H178M118 400H40V40"/>
+      <!-- muros interiores -->
+      <path class="pl-wall" d="M300 40V96M300 136V330M300 366V400M300 190H326M374 190H560M440 190V226M440 262V290H560M40 260H150M190 260H300"/>
+      <!-- ventanas -->
+      <path class="pl-thin" d="M80 36H200M80 44H200M380 36H520M380 44H520M556 320V380M564 320V380M36 300V370M44 300V370"/>
+      <!-- puertas -->
+      <path class="pl-thin" d="M118 400A60 60 0 01178 340M118 400V340M300 96A40 40 0 01340 136M326 190A48 48 0 01374 142M150 260A40 40 0 01190 220M440 226A36 36 0 01476 262M300 330A36 36 0 01336 366"/>
+      <!-- terraza -->
+      <path class="pl-thin pl-dash" d="M40 410V456H290V410"/>
+      <!-- muebles -->
+      <rect class="pl-thin" x="66" y="70" width="150" height="44" rx="10"/>
+      <rect class="pl-thin" x="76" y="78" width="130" height="28" rx="6"/>
+      <circle class="pl-thin" cx="222" cy="194" r="28"/>
+      <circle class="pl-thin" cx="222" cy="152" r="7"/><circle class="pl-thin" cx="222" cy="236" r="7"/><circle class="pl-thin" cx="180" cy="194" r="7"/><circle class="pl-thin" cx="264" cy="194" r="7"/>
+      <path class="pl-thin" d="M310 50H550V80H340V180H310Z"/>
+      <circle class="pl-thin" cx="470" cy="65" r="10"/>
+      <circle class="pl-thin" cx="515" cy="60" r="5"/><circle class="pl-thin" cx="533" cy="60" r="5"/><circle class="pl-thin" cx="515" cy="72" r="4"/><circle class="pl-thin" cx="533" cy="72" r="4"/>
+      <ellipse class="pl-thin" cx="540" cy="214" rx="10" ry="13"/>
+      <rect class="pl-thin" x="452" y="200" width="30" height="20" rx="5"/>
+      <rect class="pl-thin" x="490" y="244" width="62" height="40" rx="4"/>
+      <path class="pl-thin" d="M490 244L552 284M552 244L490 284"/>
+      <rect class="pl-thin" x="336" y="318" width="110" height="72" rx="6"/>
+      <rect class="pl-thin" x="342" y="324" width="30" height="20" rx="4"/><rect class="pl-thin" x="342" y="362" width="30" height="20" rx="4"/>
+      <rect class="pl-thin" x="512" y="300" width="42" height="94" rx="3"/>
+      <path class="pl-thin" d="M512 347H554"/>
+      <rect class="pl-thin" x="70" y="296" width="88" height="70" rx="6"/>
+      <rect class="pl-thin" x="76" y="302" width="26" height="58" rx="4"/>
+      <rect class="pl-thin" x="236" y="290" width="54" height="34" rx="4"/>
+    </g>
+    <g class="pl-txt" style="display:var(--pl-txt, inline)" stroke="none" fill="currentColor" font-family="Cabin, sans-serif" font-size="11" font-weight="600" letter-spacing="2">
+      <text x="72" y="148">{apps.plano.living}</text>
+      <text x="370" y="126">{apps.plano.cocina}</text>
+      <text x="447" y="270" font-size="10">{apps.plano.bano}</text>
+      <text x="336" y="306">{apps.plano.dormitorio}</text>
+      <text x="170" y="384">{apps.plano.dormitorio2}</text>
+      <text x="336" y="250" font-size="10">{apps.plano.pasillo}</text>
+      <text x="58" y="440">{apps.plano.terraza}</text>
+    </g>
+  </symbol>
+</svg>

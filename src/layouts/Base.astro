@@ -1,0 +1,251 @@
+---
+import '../styles/demeter.css';
+import fontUrl from '../assets/fonts/cabin-latin.woff2?url';
+import Sprite from '../components/Sprite.astro';
+import PlanSymbol from '../components/PlanSymbol.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import { sitio, D, negocio, ENDPOINT } from '../lib/content';
+import { fill, rich, link, telHref, mailHref, waHref, isExternal } from '../lib/rich';
+import { safeJson } from '../lib/geo';
+import { HEAD_SCRIPT, ARRIVE_SCRIPT } from '../lib/inline-scripts.mjs';
+
+type Page = 'index' | 'hogar' | 'empresas' | 'privacidad';
+interface NavItem { texto: string; ancla: string }
+interface Props {
+  page: Page;
+  seo: { titulo: string; descripcion: string; imagen?: string; imagenAlt?: string };
+  nav?: NavItem[];
+  cta?: { texto: string; ancla: string; menu?: string };
+  plan?: boolean;
+  data?: Record<string, unknown>;
+  footer?: { cta?: string; whatsapp?: string; carpeta?: string };
+  mbar?: string;
+  noindex?: boolean;
+}
+const { page, seo, nav, cta, plan = false, data = {}, footer = {}, mbar, noindex = false } = Astro.props;
+const s = sitio;
+const isSeg = page === 'hogar' || page === 'empresas';
+const title = fill(seo.titulo);
+const description = fill(seo.descripcion);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const L = {
+  portal: link('portal', page), google: link('google', page), privacidad: link('privacidad', page),
+  terminos: link('terminos', page), trabaja: link('trabaja', page), carpeta: link('carpeta', page)
+};
+const ext = (u: string) => (isExternal(u) ? { target: '_blank', rel: 'noopener noreferrer' } : u.startsWith('/') ? { 'data-nav': '' } : {});
+
+/* Datos que necesita el JavaScript del navegador (solo textos y números públicos). */
+const clientData = {
+  page,
+  D: {
+    telefono: D.telefono, whatsapp: D.whatsapp, correo: D.correo, horario: D.horario,
+    horaCorteMismoDia: D.horaCorteMismoDia, respuestaHogarMin: D.respuestaHogarMin, callbackMin: D.callbackMin,
+    respuestaEmpresasHoras: D.respuestaEmpresasHoras, slaLlamadaHoras: D.slaLlamadaHoras, slaTerrenoHoras: D.slaTerrenoHoras
+  },
+  wa: negocio.whatsapp,
+  endpoint: ENDPOINT,
+  cortina: s.cortina,
+  msg: s.mensajes,
+  cov: s.cobertura,
+  menu: { abrir: s.cabecera.menuAbrir, cerrar: s.cabecera.menuCerrar },
+  ...data
+};
+---
+<!doctype html>
+<html lang={s.idioma}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content={s.colorTema} />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={s.marca} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="es_CL" />
+  {seo.imagen && <meta property="og:image" content={new URL(seo.imagen, Astro.site).href} />}
+  {seo.imagen && <meta property="og:image:width" content="1200" />}
+  {seo.imagen && <meta property="og:image:height" content="630" />}
+  {seo.imagen && seo.imagenAlt && <meta property="og:image:alt" content={seo.imagenAlt} />}
+  <meta name="twitter:card" content={seo.imagen ? 'summary_large_image' : 'summary'} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  <script is:inline set:html={HEAD_SCRIPT} />
+</head>
+
+<body data-page={page}>
+<a class="skip" href="#main">{s.cabecera.saltar}</a>
+<Sprite />
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark"><Icon id="iso" class="loader__iso" /></div>
+  <p class="loader__tag">{s.lema}</p>
+  <p class="loader__count"><span id="lcount">00</span></p>
+</div>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <Icon id="iso" class="curtain__iso" />
+  <p class="curtain__txt" id="curtainTxt"></p>
+</div>
+<script is:inline set:html={ARRIVE_SCRIPT} />
+
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__txt" id="cursorTxt"></span></div>
+
+<div class="strip">
+  <div class="wrap strip__in">
+    <span class="strip__cred"><Icon id="i-shield" class="ic16" />{fill(s.franja.credencial)}</span>
+    <span class="strip__right">
+      <span class="strip__live"><i aria-hidden="true"></i>{fill(page === 'hogar' ? s.franja.horarioHogar : s.franja.horarioEmpresas)}</span>
+      <a href={telHref()} data-call="strip">{D.telefono}</a>
+    </span>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="glass brand" data-nav aria-label={s.cabecera.inicioAria}>
+      <Icon id="iso" class="brand__iso" />
+      <Icon id="logo" class="brand__word" viewBox="0 0 343 113" />
+    </a>
+
+    {isSeg && (
+      <nav class="glass hdr__nav" aria-label={s.aria.navegacion}>
+        <div class="seg" role="group" aria-label={s.cabecera.segmentoAria}>
+          <a href="/hogar/" data-nav class="seg__btn" aria-current={page === 'hogar' ? 'page' : undefined}>{s.cabecera.hogar}</a>
+          <a href="/empresas/" data-nav class="seg__btn" aria-current={page === 'empresas' ? 'page' : undefined}>{s.cabecera.empresas}</a>
+          <span class="seg__thumb" aria-hidden="true"></span>
+        </div>
+        <div class="hdr__links">
+          {nav?.map((n) => <a href={`#${n.ancla}`}>{n.texto}</a>)}
+        </div>
+      </nav>
+    )}
+
+    <div class="glass hdr__act">
+      {L.portal && <a href={L.portal} class="hdr__portal" {...ext(L.portal)}>{s.cabecera.portal}</a>}
+      <a href={telHref()} class="ibtn" data-call="header" aria-label={s.cabecera.llamarAria}><Icon id="i-phone" /></a>
+      <a href={waHref(page === 'empresas' ? 'empresas' : 'hogar')} class="ibtn" data-wa-mode target="_blank" rel="noopener noreferrer" aria-label={s.cabecera.whatsappAria}><Icon id="i-wa" /></a>
+      {cta && <a href={`#${cta.ancla}`} class="btn btn--sm hdr__cta">{cta.texto}<Arrow /></a>}
+      <button type="button" class="ibtn hdr__menu" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label={s.cabecera.menuAbrir}><Icon id="i-menu" class="menu-ic-open" /><Icon id="i-close" class="menu-ic-close" /></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={s.aria.menu} hidden>
+  <div class="wrap menu__in">
+    <p class="label menu__label">{s.menu.titulo}</p>
+    <nav class="menu__links" aria-label={s.aria.menuPrincipal}>
+      {isSeg
+        ? <>{nav?.map((n) => <a href={`#${n.ancla}`}>{n.texto}</a>)}{cta && <a href={`#${cta.ancla}`}>{cta.menu ?? cta.texto}</a>}</>
+        : <>{page === 'privacidad' && <a href="/" data-nav>{s.menu.inicio}</a>}<a href="/hogar/" data-nav>{s.menu.paraCasa}</a><a href="/empresas/" data-nav>{s.menu.paraEmpresas}</a></>}
+    </nav>
+    <div class="menu__foot">
+      {page === 'hogar' && <a href="/empresas/" data-nav class="btn btn--line btn--sm">{s.menu.irAEmpresas}</a>}
+      {page === 'empresas' && <a href="/hogar/" data-nav class="btn btn--line btn--sm">{s.menu.irAHogar}</a>}
+      <p>{s.menu.llamanos} · <a href={telHref()} data-call="menu">{D.telefono}</a></p>
+      {L.portal && <a href={L.portal} class="menu__portal" {...ext(L.portal)}>{s.cabecera.portal}</a>}
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <slot />
+</main>
+
+{plan && <PlanSymbol />}
+
+<section class="manifest" aria-label={s.aria.manifiesto}>
+  <div class="marquee" data-marquee aria-hidden="true">
+    <div class="marquee__track">
+      {[...s.marquesina, ...s.marquesina].map((w: string) => <><span>{w}</span><i></i></>)}
+    </div>
+  </div>
+</section>
+
+<footer class="ftr" id="footer">
+  <canvas class="satin" data-satin="deep" aria-hidden="true"></canvas>
+  <div class="wrap ftr__in">
+    <div class="ftr__top">
+      <div class="ftr__claim">
+        <a href="/" class="ftr__brand" data-nav aria-label={s.cabecera.inicioAria}>
+          <Icon id="iso" class="ftr__iso" />
+          <Icon id="logo" class="ftr__word" viewBox="0 0 343 113" />
+        </a>
+        <h2 class="h2" data-split>{s.pie.titulo}</h2>
+        <p class="ftr__tag">{s.lema}</p>
+        <div class="ftr__cta">
+          {page === 'hogar' && <>
+            <a href="#cotizar" class="btn btn--tan">{footer.cta}<Arrow /></a>
+            <a href={waHref('hogar')} data-wa="hogar" target="_blank" rel="noopener noreferrer" class="btn btn--line">{footer.whatsapp}</a>
+          </>}
+          {page === 'empresas' && <>
+            <a href="#evaluacion" class="btn btn--tan">{footer.cta}<Arrow /></a>
+            {L.carpeta && <a href={L.carpeta} {...ext(L.carpeta)} class="btn btn--line">{footer.carpeta}</a>}
+          </>}
+          {!isSeg && <>
+            <a href="/hogar/" data-nav class="btn btn--tan">{s.pie.paraCasa}<Arrow /></a>
+            <a href="/empresas/" data-nav class="btn btn--line">{s.pie.paraEmpresas}</a>
+          </>}
+        </div>
+      </div>
+      <div class="ftr__col">
+        <p class="label">{s.pie.contacto}</p>
+        <ul>
+          <li><span>{s.pie.telefono}</span><a href={telHref()} data-call="footer">{D.telefono}</a></li>
+          <li><span>{s.pie.whatsapp}</span><a href={waHref(page === 'empresas' ? 'empresas' : 'hogar')} data-wa-mode target="_blank" rel="noopener noreferrer">+{D.whatsapp}</a></li>
+          <li><span>{s.pie.correo}</span><a href={mailHref()}>{D.correo}</a></li>
+          <li><span>{s.pie.horario}</span>{D.horario}</li>
+          <li class="ftr__hl"><span>{s.pie.contratos}</span>{s.pie.contratosValor}</li>
+          {L.google && <li><a href={L.google} target="_blank" rel="noopener noreferrer">{s.pie.resena}</a></li>}
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <p class="label">{s.pie.sitio}</p>
+        <ul>
+          <li><a href="/hogar/" data-nav>{s.pie.paraCasa}</a></li>
+          <li><a href="/empresas/" data-nav>{s.pie.paraEmpresas}</a></li>
+          {L.portal && <li><a href={L.portal} {...ext(L.portal)}>{s.cabecera.portal}</a></li>}
+          {L.trabaja && <li><a href={L.trabaja} {...ext(L.trabaja)}>{s.pie.trabaja}</a></li>}
+          {L.privacidad && <li><a href={L.privacidad} {...ext(L.privacidad)}>{s.pie.privacidad}</a></li>}
+          {L.terminos && <li><a href={L.terminos} {...ext(L.terminos)}>{s.pie.terminos}</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__legal">
+      <p set:html={rich(s.pie.legal)} />
+      <a href="#main" class="ftr__top-link">{s.pie.volverArriba}<Icon id="i-arrow" class="ic16" /></a>
+    </div>
+  </div>
+</footer>
+
+{mbar && (
+  <nav class="mbar" id="mbar" aria-label={s.barraMovil.aria}>
+    <a href={waHref(page === 'empresas' ? 'empresas' : 'hogar')} data-wa-mode target="_blank" rel="noopener noreferrer"><Icon id="i-wa" />{s.barraMovil.whatsapp}</a>
+    <a href={telHref()} data-call="barra-movil"><Icon id="i-phone" />{s.barraMovil.llamar}</a>
+    <a href={page === 'empresas' ? '#evaluacion' : '#cotizar'} class="mbar__main">{mbar}</a>
+  </nav>
+)}
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<slot name="templates" />
+
+<script is:inline type="application/json" id="dmt-data" set:html={safeJson(clientData)} />
+<slot name="scripts" />
+<script>
+  import { start } from '../scripts/core.js';
+  start();
+</script>
+</body>
+</html>
