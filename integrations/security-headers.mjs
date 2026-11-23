@@ -48,9 +48,13 @@ export default function securityHeaders() {
         }
         routes.sort((a, b) => a.path.localeCompare(b.path));
 
+        /* Versión de prueba (Netlify: rama o deploy preview): los buscadores no la indexan */
+        const ctx = process.env.CONTEXT || '';
+        const isTest = !!ctx && ctx !== 'production';
         const lines = [];
         lines.push('/*');
         for (const [k, v] of Object.entries(COMMON)) lines.push(`  ${k}: ${v}`);
+        if (isTest) lines.push('  X-Robots-Tag: noindex, nofollow');
         lines.push('');
         lines.push('/_astro/*');
         lines.push('  Cache-Control: public, max-age=31536000, immutable');
@@ -72,12 +76,14 @@ export default function securityHeaders() {
 
         /* robots.txt y sitemap.xml */
         const pages = routes.filter((r) => r.path.endsWith('/'));
-        await writeFile(join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+        await writeFile(join(root, 'robots.txt'), isTest
+          ? 'User-agent: *\nDisallow: /\n'
+          : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
         const today = new Date().toISOString().slice(0, 10);
         await writeFile(join(root, 'sitemap.xml'),
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           pages.map((p) => `  <url><loc>${site}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
-        logger.info(`cabeceras de seguridad para ${routes.length} rutas, robots.txt y sitemap.xml generados`);
+        logger.info(`cabeceras de seguridad para ${routes.length} rutas, robots.txt y sitemap.xml generados${isTest ? ` (versión de prueba "${ctx}": noindex)` : ''}`);
       }
     }
   };

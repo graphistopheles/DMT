@@ -1,0 +1,13 @@
+# Despliegue en Netlify del sitio Astro.
+# - Producción (rama main) → demeterpest.cl
+# - Versión de prueba (rama staging, y los deploy previews de cada pull request) → URL propia de Netlify,
+#   sin indexar en buscadores (lo agrega integrations/security-headers.mjs cuando CONTEXT no es "production").
+# Las cabeceras de seguridad y caché viajan en dist/_headers, que se genera en cada build.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 exige Node 22.23 o superior
+  NODE_VERSION = "24"

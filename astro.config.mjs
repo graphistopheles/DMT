@@ -32,8 +32,11 @@ if (endpoint) {
 }
 
 export default defineConfig({
-  // Dominio definitivo: se usa para URLs canónicas y Open Graph.
-  site: env.PUBLIC_SITE_URL || 'https://demeter.cl',
+  // Dominio para URLs canónicas, Open Graph y sitemap. En Netlify, las versiones de prueba (ramas y deploy
+  // previews) usan su propia URL, así las vistas previas al compartir apuntan a la versión que se está probando.
+  site: env.PUBLIC_SITE_URL
+    || (env.CONTEXT && env.CONTEXT !== 'production' && env.DEPLOY_PRIME_URL)
+    || 'https://demeterpest.cl',
   trailingSlash: 'ignore',
   compressHTML: true,
   build: { format: 'directory', inlineStylesheets: 'never' },
