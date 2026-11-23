@@ -9,15 +9,42 @@ const E = DATA.ev || {};
    ======================================================== */
 if (!reduced) gsap.from('.ind__row', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '#indList', start: 'top 85%' } });
 /* Vista previa de cada industria que sigue al cursor (solo puntero fino y sin movimiento reducido). */
+/* Se decide por estado (qué fila hay bajo el cursor) y no por pointerenter/leave: si la página se desplaza
+   sin mover el mouse (rueda, o el clic que salta a Programas), esos eventos no llegan y la foto quedaba pegada
+   en pantalla. Por eso también se oculta con el scroll y el clic, y su posición se limita a la ventana. */
 const peek = $('.ind__peek');
 if (peek && fine && !reduced) {
+  const list = $('#indList');
+  const GAP = 28, EDGE = 16;
   const px = gsap.quickTo(peek, 'x', { duration: .6, ease: 'power3.out' });
   const py = gsap.quickTo(peek, 'y', { duration: .6, ease: 'power3.out' });
-  $$('.ind__btn[data-peek]').forEach((b) => {
-    b.addEventListener('pointerenter', () => { peek.src = b.dataset.peek; gsap.to(peek, { autoAlpha: 1, scale: 1, duration: .4, ease: 'expo.out' }); });
-    b.addEventListener('pointerleave', () => gsap.to(peek, { autoAlpha: 0, scale: .92, duration: .3 }));
-  });
-  $('#indList').addEventListener('pointermove', (e) => { px(e.clientX + 28); py(e.clientY - 110); }, { passive: true });
+  let cur = null, shown = false;
+  function place(cx, cy, instant) {
+    const w = peek.offsetWidth, hgt = peek.offsetHeight;
+    let x = cx + GAP;
+    if (x + w > innerWidth - EDGE) x = cx - GAP - w;            // sin espacio a la derecha: va a la izquierda del cursor
+    const y = Math.max(EDGE, Math.min(innerHeight - hgt - EDGE, cy - hgt / 2));
+    if (instant) { px(x, x); py(y, y); } else { px(x); py(y); }  // al aparecer, salta al cursor (no viaja desde la última posición)
+  }
+  function show(b, e) {
+    if (cur !== b) { cur = b; peek.src = b.dataset.peek; }
+    if (!shown) { shown = true; place(e.clientX, e.clientY, true); gsap.to(peek, { autoAlpha: 1, scale: 1, duration: .4, ease: 'expo.out', overwrite: 'auto' }); }
+    else place(e.clientX, e.clientY, false);
+  }
+  function hide() {
+    if (!shown) return;
+    shown = false; cur = null;
+    gsap.to(peek, { autoAlpha: 0, scale: .92, duration: .25, overwrite: 'auto' });
+  }
+  list.addEventListener('pointermove', (e) => {
+    const b = e.target.closest('.ind__btn[data-peek]');
+    if (b && e.pointerType === 'mouse') show(b, e); else hide();
+  }, { passive: true });
+  list.addEventListener('pointerleave', hide);
+  list.addEventListener('click', hide);
+  addEventListener('scroll', hide, { passive: true });
+  addEventListener('blur', hide);
+  document.addEventListener('visibilitychange', hide);
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-prog]');
