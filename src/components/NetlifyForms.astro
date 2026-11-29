@@ -1,26 +1,31 @@
 ---
 /* Formularios "de registro" para Netlify Forms (solo con formularios.endpoint: "netlify").
    Netlify lee el HTML publicado para saber qué formularios existen y qué campos guardar:
-   un campo que no aparezca aquí se descarta al recibir la solicitud. Los formularios reales
-   los envía src/scripts/core.js (submitLead) por POST a "/", con form-name = el "kind" de cada uno.
+   un campo que no aparezca aquí se descarta al recibir la solicitud, y todos los que aparecen
+   se listan en el correo de aviso. Por eso cada formulario declara solo sus propios campos.
+   Los formularios reales los envía src/scripts/core.js (submitLead) por POST a "/", con
+   form-name = el "kind" de cada uno (ver hogar.js y empresas.js).
    Estos formularios no se ven ni se usan: solo existen para que Netlify los detecte. */
 import { paginas, sitio } from '../lib/content';
 
-const FORMS = ['cotizacion-hogar', 'aviso-cobertura', 'llamada', 'evaluacion-empresas'];
-const names = [...new Set<string>([
-  'tipo', 'pagina', 'subject',
-  ...Object.values(paginas.hogar.cotizador.campos as Record<string, string>),
-  ...Object.values(paginas.empresas.evaluacion.campos as Record<string, string>),
-  sitio.mensajes.campoFoto
-])];
+const Q = paginas.hogar.cotizador.campos as Record<string, string>;
+const E = paginas.empresas.evaluacion.campos as Record<string, string>;
+const BASE = ['tipo', 'pagina', 'subject'];
+
+const FORMS: { name: string; fields: string[]; file?: boolean }[] = [
+  { name: 'cotizacion-hogar', fields: [Q.lugar, Q.comuna, Q.plaga, Q.plan, Q.nombre, Q.celular, sitio.mensajes.campoFoto], file: true },
+  { name: 'llamada', fields: [Q.celular, Q.comuna] },
+  { name: 'aviso-cobertura', fields: [Q.correo] },
+  { name: 'evaluacion-empresas', fields: [E.empresa, E.rut, E.contacto, E.cargo, E.correo, E.telefono, E.tipo, E.superficie, E.sedes], file: true }
+];
 ---
 <div hidden aria-hidden="true">
   {FORMS.map((f) => (
-    <form name={f} method="post" data-netlify="true" netlify-honeypot="_gotcha" enctype="multipart/form-data" hidden>
-      <input type="hidden" name="form-name" value={f} />
+    <form name={f.name} method="post" data-netlify="true" netlify-honeypot="_gotcha" enctype="multipart/form-data" hidden>
+      <input type="hidden" name="form-name" value={f.name} />
       <input type="text" name="_gotcha" tabindex="-1" />
-      {names.map((n) => <input type="hidden" name={n} />)}
-      <input type="file" name="adjunto" tabindex="-1" />
+      {[...BASE, ...f.fields].map((n) => <input type="hidden" name={n} />)}
+      {f.file && <input type="file" name="adjunto" tabindex="-1" />}
     </form>
   ))}
 </div>
