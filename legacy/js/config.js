@@ -2,10 +2,10 @@
    Los valores marcados con XXXX o X son provisorios: reemplazar antes de publicar. */
 window.DEMETER = {
   P: {
-    resolucionSeremi: 'XXXX',
-    telefono: '+56 2 2XXX XXXX',
-    whatsapp: '569XXXXXXXX',
-    correo: 'contacto@demeter.cl',
+    resolucionSeremi: '2613533379',
+    telefono: '56 9 92076783',
+    whatsapp: '56 9 92076783',
+    correo: 'contacto@demeterpes.cl',  /* reemplazar por el correo real */
     respuestaHogarMin: '20',
     callbackMin: '15',
     horaCorteMismoDia: '14:00',

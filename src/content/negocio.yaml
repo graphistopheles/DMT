@@ -12,22 +12,22 @@
 # =====================================================================
 
 datos:
-  resolucionSeremi: "XXXX"
-  telefono: "+56 2 2XXX XXXX"
-  whatsapp: "569XXXXXXXX"          # solo números, con código de país (56)
-  correo: "contacto@demeter.cl"
+  resolucionSeremi: "2613533379"
+  telefono: "+56 9 9593 2026"
+  whatsapp: "56 9 9593 2026" # solo números, con código de país (56)
+  correo: "contacto@demeterpes.cl" # reemplazar por el correo real
   horario: "lun a sáb, 8:00 a 20:00"
 
-  respuestaHogarMin: "20"          # minutos para responder una cotización Hogar
-  callbackMin: "15"                # minutos para devolver una llamada urgente
-  horaCorteMismoDia: "14:00"       # hasta qué hora se agenda visita el mismo día
-  reingresoHoras: "2"              # horas antes de volver al área tratada
+  respuestaHogarMin: "20" # minutos para responder una cotización Hogar
+  callbackMin: "15" # minutos para devolver una llamada urgente
+  horaCorteMismoDia: "14:00" # hasta qué hora se agenda visita el mismo día
+  reingresoHoras: "2" # horas antes de volver al área tratada
   garantiaDias: "30"
-  slaLlamadaHoras: "2"             # Empresas: horas para llamar ante emergencia
-  slaTerrenoHoras: "24"            # Empresas: horas para estar en terreno
+  slaLlamadaHoras: "2" # Empresas: horas para llamar ante emergencia
+  slaTerrenoHoras: "24" # Empresas: horas para estar en terreno
   propuestaEmpresasHoras: "48"
   respuestaEmpresasHoras: "24"
-  seguroRcUF: "10.000"             # confirmar con la póliza vigente
+  seguroRcUF: "10.000" # confirmar con la póliza vigente
   precioDesde: "X"
   aniosEquipo: "X"
 
@@ -45,11 +45,11 @@ datos:
 enlaces:
   portal: ""
   google: ""
-  privacidad: "/privacidad/"      # borrador: revisar con asesoría legal
+  privacidad: "/privacidad/" # borrador: revisar con asesoría legal
   terminos: ""
   trabaja: ""
-  reporte: ""                     # ej.: "/docs/reporte-ejemplo.pdf" (archivo en public/docs)
-  carpeta: ""                     # ej.: "/docs/carpeta-acreditaciones.pdf"
+  reporte: "" # ej.: "/docs/reporte-ejemplo.pdf" (archivo en public/docs)
+  carpeta: "" # ej.: "/docs/carpeta-acreditaciones.pdf"
 
 # ---------------------------------------------------------------------
 #  FORMULARIOS
