@@ -607,6 +607,8 @@ export async function submitLead(o) {
     busy(o.btn, true); o.fail.hidden = true;
     try {
       const fd = new FormData();
+      /* Netlify Forms identifica el formulario por form-name y usa "subject" como asunto del correo */
+      if (DATA.netlify) { fd.append('form-name', o.kind); fd.append('subject', o.subject); }
       fd.append('tipo', o.kind);
       fd.append('pagina', location.pathname);
       let photoSkipped = false;

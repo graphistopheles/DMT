@@ -5,7 +5,7 @@ window.DEMETER = {
     resolucionSeremi: '2613533379',
     telefono: '56 9 92076783',
     whatsapp: '56 9 92076783',
-    correo: 'contacto@demeterpes.cl',  /* reemplazar por el correo real */
+    correo: 'contacto@demeterpest.cl',  /* reemplazar por el correo real */
     respuestaHogarMin: '20',
     callbackMin: '15',
     horaCorteMismoDia: '14:00',

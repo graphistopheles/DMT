@@ -222,7 +222,7 @@ carpeta:
 evaluacion:
   tiposInstalacion: ["Restaurante", "Condominio", "Bodega", "Planta de alimentos", "Oficina o retail", "Clínica", "Otra"]
   sedes: ["1", "2 a 5", "Más de 5"]
-  adjuntoMaxMB: 10
+  adjuntoMaxMB: 7 # Netlify Forms acepta hasta 8 MB por solicitud
 
 # --- Reporte de ejemplo del portal (Empresas) ----------------------------------------
 # Todo es ilustrativo. x, y, ancho, alto en % del plano.

@@ -34,7 +34,8 @@ Ordenado por prioridad.
 2. **Endpoint de formularios y protección del lado del servidor.** El navegador nunca es una barrera
    de seguridad: el servicio que reciba los formularios debe validar de nuevo los campos, limitar la
    frecuencia por IP, revisar los adjuntos (tipo real y antivirus) y no reenviarlos como ejecutables.
-   Si eliges Formspree/Getform, activa su filtro de spam y el honeypot `_gotcha`.
+   Con Netlify Forms (configuración actual), el honeypot `_gotcha` ya está declarado (`netlify-honeypot`)
+   y Netlify filtra spam; si eliges Formspree/Getform, activa su filtro de spam y el honeypot `_gotcha`.
 3. **CAPTCHA (opcional).** Si llega spam pese al honeypot, se puede sumar Cloudflare Turnstile o
    hCaptcha. Implica cargar un script de terceros, ampliar la CSP y mencionarlo en la política de
    privacidad, por eso no lo activé sin tu visto bueno.

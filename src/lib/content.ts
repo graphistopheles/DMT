@@ -25,7 +25,7 @@ const negocioSchema = z.object({
   enlaces: z.object({
     portal: url, google: url, privacidad: url, terminos: url, trabaja: url, reporte: url, carpeta: url
   }),
-  formularios: z.object({ endpoint: z.string().refine((v) => v === '' || /^https:\/\//.test(v), 'El endpoint debe usar https://') }),
+  formularios: z.object({ endpoint: z.string().refine((v) => v === '' || v.trim() === 'netlify' || /^https:\/\//.test(v), 'El endpoint debe ser "netlify" o una URL https://') }),
   whatsapp: z.object({ hogar: txt, plaga: txt, foto: txt, empresas: txt, conectorComuna: txt, plagaPorDefecto: txt, tipoPorDefecto: txt })
 });
 
@@ -121,7 +121,10 @@ export const paginas = {
 };
 
 export const D = negocio.datos;
-export const ENDPOINT = ((import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) || negocio.formularios.endpoint || '').trim();
+const RAW_ENDPOINT = ((import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) || negocio.formularios.endpoint || '').trim();
+/* "netlify": Netlify Forms recibe las solicitudes en el propio sitio (POST a "/") y las reenvía por correo. */
+export const NETLIFY_FORMS = RAW_ENDPOINT === 'netlify';
+export const ENDPOINT = NETLIFY_FORMS ? '/' : RAW_ENDPOINT;
 
 /* ---------- Validaciones cruzadas (detienen el build con un mensaje claro) ---------- */
 const fail = (file: string, msg: string): never => { throw new Error(`\n[contenido] ${file}.yaml: ${msg}\n`); };

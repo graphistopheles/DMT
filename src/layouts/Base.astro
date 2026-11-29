@@ -5,7 +5,8 @@ import Sprite from '../components/Sprite.astro';
 import PlanSymbol from '../components/PlanSymbol.astro';
 import Icon from '../components/Icon.astro';
 import Arrow from '../components/Arrow.astro';
-import { sitio, D, negocio, ENDPOINT } from '../lib/content';
+import NetlifyForms from '../components/NetlifyForms.astro';
+import { sitio, D, negocio, ENDPOINT, NETLIFY_FORMS } from '../lib/content';
 import { fill, rich, link, telHref, mailHref, waHref, isExternal } from '../lib/rich';
 import { safeJson } from '../lib/geo';
 import { Image } from 'astro:assets';
@@ -50,6 +51,7 @@ const clientData = {
   },
   wa: negocio.whatsapp,
   endpoint: ENDPOINT,
+  netlify: NETLIFY_FORMS,
   cortina: s.cortina,
   msg: s.mensajes,
   cov: s.cobertura,
@@ -249,6 +251,7 @@ const clientData = {
 <p class="sr" id="live" aria-live="polite"></p>
 
 <slot name="templates" />
+{NETLIFY_FORMS && isSeg && <NetlifyForms />}
 
 <script is:inline type="application/json" id="dmt-data" set:html={safeJson(clientData)} />
 <slot name="scripts" />

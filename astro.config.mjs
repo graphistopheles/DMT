@@ -20,12 +20,13 @@ function yamlPlugin() {
   };
 }
 
-/* Origen del endpoint de formularios: se autoriza en la CSP (connect-src) solo si existe y es https. */
+/* Origen del endpoint de formularios: se autoriza en la CSP (connect-src) solo si existe y es https.
+   "netlify" (Netlify Forms) envía al propio sitio, que ya cubre 'self'. */
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const negocio = /** @type {any} */ (load(readFileSync(new URL('./src/content/negocio.yaml', import.meta.url), 'utf8')));
 const endpoint = (env.PUBLIC_FORM_ENDPOINT || negocio?.formularios?.endpoint || '').trim();
 let endpointOrigin = '';
-if (endpoint) {
+if (endpoint && endpoint !== 'netlify') {
   const u = new URL(endpoint);
   if (u.protocol !== 'https:') throw new Error('formularios.endpoint debe usar https://');
   endpointOrigin = u.origin;

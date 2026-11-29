@@ -1,0 +1,26 @@
+---
+/* Formularios "de registro" para Netlify Forms (solo con formularios.endpoint: "netlify").
+   Netlify lee el HTML publicado para saber qué formularios existen y qué campos guardar:
+   un campo que no aparezca aquí se descarta al recibir la solicitud. Los formularios reales
+   los envía src/scripts/core.js (submitLead) por POST a "/", con form-name = el "kind" de cada uno.
+   Estos formularios no se ven ni se usan: solo existen para que Netlify los detecte. */
+import { paginas, sitio } from '../lib/content';
+
+const FORMS = ['cotizacion-hogar', 'aviso-cobertura', 'llamada', 'evaluacion-empresas'];
+const names = [...new Set<string>([
+  'tipo', 'pagina', 'subject',
+  ...Object.values(paginas.hogar.cotizador.campos as Record<string, string>),
+  ...Object.values(paginas.empresas.evaluacion.campos as Record<string, string>),
+  sitio.mensajes.campoFoto
+])];
+---
+<div hidden aria-hidden="true">
+  {FORMS.map((f) => (
+    <form name={f} method="post" data-netlify="true" netlify-honeypot="_gotcha" enctype="multipart/form-data" hidden>
+      <input type="hidden" name="form-name" value={f} />
+      <input type="text" name="_gotcha" tabindex="-1" />
+      {names.map((n) => <input type="hidden" name={n} />)}
+      <input type="file" name="adjunto" tabindex="-1" />
+    </form>
+  ))}
+</div>

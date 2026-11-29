@@ -52,6 +52,14 @@ enlace no permitido, el build se detiene e indica **archivo y campo**. Los datos
 - Con endpoint (`https://…`, por ejemplo Formspree): se envía por POST, se agrega a la CSP
   automáticamente y aparece el formulario "Déjanos tu número y te llamamos".
   También puede definirse con la variable `PUBLIC_FORM_ENDPOINT` (ver `.env.example`).
+- Con `endpoint: "netlify"` (configuración actual): Netlify Forms recibe las solicitudes en el propio
+  sitio, con adjuntos (máx. 8 MB por envío). `src/components/NetlifyForms.astro` declara los formularios
+  ocultos que Netlify detecta al publicar. Para recibirlas por correo, en el panel de Netlify:
+  1. **Forms → Enable form detection** (una sola vez) y volver a desplegar.
+  2. **Site configuration → Notifications → Emails and webhooks → Form submission notifications →
+     Add notification → Email notification**, "Any form", con `contacto@demeterpest.cl`.
+  3. Revisar las solicitudes y el spam en **Forms**. En local (`astro preview`) el envío falla porque
+     Netlify no está presente: se prueba en la versión de staging.
 
 ## Estructura
 

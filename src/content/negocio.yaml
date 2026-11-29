@@ -15,7 +15,7 @@ datos:
   resolucionSeremi: "2613533379"
   telefono: "+56 9 9593 2026"
   whatsapp: "56 9 9593 2026" # solo números, con código de país (56)
-  correo: "contacto@demeterpes.cl" # reemplazar por el correo real
+  correo: "contacto@demeterpest.cl" # reemplazar por el correo real
   horario: "lun a sáb, 8:00 a 20:00"
 
   respuestaHogarMin: "20" # minutos para responder una cotización Hogar
@@ -53,14 +53,16 @@ enlaces:
 
 # ---------------------------------------------------------------------
 #  FORMULARIOS
-#  URL (https) que recibe las solicitudes por POST: Formspree, Getform,
-#  tu CRM, etc. También se puede definir con la variable de entorno
+#  "netlify" → Netlify Forms: las solicitudes llegan al panel de Netlify
+#  (Forms) y se reenvían por correo según "Form notifications".
+#  También acepta una URL (https) que reciba las solicitudes por POST:
+#  Formspree, Getform, tu CRM, etc. También se puede definir con la variable de entorno
 #  PUBLIC_FORM_ENDPOINT al hacer el build (tiene prioridad sobre este valor).
 #  Si queda vacía, el sitio NO finge envíos: abre un aviso con el mensaje
 #  ya redactado para enviarlo por WhatsApp o correo.
 # ---------------------------------------------------------------------
 formularios:
-  endpoint: ""
+  endpoint: "netlify"
 
 # ---------------------------------------------------------------------
 #  MENSAJES PRELLENADOS DE WHATSAPP
