@@ -287,6 +287,16 @@ function next() {
 $('#wNext').addEventListener('click', next);
 $('#wBack').addEventListener('click', () => { if (!locked) showStep(step - 1); });
 const MAX = (DATA.fotoMaxMB || 10) * 1024 * 1024;
+/* Tras un envío exitoso: el cotizador vuelve vacío al paso 1 para poder pedir otra cotización.
+   El buscador de comuna se actualiza solo con el evento "reset" del formulario (combo.js). */
+function resetWizard() {
+  wiz.reset();
+  state.plan = null;
+  $$('.plan.is-picked').forEach((p) => p.classList.toggle('is-picked', false));
+  ['#wPlan', '#officeNotice', '#comunaOk', '#outWrap', '#wizFail', '#e1', '#e2', '#e3', '#eNombre', '#eCel', '#eFoto'].forEach((s) => { const el = $(s); if (el) el.hidden = true; });
+  $$('[aria-invalid]', wiz).forEach((el) => el.setAttribute('aria-invalid', 'false'));
+  showStep(1, false);
+}
 wiz.addEventListener('submit', (e) => {
   e.preventDefault();
   if (step < TOTAL) { next(); return; }
@@ -321,6 +331,7 @@ wiz.addEventListener('submit', (e) => {
         h('p', { text: Q.listoConsejo })
       );
       openModal(frag);
+      resetWizard();
     }
   });
 });

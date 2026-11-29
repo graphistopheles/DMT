@@ -205,6 +205,10 @@ biz.addEventListener('submit', (e) => {
         h('p', { class: 'lead', text: fmt(E.listoTexto, { correo: val('bEmail') }) })
       );
       openModal(frag);
+      /* el formulario queda vacío para otra solicitud */
+      biz.reset();
+      $('#bizFail').hidden = true;
+      $$('[aria-invalid]', biz).forEach((el) => el.setAttribute('aria-invalid', 'false'));
     }
   });
 });
