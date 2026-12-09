@@ -27,7 +27,7 @@ datos:
   slaTerrenoHoras: "24" # Empresas: horas para estar en terreno
   propuestaEmpresasHoras: "48"
   respuestaEmpresasHoras: "24"
-  seguroRcUF: "10.000." # confirmar con la póliza vigente
+  seguroRcUF: "10.000" # confirmar con la póliza vigente
   precioDesde: "X"
   aniosEquipo: "X"
 
