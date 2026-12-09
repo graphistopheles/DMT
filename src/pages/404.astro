@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import { sitio, apps } from '../lib/content';
-import { Image } from 'astro:assets';
+import Img from '../components/Img.astro';
 import { img } from '../lib/img';
 const n = sitio.noEncontrada;
 /* la hormiga de la vitrina de plagas, si ya tiene imagen */
@@ -11,7 +11,7 @@ const hormiga = apps.plagas.find((p) => p.dibujo === 'ant')?.imagen;
 <Base page="privacidad" seo={{ titulo: n.seoTitulo, descripcion: n.seoDescripcion }} noindex>
   <section class="sec legal" aria-labelledby="h1">
     <div class="wrap legal__in">
-      {hormiga && <Image src={img(hormiga)} alt="" class="lost-ant" width={220} height={220} densities={[1, 2]} />}
+      {hormiga && <Img src={img(hormiga)} alt="" class="lost-ant" width={220} height={220} densities={[1, 2]} />}
       <p class="label" data-hero>{n.etiqueta}</p>
       <h1 class="h1" id="h1" data-split="hero">{n.titulo}</h1>
       <p class="lead" data-hero>{n.bajada}</p>

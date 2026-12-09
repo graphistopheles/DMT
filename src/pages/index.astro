@@ -5,7 +5,7 @@ import Arrow from '../components/Arrow.astro';
 import Seals from '../components/Seals.astro';
 import { apps, paginas } from '../lib/content';
 import { fill, rich } from '../lib/rich';
-import { Image } from 'astro:assets';
+import Img from '../components/Img.astro';
 import { heroImg, heroVideo } from '../lib/img';
 const c = paginas.inicio;
 const hero = heroImg('inicio'), video = heroVideo('inicio');
@@ -16,7 +16,7 @@ const ph = c.puertas.hogar, pe = c.puertas.empresas;
 <Base page="index" seo={c.seo} plan>
   <section class="hero hero--router on-dark" id="inicio" aria-labelledby="h1">
     <canvas class="satin" data-satin="hero" aria-hidden="true"></canvas>
-    {hero && <Image src={hero} alt="" class="hero__photo hero__photo--inicio" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    {hero && <Img src={hero} alt="" class="hero__photo hero__photo--inicio" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
     {video && (
       <video class="hero__photo hero__photo--inicio hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-min="0">
         <source src={video.webm} type="video/webm" />

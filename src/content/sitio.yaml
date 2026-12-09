@@ -55,6 +55,7 @@ pie:
   contacto: "Contacto"
   telefono: "Teléfono"
   whatsapp: "WhatsApp"
+  instagram: "Instagram"
   correo: "Correo"
   horario: "Horario"
   contratos: "Contratos"
@@ -66,7 +67,7 @@ pie:
   trabaja: "Trabaja con nosotros"
   privacidad: "Política de privacidad"
   terminos: "Términos del servicio"
-  legal: "{razonSocial} · RUT {rut} · Resolución Sanitaria SEREMI RM N.º {resolucionSeremi} · {direccion}"
+  legal: "{razonSocial} · RUT {rut} · Resolución Sanitaria SEREMI RM N.º {resolucionSeremi} del {fechaResolucion}(( · {direccion}))"
   volverArriba: "Arriba"
 
 barraMovil:

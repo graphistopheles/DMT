@@ -15,9 +15,16 @@ type Vars = Record<string, string | number>;
 const RUNTIME = new Set(['comuna', 'plaga', 'tipo', 'n', 'total', 'i', 'nombre', 'empresa', 'correo', 'plan', 'mb', 'archivo', 'promesa']);
 const warned = new Set<string>();
 
+/** Tramo opcional ((… {dato} …)): se muestra solo si todos los datos de negocio que contiene tienen valor.
+    Ej.: "RUT {rut}(( · {direccion}))" → si direccion está vacía, queda "RUT 12.345.678-9". */
+function optional(s: string): string {
+  return s.replace(/\(\(([\s\S]*?)\)\)/g, (_m, seg: string) =>
+    [...seg.matchAll(/\{(\w+)\}/g)].every(([, k]) => !(k in D) || String(D[k]).trim()) ? seg : '');
+}
+
 /** Reemplaza {dato} por su valor, conservando las marcas de formato. */
 function fillRaw(t: unknown, vars: Vars = {}): string {
-  return String(t ?? '').replace(/\{(\w+)\}/g, (m, k: string) => {
+  return optional(String(t ?? '')).replace(/\{(\w+)\}/g, (m, k: string) => {
     if (k in vars) return String(vars[k]);
     if (k in D) return D[k];
     if (!RUNTIME.has(k) && !warned.has(k)) { warned.add(k); console.warn(`[contenido] {${k}} no existe en negocio.yaml: revisa si está bien escrito.`); }

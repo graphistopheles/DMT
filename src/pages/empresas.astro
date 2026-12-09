@@ -9,7 +9,8 @@ import Team from '../components/Team.astro';
 import Coverage from '../components/Coverage.astro';
 import { apps, paginas, sitio, D } from '../lib/content';
 import { fill, rich, link, isExternal } from '../lib/rich';
-import { Image, getImage } from 'astro:assets';
+import Img from '../components/Img.astro';
+import { getImage } from 'astro:assets';
 import { img, heroImg, heroVideo } from '../lib/img';
 
 const c = paginas.empresas;
@@ -28,9 +29,9 @@ const MESES = R.meses;
 const call = parseFloat(D.slaLlamadaHoras) || 2, field = parseFloat(D.slaTerrenoHoras) || 24;
 const slaMark = Math.max(24, Math.min(60, Math.sqrt(call / field) * 100)).toFixed(1);
 const hero = heroImg('empresas'), video = heroVideo('empresas');
-/* vista previa de cada industria (sigue al cursor); se pre-optimiza a WebP de 640 px */
+/* vista previa de cada industria (sigue al cursor); se pre-optimiza a AVIF de 640 px */
 const peeks = await Promise.all(apps.industrias.map(async (r) =>
-  r.imagen ? (await getImage({ src: img(r.imagen), width: 640, format: 'webp' })).src : ''));
+  r.imagen ? (await getImage({ src: img(r.imagen), width: 640, format: 'avif' })).src : ''));
 type Paso = { icono: string; titulo: string; texto: string; imagen?: string };
 
 const data = {
@@ -47,7 +48,7 @@ const data = {
 <Base page="empresas" seo={c.seo} nav={c.navegacion} cta={c.cta} data={data} footer={c.pie} mbar={c.barraMovil}>
   <section class="hero hero--biz on-dark" id="inicio" aria-labelledby="h1">
     <canvas class="satin" data-satin="hero" aria-hidden="true"></canvas>
-    {hero && <Image src={hero} alt="" class="hero__photo hero__photo--biz" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    {hero && <Img src={hero} alt="" class="hero__photo hero__photo--biz" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
     {video && (
       <video class="hero__photo hero__photo--biz hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
         <source src={video.webm} type="video/webm" />
@@ -124,7 +125,7 @@ const data = {
     <div class="hsteps__vp">
       <ol class="hsteps__track" data-htrack>
         {c.metodo.pasos.map((p: Paso, i: number) => (
-          <li class="hstep">{p.imagen && <Image src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
+          <li class="hstep">{p.imagen && <Img src={img(p.imagen)} alt="" class="hstep__img" widths={[480, 800, 1200]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" />}<span class="hstep__n">{pad(i + 1)}</span><div><h3 class="h3">{p.titulo}</h3><p>{fill(p.texto)}</p></div><Icon id={p.icono} class="hstep__ic" /></li>
         ))}
       </ol>
     </div>

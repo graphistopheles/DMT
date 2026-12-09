@@ -23,7 +23,7 @@ const imagen = z.string().regex(/^[a-z0-9/_-]+\.(jpg|png|webp)$/, 'Ruta de image
 const negocioSchema = z.object({
   datos: z.record(z.string(), str),
   enlaces: z.object({
-    portal: url, google: url, privacidad: url, terminos: url, trabaja: url, reporte: url, carpeta: url
+    portal: url, google: url, privacidad: url, terminos: url, trabaja: url, reporte: url, carpeta: url, instagram: url
   }),
   formularios: z.object({ endpoint: z.string().refine((v) => v === '' || v.trim() === 'netlify' || /^https:\/\//.test(v), 'El endpoint debe ser "netlify" o una URL https://') }),
   whatsapp: z.object({ hogar: txt, plaga: txt, foto: txt, empresas: txt, conectorComuna: txt, plagaPorDefecto: txt, tipoPorDefecto: txt })
@@ -159,7 +159,7 @@ for (const t of apps.equipo) {
 }
 
 /* Datos de negocio obligatorios. */
-const REQUIRED = ['resolucionSeremi', 'telefono', 'whatsapp', 'correo', 'horario', 'respuestaHogarMin', 'callbackMin', 'horaCorteMismoDia', 'reingresoHoras', 'garantiaDias', 'slaLlamadaHoras', 'slaTerrenoHoras', 'propuestaEmpresasHoras', 'respuestaEmpresasHoras', 'seguroRcUF', 'precioDesde', 'aniosEquipo', 'razonSocial', 'rut', 'direccion', 'fechaPrivacidad'];
+const REQUIRED = ['resolucionSeremi', 'telefono', 'whatsapp', 'correo', 'horario', 'respuestaHogarMin', 'callbackMin', 'horaCorteMismoDia', 'reingresoHoras', 'garantiaDias', 'slaLlamadaHoras', 'slaTerrenoHoras', 'propuestaEmpresasHoras', 'respuestaEmpresasHoras', 'seguroRcUF', 'precioDesde', 'aniosEquipo', 'razonSocial', 'rut', 'fechaResolucion', 'fechaPrivacidad'];
 const missing = REQUIRED.filter((k) => !D[k] || !String(D[k]).trim());
 if (missing.length) fail('negocio', `faltan datos obligatorios en "datos": ${missing.join(', ')}.`);
 

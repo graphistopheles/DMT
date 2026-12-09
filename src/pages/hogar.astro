@@ -11,7 +11,7 @@ import ComunaSelect from '../components/ComunaSelect.astro';
 import { apps, paginas, sitio, ENDPOINT } from '../lib/content';
 import { fill, rich, link, telHref, waHref } from '../lib/rich';
 import { wheelSvg, artSvg } from '../lib/geo';
-import { Image } from 'astro:assets';
+import Img from '../components/Img.astro';
 import { img, heroImg, heroVideo } from '../lib/img';
 
 const c = paginas.hogar;
@@ -44,7 +44,8 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
 ---
 <Base page="hogar" seo={c.seo} nav={c.navegacion} cta={c.cta} plan data={data} footer={c.pie} mbar={c.barraMovil}>
   <section class="hero hero--home" id="inicio" aria-labelledby="h1">
-    {hero && <Image src={hero} alt="" class="hero__photo hero__photo--home" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    {/* la foto solo se ve desde 1080 px (ver .hero__photo--home en demeter.css): en pantallas menores no se descarga */}
+    {hero && <Img src={hero} alt="" class="hero__photo hero__photo--home" media="(min-width: 1080px)" widths={[1440, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />}
     {video && (
       <video class="hero__photo hero__photo--home hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
         <source src={video.webm} type="video/webm" />
@@ -146,7 +147,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
           return (
             <button type="button" class:list={['spec', { 'spec--ask': ask }]} data-pest={i} data-cursor={ask ? c.plagas.cursorFoto : c.plagas.cursorFicha} {...(ask ? { 'data-wa': 'foto' } : {})}>
               <span class="spec__plate"><span class="spec__no">N.º {pad(i + 1)}</span><span class="spec__pin" aria-hidden="true"></span>{p.imagen
-                ? <Image src={img(p.imagen)} alt="" class="spec__art spec__art--img" widths={[320, 480, 640]} sizes="(min-width: 960px) 20vw, 45vw" loading="lazy" />
+                ? <Img src={img(p.imagen)} alt="" class="spec__art spec__art--img" widths={[320, 480, 640]} sizes="(min-width: 960px) 20vw, 45vw" loading="lazy" />
                 : <Fragment set:html={artSvg(p.dibujo)} />}</span>
               <span class="spec__body">
                 <span class="spec__name">{p.nombre}</span><span class="spec__latin">{p.cientifico}</span>
@@ -238,7 +239,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
                 </div>
                 {apps.estaciones.map((s, i) => (
                   <div class="wheel__panel" role="tabpanel" id={`wp${i}`} aria-labelledby={`wt${i}`} hidden={i !== 0}>
-                    {s.imagen && <Image src={img(s.imagen)} alt="" class="wheel__vig" width={240} height={240} densities={[1, 2]} loading="lazy" />}
+                    {s.imagen && <Img src={img(s.imagen)} alt="" class="wheel__vig" width={240} height={240} densities={[1, 2]} loading="lazy" />}
                     <p class="when">{s.rotulo}<span class="now-tag" hidden> · {c.planes.rueda.estasAqui}</span></p>
                     <p>{fill(s.aparece)}</p>
                     <p><strong>{c.planes.rueda.enLaVisita}</strong> {fill(s.hacemos)}</p>
@@ -416,7 +417,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
       <template id={`sheet-${apps.plagas.indexOf(p)}`}>
         <div class="sheet">
           <div class="sheet__head"><span class="sheet__art">{p.imagen
-            ? <Image src={img(p.imagen)} alt="" width={180} height={180} densities={[1, 2]} />
+            ? <Img src={img(p.imagen)} alt="" width={180} height={180} densities={[1, 2]} />
             : <Fragment set:html={artSvg(p.dibujo, '')} />}</span><div><p class="label">{c.plagas.fichaEtiqueta}</p><h2 class="h3x" id="modalTitle">{p.nombre}</h2><p class="spec__latin">{p.cientifico}</p></div></div>
           <span class="sheet__where"><Icon id="i-pin" />{c.plagas.fichaDonde} {p.donde}</span>
           <p class="lead">{fill(p.tratamiento)}</p>

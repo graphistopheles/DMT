@@ -1,37 +1,101 @@
 # =====================================================================
 #  POLÍTICA DE PRIVACIDAD (/privacidad/)
-#  BORRADOR: revisar con asesoría legal antes de publicar.
+#  Texto estándar basado en la Ley 21.719 de protección de datos personales
+#  (vigente desde el 1 de diciembre de 2026). Revisar con asesoría legal,
+#  sobre todo los plazos de conservación y la lista de proveedores.
 #  Formato: {dato} en cualquier texto. **negrita** y [enlace](/ruta/) solo en
 #  párrafos largos (respuestas, avisos, textos legales); en titulares y botones se quitan.
-#  Cada bloque de "secciones" puede tener "parrafos" y/o "lista".
+#  ((texto con {dato})) aparece solo si el dato tiene valor en negocio.yaml.
+#  Cada bloque de "secciones" puede tener "parrafos" (antes de la lista), "lista"
+#  y "cierre" (párrafos después de la lista).
 # =====================================================================
 
 seo:
   titulo: "Política de privacidad · DEMETER Pest Management"
-  descripcion: "Cómo tratamos los datos que nos entregas al cotizar o solicitar una evaluación técnica."
+  descripcion: "Qué datos recibimos al cotizar o solicitar una evaluación técnica, para qué los usamos, cuánto tiempo los guardamos y cómo ejercer tus derechos."
 
 etiqueta: "Política de privacidad"
 titulo: "Tus datos, solo para lo que nos pediste."
-bajada: "Esta política explica qué datos recibimos cuando cotizas, pides una llamada o solicitas una evaluación técnica, para qué los usamos y cómo puedes ejercer tus derechos según la Ley 19.628 sobre protección de la vida privada y, desde su entrada en vigencia, la Ley 21.719 de protección de datos personales."
+bajada: "Esta política explica qué datos personales recibimos a través de este sitio, para qué los usamos, con quién los compartimos, cuánto tiempo los guardamos y cómo puedes ejercer tus derechos según la Ley 21.719 de protección de datos personales."
 
 secciones:
   - titulo: "Quién es responsable"
     parrafos:
-      - "{razonSocial}, RUT {rut}, con domicilio en {direccion}. Contacto: [{correo}](mailto:{correo})."
+      - "El responsable de tus datos es {razonSocial}, RUT {rut}((, con domicilio en {direccion})), que opera bajo la marca DEMETER Pest Management. Para cualquier consulta sobre tus datos escríbenos a [{correo}](mailto:{correo}) o llámanos al [{telefono}](#llamar)."
+
   - titulo: "Qué datos recibimos"
+    parrafos:
+      - "Solo los que tú nos entregas al usar el sitio:"
     lista:
-      - "En el cotizador de Hogar: tipo de vivienda, comuna, plaga, nombre, celular y, si la adjuntas, una foto."
-      - "En la solicitud de evaluación de Empresas: nombre de la empresa o comunidad, RUT (opcional), tu nombre y cargo, correo, teléfono, tipo de instalación, superficie, número de sedes y, si lo adjuntas, un documento."
-      - "En los avisos de cobertura: tu correo."
-  - titulo: "Para qué los usamos"
+      - "**Cotizador de Hogar:** tipo de vivienda, comuna, plaga, plan elegido, nombre, celular y, si la adjuntas, una foto."
+      - "**Solicitud de llamada:** celular y comuna."
+      - "**Evaluación técnica para Empresas:** nombre de la empresa o comunidad, RUT (opcional), tu nombre y cargo, correo, teléfono, tipo de instalación, superficie, número de sedes y, si lo adjuntas, un documento."
+      - "**Aviso de cobertura:** tu correo."
+      - "**WhatsApp, teléfono o correo:** lo que nos escribas o cuentes por esos medios."
+      - "**Datos técnicos:** nuestro proveedor de hosting registra, como cualquier sitio web, la dirección IP, el navegador y las páginas visitadas, para mantener el sitio seguro y funcionando."
+
+  - titulo: "Datos que no pedimos"
     parrafos:
-      - "Solo para responder tu solicitud: contactarte, coordinar la visita, preparar la cotización o la propuesta y emitir el certificado del servicio. No usamos tus datos para enviarte publicidad que no pediste y no los vendemos ni los cedemos a terceros. Para recibir tus solicitudes nos apoyamos en proveedores, como WhatsApp, el correo electrónico o un servicio de formularios, que los procesan solo para ese fin."
-      - "Las fotos que adjuntas se procesan en tu navegador antes de enviarlas para quitarles los metadatos de ubicación (GPS) y del dispositivo."
+      - "No solicitamos datos sensibles (salud, origen étnico, creencias, datos biométricos u otros). Te pedimos que las fotos y documentos que adjuntes muestren solo la plaga o el lugar afectado, sin personas ni documentos de identidad."
+      - "Este sitio no está dirigido a menores de 14 años. Si eres menor, pide a un adulto que haga la solicitud."
+
+  - titulo: "Para qué los usamos y con qué base legal"
+    lista:
+      - "**Responder tu solicitud y preparar la cotización o propuesta:** porque tú nos la pediste (medidas previas a un contrato)."
+      - "**Coordinar y prestar el servicio, y emitir certificados y documentos tributarios:** para cumplir el contrato y las obligaciones legales sanitarias y tributarias."
+      - "**Avisarte cuando tengamos cobertura en tu comuna:** con tu consentimiento, que puedes retirar cuando quieras."
+      - "**Mantener el sitio seguro y prevenir abusos o envíos automáticos:** por nuestro interés legítimo en proteger el servicio."
+    cierre:
+      - "No usamos tus datos para enviarte publicidad que no pediste, no los vendemos y no tomamos decisiones automatizadas ni elaboramos perfiles con ellos."
+
+  - titulo: "Con quién los compartimos"
+    parrafos:
+      - "No cedemos tus datos a terceros para sus propios fines. Solo trabajan con ellos los proveedores que necesitamos para operar, que actúan por encargo nuestro y únicamente para ese fin:"
+    lista:
+      - "**Netlify, Inc.** (Estados Unidos): aloja el sitio y recibe los formularios."
+      - "**Proveedor de correo electrónico:** recibe las notificaciones de cada solicitud en {correo}."
+      - "**WhatsApp (Meta Platforms):** si eliges escribirnos por WhatsApp, el mensaje se rige también por las condiciones de WhatsApp."
+      - "**Autoridades:** cuando una ley o una autoridad competente lo exija, por ejemplo la SEREMI de Salud o el Servicio de Impuestos Internos."
+
+  - titulo: "Transferencias fuera de Chile"
+    parrafos:
+      - "Algunos de estos proveedores guardan los datos en servidores ubicados fuera de Chile, principalmente en Estados Unidos. Solo usamos proveedores que ofrecen garantías adecuadas de protección, como cláusulas contractuales y medidas de seguridad equivalentes a las que exige la ley chilena."
+
   - titulo: "Cuánto tiempo los guardamos"
+    lista:
+      - "**Solicitudes que no terminan en un servicio:** hasta 12 meses desde el último contacto, para dar seguimiento a tu consulta. Después las eliminamos."
+      - "**Clientes:** mientras dure la relación comercial y, luego, el tiempo que exigen las normas tributarias y sanitarias para los contratos, certificados y documentos del servicio."
+      - "**Avisos de cobertura:** hasta que te avisemos o retires tu consentimiento."
+      - "**Registros técnicos del hosting:** el plazo que define el proveedor, normalmente unas pocas semanas."
+
+  - titulo: "Cómo protegemos tus datos"
     parrafos:
-      - "Mientras dure la relación comercial y el tiempo que exija la normativa sanitaria y tributaria para los certificados y documentos del servicio."
+      - "El sitio funciona solo con conexión cifrada (HTTPS) y con políticas de seguridad que bloquean scripts de terceros. Las fotos que adjuntas se procesan en tu navegador antes de enviarlas para quitarles los metadatos de ubicación (GPS) y del dispositivo. El acceso a las solicitudes está limitado a las personas de DEMETER que las atienden."
+
+  - titulo: "Cookies y almacenamiento en tu navegador"
+    parrafos:
+      - "Este sitio no usa cookies, ni herramientas de publicidad, ni analítica de terceros. Solo guarda en tu navegador, durante la sesión, un par de marcas técnicas para no repetir la animación de entrada. Se borran solas al cerrar la pestaña y no contienen datos personales."
+      - "Los enlaces a WhatsApp e Instagram te llevan a esos servicios, que tienen sus propias políticas de privacidad."
+
   - titulo: "Tus derechos"
     parrafos:
-      - "Puedes pedir acceso, rectificación, cancelación u oposición al tratamiento de tus datos escribiendo a [{correo}](mailto:{correo}). Te respondemos por el mismo medio, dentro del plazo que establece la ley."
+      - "Puedes pedirnos en cualquier momento, sin costo:"
+    lista:
+      - "**Acceso:** saber qué datos tuyos tenemos y cómo los usamos."
+      - "**Rectificación:** corregir datos inexactos o incompletos."
+      - "**Supresión:** que eliminemos tus datos cuando ya no sean necesarios o retires tu consentimiento."
+      - "**Oposición:** que dejemos de usarlos para un fin determinado."
+      - "**Portabilidad:** recibir tus datos en un formato estructurado y de uso común."
+      - "**Bloqueo:** que suspendamos temporalmente su uso mientras se resuelve una solicitud tuya."
+      - "**Retirar tu consentimiento** cuando el uso se base en él, sin que eso afecte lo hecho antes."
+
+  - titulo: "Cómo ejercerlos"
+    parrafos:
+      - "Escríbenos a [{correo}](mailto:{correo}) indicando tu nombre, el derecho que quieres ejercer y un medio de contacto. Podemos pedirte que acredites tu identidad para proteger tus datos. Te respondemos dentro de 30 días corridos, plazo que puede extenderse una vez por el mismo período si la solicitud lo requiere; en ese caso te avisaremos."
+      - "Si no quedas conforme con nuestra respuesta, puedes reclamar ante la Agencia de Protección de Datos Personales."
+
+  - titulo: "Cambios a esta política"
+    parrafos:
+      - "Podemos actualizar esta política cuando cambien nuestros servicios, proveedores o la normativa. Publicaremos siempre la versión vigente en esta página con su fecha de actualización."
 
 actualizacion: "Última actualización: {fechaPrivacidad}."

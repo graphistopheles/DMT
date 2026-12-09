@@ -59,6 +59,8 @@ button,input,select,textarea{font:inherit; color:inherit}
 button{cursor:pointer}
 a{color:inherit; text-decoration:none}
 a, button, label, select, [role="tab"]{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+/* <picture> (AVIF + WebP) no genera caja: la <img> se comporta como hija directa del contenedor */
+picture{display:contents}
 :focus-visible{outline:2.5px solid var(--copper); outline-offset:3px; border-radius:8px}
 h1,h2,h3,h4{margin:0; font-weight:500; letter-spacing:-.035em; line-height:1; text-wrap:balance}
 p{margin:0; text-wrap:pretty}

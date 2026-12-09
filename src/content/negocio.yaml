@@ -7,15 +7,19 @@
 #  Para usar uno de estos datos dentro de cualquier texto del sitio,
 #  escribe su nombre entre llaves. Ejemplo:  "Garantía de {garantiaDias} días"
 #
+#  Para que un trozo de texto aparezca solo si el dato tiene valor, enciérralo
+#  en doble paréntesis. Ejemplo:  "RUT {rut}(( · {direccion}))"
+#
 #  Los valores con XXXX o X son PROVISORIOS: reemplázalos antes de publicar.
 #  Si un dato provisorio queda sin cambiar, el build muestra una advertencia.
 # =====================================================================
 
 datos:
   resolucionSeremi: "2613533379"
+  fechaResolucion: "19/10/2026" # fecha de la Resolución Sanitaria SEREMI
   telefono: "+56 9 9593 2026"
   whatsapp: "56 9 9593 2026" # solo números, con código de país (56)
-  correo: "contacto@demeterpest.cl" # reemplazar por el correo real
+  correo: "contacto@demeterpest.cl"
   horario: "lun a sáb, 8:00 a 20:00"
 
   respuestaHogarMin: "20" # minutos para responder una cotización Hogar
@@ -33,8 +37,8 @@ datos:
 
   razonSocial: "Razón social"
   rut: "XX.XXX.XXX-X"
-  direccion: "Dirección"
-  fechaPrivacidad: "octubre de 2026"
+  direccion: "" # vacía = no se muestra (pie y política de privacidad)
+  fechaPrivacidad: "diciembre de 2026"
 
 # ---------------------------------------------------------------------
 #  ENLACES
@@ -50,6 +54,7 @@ enlaces:
   trabaja: ""
   reporte: "" # ej.: "/docs/reporte-ejemplo.pdf" (archivo en public/docs)
   carpeta: "" # ej.: "/docs/carpeta-acreditaciones.pdf"
+  instagram: "https://www.instagram.com/demeterpest.cl/" # se muestra en el pie como @usuario
 
 # ---------------------------------------------------------------------
 #  FORMULARIOS
