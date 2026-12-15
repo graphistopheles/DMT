@@ -37,12 +37,13 @@ type Paso = { icono: string; titulo: string; texto: string; imagen?: string };
 const data = {
   ev: {
     empresaError: ev.empresaError, rutError: ev.rutError, nombreError: ev.nombreError, correoError: ev.correoError,
-    telefonoError: ev.telefonoError, tipoError: ev.tipoError, superficieError: ev.superficieError, sedesError: ev.sedesError,
+    telefonoError: ev.telefonoError, tipoError: ev.tipoError, tipoOtraError: ev.tipoOtraError, superficieError: ev.superficieError, sedesError: ev.sedesError,
     adjuntoTipoError: ev.adjuntoTipoError, errores: ev.errores, error1: ev.error1,
     asunto: ev.asunto, intro: ev.intro, casiListo: ev.casiListo, promesa: fill(ev.promesa),
     listoTitulo: ev.listoTitulo, listoTexto: ev.listoTexto, campos: ev.campos
   },
-  adjuntoMaxMB: apps.evaluacion.adjuntoMaxMB
+  adjuntoMaxMB: apps.evaluacion.adjuntoMaxMB,
+  tipoOtra: apps.evaluacion.tipoOtra
 };
 ---
 <Base page="empresas" seo={c.seo} nav={c.navegacion} cta={c.cta} data={data} footer={c.pie} mbar={c.barraMovil}>
@@ -303,6 +304,7 @@ const data = {
                 <option value="">{ev.tipoVacio}</option>
                 {apps.evaluacion.tiposInstalacion.map((t) => <option>{t}</option>)}
               </select><p class="err" id="err-bTipo" hidden></p></div>
+            <div class="field" id="bTipoOtraWrap" hidden><label for="bTipoOtra">{ev.tipoOtra}</label><input class="inp" id="bTipoOtra" maxlength="80" aria-describedby="err-bTipoOtra" placeholder={ev.tipoOtraPlaceholder} /><p class="err" id="err-bTipoOtra" hidden></p></div>
             <div class="field"><label for="bSup">{ev.superficie} <span class="opt-l">{ev.opcional}</span></label><input class="inp" id="bSup" inputmode="numeric" maxlength="9" aria-describedby="h-bSup err-bSup" /><p class="help" id="h-bSup">{ev.superficieAyuda}</p><p class="err" id="err-bSup" hidden></p></div>
           </div>
           <fieldset class="fs">
@@ -312,6 +314,7 @@ const data = {
             </div>
             <p class="err" id="err-sedes" hidden></p>
           </fieldset>
+          <div class="field"><label for="bMsg">{ev.mensaje} <span class="opt-l">{ev.opcional}</span></label><textarea class="inp" id="bMsg" rows="4" maxlength={apps.mensajeMaxCaracteres} data-count="h-bMsg" aria-describedby="h-bMsg" placeholder={ev.mensajePlaceholder}></textarea><p class="help" id="h-bMsg">{fill(sitio.mensajes.contador, { n: 0, max: apps.mensajeMaxCaracteres })}</p></div>
           <div class="field"><label for="bAdj">{ev.adjunto} <span class="opt-l">{ev.opcional}</span></label><input class="inp" id="bAdj" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" aria-describedby="h-bAdj err-bAdj" /><p class="help" id="h-bAdj">{fill(ev.adjuntoAyuda, { mb: apps.evaluacion.adjuntoMaxMB })}</p><p class="err" id="err-bAdj" hidden></p></div>
           <div id="bizNav" class="wiz__nav wiz__nav--start">
             <button type="submit" class="btn">{ev.enviar}<Arrow /></button>

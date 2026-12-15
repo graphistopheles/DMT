@@ -60,11 +60,21 @@ document.addEventListener('click', (e) => {
     const sel = $('#bTipo');
     if ($$('option', sel).some((o) => o.value === v)) sel.value = v;
     ctx.tipo = v.toLowerCase();
+    toggleTipoOtra();
     go('evaluacion');
     setTimeout(() => $('#bEmpresa').focus({ preventScroll: true }), reduced ? 0 : 1500);
   }
 });
-$('#bTipo').addEventListener('change', function () { ctx.tipo = this.value.toLowerCase(); });
+/* "Otra" en tipo de instalación: se abre un campo obligatorio para especificarla */
+const tipoOtra = () => $('#bTipo').value === DATA.tipoOtra;
+function toggleTipoOtra(focus) {
+  const wrap = $('#bTipoOtraWrap'), on = tipoOtra();
+  wrap.hidden = !on;
+  if (!on) setErr($('#bTipoOtra'), $('#err-bTipoOtra'), '');
+  else if (focus) $('#bTipoOtra').focus();
+}
+$('#bTipo').addEventListener('change', function () { ctx.tipo = this.value.toLowerCase(); toggleTipoOtra(true); });
+$('#bTipoOtra').addEventListener('input', function () { if (this.value.trim()) { setErr(this, $('#err-bTipoOtra'), ''); ctx.tipo = this.value.trim().toLowerCase(); } });
 
 /* ========================================================
    Método horizontal (escritorio)
@@ -173,6 +183,7 @@ biz.addEventListener('submit', (e) => {
   ok = chk('bEmail', mailOk(val('bEmail')) ? '' : E.correoError) && ok;
   ok = chk('bTel', /^\d{9}$/.test(val('bTel').replace(/\D/g, '')) ? '' : E.telefonoError) && ok;
   ok = chk('bTipo', val('bTipo') ? '' : E.tipoError) && ok;
+  if (tipoOtra()) ok = chk('bTipoOtra', val('bTipoOtra') ? '' : E.tipoOtraError) && ok;
   ok = chk('bSup', !val('bSup') || (/^(\d{1,3}(\.\d{3})+|\d+)$/.test(val('bSup')) && +val('bSup').replace(/\./g, '') > 0) ? '' : E.superficieError) && ok;
   const sedes = $('input[name="sedes"]:checked', biz);
   ok = setErr(null, $('#err-sedes'), sedes ? '' : E.sedesError) && ok;
@@ -194,8 +205,8 @@ biz.addEventListener('submit', (e) => {
     intro: E.intro,
     fields: {
       [E.campos.empresa]: val('bEmpresa'), [E.campos.rut]: val('bRut'), [E.campos.contacto]: nombre, [E.campos.cargo]: val('bCargo'),
-      [E.campos.correo]: val('bEmail'), [E.campos.telefono]: '+56 ' + val('bTel'), [E.campos.tipo]: val('bTipo'),
-      [E.campos.superficie]: val('bSup'), [E.campos.sedes]: sedes.value
+      [E.campos.correo]: val('bEmail'), [E.campos.telefono]: '+56 ' + val('bTel'), [E.campos.tipo]: tipoOtra() ? val('bTipo') + ': ' + val('bTipoOtra') : val('bTipo'),
+      [E.campos.superficie]: val('bSup'), [E.campos.sedes]: sedes.value, [E.campos.mensaje]: val('bMsg')
     },
     onSent: () => {
       const frag = document.createDocumentFragment();
@@ -207,6 +218,7 @@ biz.addEventListener('submit', (e) => {
       openModal(frag);
       /* el formulario queda vacío para otra solicitud */
       biz.reset();
+      toggleTipoOtra();
       $('#bizFail').hidden = true;
       $$('[aria-invalid]', biz).forEach((el) => el.setAttribute('aria-invalid', 'false'));
     }

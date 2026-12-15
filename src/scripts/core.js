@@ -561,6 +561,14 @@ if (cov) {
 /* ========================================================
    Validación y envío compartidos
    ======================================================== */
+/* Contador de caracteres de los textarea con data-count="id-del-texto-de-ayuda" */
+function paintCount(t) {
+  const out = document.getElementById(t.getAttribute('data-count'));
+  if (out) out.textContent = fmt(MSG.contador || '{n} / {max}', { n: t.value.length, max: t.maxLength });
+}
+document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('textarea[data-count]')) paintCount(e.target); });
+document.addEventListener('reset', (e) => { setTimeout(() => $$('textarea[data-count]', e.target).forEach(paintCount), 0); }, true);
+
 export function setErr(input, errEl, msg) {
   if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   errEl.hidden = !msg; errEl.textContent = msg || '';

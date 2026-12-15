@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { apps, sitio } from '../lib/content';
 interface Props { class?: string }
 const has = apps.equipo.length > 0;
+const cars = apps.vehiculos;
 ---
 <div class:list={['team', Astro.props.class]} data-team data-stagger hidden={!has}>
   {apps.equipo.map((t) => (
@@ -15,3 +16,13 @@ const has = apps.equipo.length > 0;
     </figure>
   ))}
 </div>
+{cars.length > 0 && (
+  <div class:list={['team', 'team--cars', Astro.props.class]} data-stagger>
+    {cars.map((v) => (
+      <figure class="person">
+        <div class="person__ph person__ph--car"><img src={v.foto} alt={v.descripcion} loading="lazy" decoding="async" width="640" height="480" /></div>
+        <figcaption><span class="role">{v.descripcion}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+)}

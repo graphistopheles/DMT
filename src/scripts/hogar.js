@@ -1,7 +1,7 @@
 /* DEMETER · página Hogar: vitrina de plagas, lupa, método, rueda de estaciones, planes y cotizador. */
 import {
   DATA, $, $$, reduced, fine, fmt, h, icon, go, openModal, closeModal, onReady, setErr, announce,
-  toast, submitLead, celOk, mailOk, MSG, fileErr, ctx, gsap, ScrollTrigger, isImageFile
+  toast, submitLead, celOk, MSG, fileErr, ctx, gsap, ScrollTrigger, isImageFile
 } from './core.js';
 import { initComunas } from './combo.js';
 
@@ -188,11 +188,26 @@ if (fine && !reduced) {
    Planes
    ======================================================== */
 function pre(t) { const w = $('#wPlan'); w.hidden = false; w.textContent = t; }
+/* Plan con lugar fijo (Plan Parcela): se marca ese lugar y las demás opciones del paso 1 se desactivan.
+   Sin lugar (otro plan, o al restablecer el cotizador) todas vuelven a estar disponibles. */
+function lockLugar(lugar) {
+  const opts = $$('input[name="lugar"]', wiz);
+  const fixed = lugar && opts.some((o) => o.value === lugar) ? lugar : '';
+  opts.forEach((o) => {
+    o.disabled = !!fixed && o.value !== fixed;
+    if (fixed) o.checked = o.value === fixed;
+  });
+  const note = $('#lugarFijo');
+  note.hidden = !fixed;
+  note.textContent = fixed ? fmt(Q.lugarFijo, { plan: state.plan, lugar: fixed }) : '';
+  if (fixed) { $('#officeNotice').hidden = true; $('#e1').hidden = true; }
+}
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   state.plan = b.getAttribute('data-plan');
   $$('.plan').forEach((p) => p.classList.toggle('is-picked', p.contains(b)));
   pre(fmt(Q.planElegido, { plan: state.plan }));
+  lockLugar(b.getAttribute('data-lugar'));
   go('cotizar');
   setTimeout(focusStep, 900);
 });
@@ -233,18 +248,25 @@ wiz.addEventListener('change', (e) => {
 /* buscador de comuna: al volver a escribir sobre una comuna elegida, se ocultan los avisos de la anterior */
 initComunas(document);
 wiz.addEventListener('input', (e) => {
+  if (e.target.id === 'wComunaOtra') { setErr(e.target, $('#eOtra'), ''); ctx.comuna = e.target.value.trim(); return; }
   if (e.target.id !== 'wComuna') return;
   $('#comunaOk').hidden = true; $('#outWrap').hidden = true; $('#e2').hidden = true;
 });
-function checkComuna() {
-  const sel = $('#wComuna'), opt = sel.selectedOptions[0], v = sel.value;
-  $('#comunaOk').hidden = true; $('#outWrap').hidden = true;
-  if (!v) return setErr(sel, $('#e2'), Q.comunaError);
-  if (opt.hasAttribute('data-out')) {
-    setErr(sel, $('#e2'), Q.comunaFuera);
-    $('#outWrap').hidden = false; return false;
-  }
+const isOtra = () => { const o = $('#wComuna').selectedOptions[0]; return !!o && o.hasAttribute('data-out'); };
+/* strict: al pulsar Continuar se exige escribir la comuna; al elegir "Otra comuna" solo se abre el campo */
+function checkComuna(strict) {
+  const sel = $('#wComuna'), v = sel.value;
+  $('#comunaOk').hidden = true;
+  if (!v) { $('#outWrap').hidden = true; return setErr(sel, $('#e2'), Q.comunaError); }
   setErr(sel, $('#e2'), '');
+  if (isOtra()) {
+    const wrap = $('#outWrap'), otra = $('#wComunaOtra'), opening = wrap.hidden;
+    wrap.hidden = false;
+    if (opening && !strict) setTimeout(() => otra.focus(), 50);
+    ctx.comuna = otra.value.trim();
+    return strict ? setErr(otra, $('#eOtra'), otra.value.trim() ? '' : Q.comunaOtraError) : false;
+  }
+  $('#outWrap').hidden = true;
   ctx.comuna = v;
   $('#comunaOk').hidden = false;
   $('#comunaOk').textContent = fmt(Q.comunaOk, { comuna: v });
@@ -257,25 +279,9 @@ document.addEventListener('dmt:comuna', (e) => {
   checkComuna();
   setTimeout(focusStep, 900);
 });
-function outNotify() {
-  const m = $('#outEmail');
-  if (!mailOk(m.value)) {
-    m.setAttribute('aria-invalid', 'true'); m.focus();
-    announce(Q.correoError); toast(Q.correoError);
-    return;
-  }
-  m.setAttribute('aria-invalid', 'false');
-  submitLead({
-    kind: 'aviso-cobertura', form: wiz, btn: $('#outBtn'), fail: $('#wizFail'), subject: Q.avisoAsunto,
-    title: Q.avisoTitulo, promise: Q.avisoPromesa, intro: Q.avisoIntro, fields: { [Q.campos.correo]: m.value.trim() },
-    onSent: () => toast(Q.avisoListo)
-  });
-}
-$('#outBtn').addEventListener('click', outNotify);
-$('#outEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); outNotify(); } });
 function valid(n) {
   if (n === 1) { const ok = !!$('input[name="lugar"]:checked', wiz); $('#e1').hidden = ok; return ok; }
-  if (n === 2) return checkComuna();
+  if (n === 2) return checkComuna(true);
   if (n === 3) { const ok3 = $$('input[name="plaga"]:checked', wiz).length > 0; $('#e3').hidden = ok3; return ok3; }
   return true;
 }
@@ -292,8 +298,9 @@ const MAX = (DATA.fotoMaxMB || 10) * 1024 * 1024;
 function resetWizard() {
   wiz.reset();
   state.plan = null;
+  lockLugar('');
   $$('.plan.is-picked').forEach((p) => p.classList.toggle('is-picked', false));
-  ['#wPlan', '#officeNotice', '#comunaOk', '#outWrap', '#wizFail', '#e1', '#e2', '#e3', '#eNombre', '#eCel', '#eFoto'].forEach((s) => { const el = $(s); if (el) el.hidden = true; });
+  ['#wPlan', '#officeNotice', '#comunaOk', '#outWrap', '#wizFail', '#e1', '#e2', '#eOtra', '#e3', '#eNombre', '#eCel', '#eFoto'].forEach((s) => { const el = $(s); if (el) el.hidden = true; });
   $$('[aria-invalid]', wiz).forEach((el) => el.setAttribute('aria-invalid', 'false'));
   showStep(1, false);
 }
@@ -316,11 +323,12 @@ wiz.addEventListener('submit', (e) => {
     intro: Q.intro,
     fields: {
       [Q.campos.lugar]: ($('input[name="lugar"]:checked', wiz) || {}).value,
-      [Q.campos.comuna]: $('#wComuna').value,
+      [Q.campos.comuna]: isOtra() ? fmt(Q.comunaOtraValor, { comuna: $('#wComunaOtra').value.trim() }) : $('#wComuna').value,
       [Q.campos.plaga]: $$('input[name="plaga"]:checked', wiz).map((o) => o.value).join(', '),
       [Q.campos.plan]: state.plan || '',
       [Q.campos.nombre]: nombre,
-      [Q.campos.celular]: '+56 ' + c.value.trim()
+      [Q.campos.celular]: '+56 ' + c.value.trim(),
+      [Q.campos.mensaje]: $('#wMsg').value.trim()
     },
     onSent: () => {
       const frag = document.createDocumentFragment();

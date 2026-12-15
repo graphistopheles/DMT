@@ -27,10 +27,9 @@ secciones:
     parrafos:
       - "Solo los que tú nos entregas al usar el sitio:"
     lista:
-      - "**Formulario de contacto de Casa:** tipo de vivienda, comuna, plaga, plan elegido, nombre, celular y, si la adjuntas, una foto."
+      - "**Formulario de contacto de Casa:** tipo de vivienda, comuna, plaga, plan elegido, nombre, celular, un mensaje opcional y, si la adjuntas, una foto."
       - "**Solicitud de llamada:** celular y comuna."
-      - "**Evaluación técnica para Empresas:** nombre de la empresa o comunidad, RUT (opcional), tu nombre y cargo, correo, teléfono, tipo de instalación, superficie, número de sedes y, si lo adjuntas, un documento."
-      - "**Aviso de cobertura:** tu correo."
+      - "**Evaluación técnica para Empresas:** nombre de la empresa o comunidad, RUT (opcional), tu nombre y cargo, correo, teléfono, tipo de instalación, superficie, número de sedes, comentarios opcionales y, si lo adjuntas, un documento."
       - "**WhatsApp, teléfono o correo:** lo que nos escribas o cuentes por esos medios."
       - "**Datos técnicos:** nuestro proveedor de hosting registra, como cualquier sitio web, la dirección IP, el navegador y las páginas visitadas, para mantener el sitio seguro y funcionando."
 

@@ -85,6 +85,6 @@ hay que declararlo también en `src/components/NetlifyForms.astro`, o Netlify lo
 - [x] Bloque A · Datos de negocio
 - [x] Bloque B · Casa, `/casa/` con redirección y llamados a la acción
 - [x] Bloque C · Promesas retiradas (póliza, mismo día, plazos de Casa, 24/7 arriba) y las 52 comunas de la RM en los selectores
-- [ ] Bloque D · Formularios («Otra comuna» con texto, textos de 500 caracteres, Plan Parcela, «Otra» instalación)
-- [ ] Bloque E · Quitar «Quién entra a tu casa» y espacio para fotos de vehículos
-- [ ] Bloque F · Verificación final
+- [x] Bloque D · Formularios («Otra comuna» con texto, textos de 500 caracteres, Plan Parcela, «Otra» instalación). Se retira el aviso de cobertura por correo: «Otra comuna» ahora deja escribirla y seguir.
+- [x] Bloque E · «Quién entra a tu casa» pasa a pregunta frecuente; `vehiculos: []` en `apps.yaml` (se muestran junto al equipo de Empresas cuando tengan fotos)
+- [x] Bloque F · Build sin errores y prueba de ambos formularios en la vista previa (envío simulado)

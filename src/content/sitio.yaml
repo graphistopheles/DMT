@@ -96,11 +96,11 @@ cobertura:
   # Selector de comuna en formularios
   selectorVacio: "Elige tu comuna"
   selectorResto: "Región Metropolitana"
-  selectorFuera: "Fuera de la Región Metropolitana"
-  selectorFueraOpcion: "Mi comuna está fuera de la Región Metropolitana"
+  selectorFuera: "Otra comuna"
+  selectorFueraOpcion: "Otra comuna (escríbela)"
   # Buscador de comuna (se escribe parte del nombre; tildes y mayúsculas dan igual)
   selectorBuscar: "Escribe o elige tu comuna"
-  selectorSinResultados: "No encontramos esa comuna. Revisa cómo se escribe o elige la opción de abajo."
+  selectorSinResultados: "No encontramos esa comuna. Revisa cómo se escribe o elige «Otra comuna»."
   selectorCuenta: "{n} comunas encontradas"
   selectorMostrar: "Mostrar comunas"
   selectorBorrar: "Borrar comuna"
@@ -125,6 +125,8 @@ mensajes:
   cerrar: "Cerrar"
   campoFoto: "Foto"
   fotoNoEnviada: "Tu solicitud llegó, pero no pudimos procesar la foto en este navegador. Mándala por WhatsApp, por favor."
+  opcional: "(opcional)"
+  contador: "{n} de {max} caracteres"
   fotoNoEnviadaCampo: "No adjunta (formato no compatible con el navegador; se pedirá por WhatsApp)"
 
 # Página de error 404

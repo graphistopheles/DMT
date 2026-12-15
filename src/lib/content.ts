@@ -35,12 +35,14 @@ const appsSchema = z.object({
   comunas: z.array(comuna).min(1),
   comunasResto: z.array(txt),
   equipo: z.array(z.object({ nombre: txt, especialidad: txt, foto: url.optional() })),
+  vehiculos: z.array(z.object({ foto: url, descripcion: txt })),
   productos: z.array(z.object({ producto: str, principioActivo: str, categoria: str, registroIsp: str, reingreso: str })),
   pasos: z.array(z.object({ titulo: txt, texto: txt })),
   plagas: z.array(z.object({
     dibujo: z.enum(['rat', 'spider', 'roach', 'ant', 'wasp', 'bird', 'unknown']),
     nombre: txt, cientifico: txt, donde: txt, tratamiento: txt, chip: z.string().default(''), senales: z.string().default(''), imagen
   })),
+  mensajeMaxCaracteres: z.number().int().min(50).max(2000),
   cotizador: z.object({
     lugares: z.array(z.object({ valor: txt, icono: icon, avisoEmpresas: z.boolean().optional() })).min(1),
     plagas: z.array(txt).min(1),
@@ -55,7 +57,7 @@ const appsSchema = z.object({
   industrias: z.array(z.object({ icono: icon, titulo: txt, texto: txt, programa: txt, imagen })),
   programas: z.array(z.object({ nombre: txt, para: txt, texto: txt, tipoFormulario: txt })),
   carpeta: z.array(z.object({ documento: txt, sello: txt, texto: txt })).min(1),
-  evaluacion: z.object({ tiposInstalacion: z.array(txt).min(1), sedes: z.array(txt).min(1), adjuntoMaxMB: z.number().positive().max(25) }),
+  evaluacion: z.object({ tiposInstalacion: z.array(txt).min(1), tipoOtra: txt, sedes: z.array(txt).min(1), adjuntoMaxMB: z.number().positive().max(25) }),
   reporte: z.object({
     titulo: txt, etiqueta: txt, estado: txt,
     zonas: z.array(z.object({ nombre: txt, x: z.number(), y: z.number(), ancho: z.number(), alto: z.number() })),
@@ -84,19 +86,19 @@ const loose = z.record(z.string(), z.any()).superRefine((v, ctx) => {
   for (const p of noEmptyStrings(v)) ctx.addIssue({ code: 'custom', path: p.split('.'), message: 'Texto vacío: escribe un valor o elimina la entrada' });
 });
 const sitioSchema = loose.and(z.object({
-  mensajes: req(['celular', 'archivoPesado', 'revisaCampos', 'envioFallido', 'envioDemasiadoRapido', 'redactadoTexto', 'recuerdaAdjuntar', 'enviarWhatsapp', 'enviarCorreo', 'cerrar', 'campoFoto', 'fotoNoEnviada', 'fotoNoEnviadaCampo']),
+  mensajes: req(['celular', 'archivoPesado', 'revisaCampos', 'envioFallido', 'envioDemasiadoRapido', 'redactadoTexto', 'recuerdaAdjuntar', 'enviarWhatsapp', 'enviarCorreo', 'cerrar', 'campoFoto', 'fotoNoEnviada', 'fotoNoEnviadaCampo', 'opcional', 'contador']),
   cobertura: req(['etiqueta', 'titulo', 'programada', 'descProgramada', 'ctaHogar', 'ctaEmpresas', 'selectorVacio', 'selectorResto', 'selectorFuera', 'selectorFueraOpcion']),
   cortina: z.record(z.string(), ne)
 }));
 const hogarSchema = loose.and(z.object({
   lupa: req(['inicialTitulo', 'inicialTexto', 'pausar', 'reanudar', 'hallazgoAria', 'puntosAria']),
-  cotizador: req(['paso', 'paso1Error', 'comunaError', 'comunaFuera', 'comunaOk', 'correoError', 'avisoAsunto', 'avisoTitulo', 'avisoPromesa', 'avisoIntro', 'avisoListo', 'paso3Error', 'nombreError', 'fotoTipoError', 'planElegido', 'plagaElegida', 'asunto', 'intro', 'casiListo', 'promesa', 'listoTitulo', 'listoTexto', 'listoConsejo'])
-    .and(z.object({ campos: req(['lugar', 'comuna', 'plaga', 'plan', 'nombre', 'celular', 'correo']) })),
+  cotizador: req(['paso', 'paso1Error', 'comunaError', 'comunaOk', 'comunaOtra', 'comunaOtraError', 'comunaOtraValor', 'mensaje', 'lugarFijo', 'paso3Error', 'nombreError', 'fotoTipoError', 'planElegido', 'plagaElegida', 'asunto', 'intro', 'casiListo', 'promesa', 'listoTitulo', 'listoTexto', 'listoConsejo'])
+    .and(z.object({ campos: req(['lugar', 'comuna', 'plaga', 'plan', 'nombre', 'celular', 'mensaje']) })),
   urgencia: req(['asunto', 'titulo', 'promesa', 'intro', 'listo', 'llamarBoton'])
 }));
 const empresasSchema = loose.and(z.object({
-  evaluacion: req(['empresaError', 'rutError', 'nombreError', 'correoError', 'telefonoError', 'tipoError', 'superficieError', 'sedesError', 'adjuntoTipoError', 'errores', 'error1', 'asunto', 'intro', 'casiListo', 'promesa', 'listoTitulo', 'listoTexto'])
-    .and(z.object({ campos: req(['empresa', 'rut', 'contacto', 'cargo', 'correo', 'telefono', 'tipo', 'superficie', 'sedes']) }))
+  evaluacion: req(['empresaError', 'rutError', 'nombreError', 'correoError', 'telefonoError', 'tipoError', 'tipoOtra', 'tipoOtraError', 'mensaje', 'superficieError', 'sedesError', 'adjuntoTipoError', 'errores', 'error1', 'asunto', 'intro', 'casiListo', 'promesa', 'listoTitulo', 'listoTexto'])
+    .and(z.object({ campos: req(['empresa', 'rut', 'contacto', 'cargo', 'correo', 'telefono', 'tipo', 'superficie', 'sedes', 'mensaje']) }))
 }));
 
 function parse<T extends z.ZodType>(name: string, schema: T, raw: unknown): z.infer<T> {
@@ -138,6 +140,10 @@ for (const p of apps.programas) {
 for (const p of apps.plagas) {
   if (p.chip && !apps.cotizador.plagas.includes(p.chip)) fail('apps', `la plaga "${p.nombre}" usa el chip "${p.chip}", que no está en cotizador.plagas.`);
 }
+if (!apps.evaluacion.tiposInstalacion.includes(apps.evaluacion.tipoOtra)) fail('apps', `evaluacion.tipoOtra ("${apps.evaluacion.tipoOtra}") debe ser una de las opciones de evaluacion.tiposInstalacion.`);
+for (const pl of (paginas.hogar.planes?.lista ?? []) as { nombre: string; lugar?: string }[]) {
+  if (pl.lugar && !apps.cotizador.lugares.some((l) => l.valor === pl.lugar)) fail('hogar', `el plan "${pl.nombre}" fija el lugar "${pl.lugar}", que no está en cotizador.lugares de apps.yaml.`);
+}
 if (!apps.cotizador.plagas.includes(apps.cotizador.opcionNoSeguro)) fail('apps', `cotizador.opcionNoSeguro ("${apps.cotizador.opcionNoSeguro}") debe ser una de las opciones de cotizador.plagas.`);
 
 /* Rueda: las 4 estaciones van en orden (primavera arriba) y cubren cada mes una sola vez. */
@@ -155,6 +161,10 @@ if (rep.length) fail('apps', `comunas repetidas: ${[...new Set(rep)].join(', ')}
 /* Fotos del equipo: solo archivos propios (la CSP bloquea imágenes de otros dominios). */
 for (const t of apps.equipo) {
   if (t.foto && !t.foto.startsWith('/')) fail('apps', `la foto de "${t.nombre}" debe ser un archivo del sitio (ej. /team/foto.webp), no una URL externa.`);
+}
+
+for (const v of apps.vehiculos) {
+  if (!v.foto.startsWith('/')) fail('apps', `la foto del vehículo "${v.descripcion}" debe ser un archivo del sitio (ej. /vehiculos/foto.webp), no una URL externa.`);
 }
 
 /* Datos de negocio obligatorios. */

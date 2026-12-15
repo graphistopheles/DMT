@@ -83,6 +83,11 @@ comunasResto:
 # Ejemplo:  - { nombre: "Ana Pérez", especialidad: "Técnica aplicadora", foto: "/team/ana.webp" }
 equipo: []
 
+# --- Vehículos (Empresas · se muestran junto al equipo) ---------------------
+# Mientras esté vacío, no se muestran. Las fotos van en public/vehiculos.
+# Ejemplo:  - { foto: "/vehiculos/camioneta.webp", descripcion: "Camioneta de servicio DEMETER" }
+vehiculos: []
+
 # --- Productos (Hogar · desplegable "Qué productos usamos") ---------------
 # Mientras esté vacío, el desplegable no se muestra.
 # Ejemplo:  - { producto: "X", principioActivo: "X", categoria: "IV", registroIsp: "P-000/00", reingreso: "2 h" }
@@ -155,6 +160,9 @@ plagas:
     tratamiento: "Mándanos una foto por WhatsApp. Un técnico la identifica y te dice qué hacer."
     chip: ""
     senales: ""
+
+# --- Campos de mensaje opcionales (cotizador de Casa y evaluación de Empresas) ---
+mensajeMaxCaracteres: 500
 
 # --- Cotizador Hogar ---------------------------------------------------------
 cotizador:
@@ -236,6 +244,7 @@ carpeta:
 # --- Formulario de evaluación (Empresas) -------------------------------------------
 evaluacion:
   tiposInstalacion: ["Restaurante", "Condominio", "Bodega", "Planta de alimentos", "Oficina o retail", "Clínica", "Otra"]
+  tipoOtra: "Otra" # al elegir esta opción se abre un campo para especificar
   sedes: ["1", "2 a 5", "Más de 5"]
   adjuntoMaxMB: 7 # Netlify Forms acepta hasta 8 MB por solicitud
 

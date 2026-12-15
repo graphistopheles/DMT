@@ -5,7 +5,6 @@ import Arrow from '../components/Arrow.astro';
 import Title from '../components/Title.astro';
 import Seals from '../components/Seals.astro';
 import Faq from '../components/Faq.astro';
-import Team from '../components/Team.astro';
 import Coverage from '../components/Coverage.astro';
 import ComunaSelect from '../components/ComunaSelect.astro';
 import { apps, paginas, sitio, ENDPOINT } from '../lib/content';
@@ -18,7 +17,6 @@ const c = paginas.hogar;
 const hero = heroImg('hogar'), video = heroVideo('hogar');
 const q = c.cotizador;
 const u = c.urgencia;
-const hasTeam = apps.equipo.length > 0;
 const priv = link('privacidad', 'hogar');
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -30,8 +28,7 @@ const data = {
   rueda: { hoy: c.planes.rueda.hoy },
   q: {
     paso: q.paso, paso1Error: q.paso1Error, comunaError: q.comunaError, comunaFuera: q.comunaFuera,
-    comunaOk: q.comunaOk, correoError: q.correoError,
-    avisoAsunto: q.avisoAsunto, avisoTitulo: q.avisoTitulo, avisoPromesa: q.avisoPromesa, avisoIntro: q.avisoIntro, avisoListo: q.avisoListo,
+    comunaOk: q.comunaOk, comunaOtraError: q.comunaOtraError, comunaOtraValor: q.comunaOtraValor, lugarFijo: q.lugarFijo,
     nombreError: q.nombreError, fotoTipoError: q.fotoTipoError, planElegido: q.planElegido, plagaElegida: q.plagaElegida,
     asunto: q.asunto, intro: q.intro, casiListo: q.casiListo, promesa: fill(q.promesa),
     listoTitulo: q.listoTitulo, listoTexto: fill(q.listoTexto), listoConsejo: q.listoConsejo, campos: q.campos
@@ -110,7 +107,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
     <div class="wrap">
       <Seals />
       <div class="proofrow">
-        <a href="#garantia" class="proofcard" data-reveal>
+        <a href="#preguntas" class="proofcard" data-reveal>
           <span class="proofcard__ic"><Icon id="i-shield" /></span>
           <span set:html={rich(c.pruebas.garantia)} />
           <Icon id="i-arrow" class="ic16 proofcard__go" />
@@ -225,7 +222,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
         <p class="lead" data-reveal>{fill(c.planes.bajada)}</p>
       </div>
       <div class="plans">
-        {c.planes.lista.map((pl: { nombre: string; para: string; texto: string; destacado?: boolean; sello?: string; boton?: string }) => pl.destacado ? (
+        {c.planes.lista.map((pl: { nombre: string; para: string; texto: string; destacado?: boolean; sello?: string; boton?: string; lugar?: string }) => pl.destacado ? (
           <article class="plan plan--star on-dark" data-reveal>
             {pl.sello && <span class="plan__badge">{pl.sello}</span>}
             <p class="label">{pl.para}</p>
@@ -248,39 +245,16 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
               </div>
             </div>
             <p class="wheel__note">{c.planes.rueda.nota}</p>
-            <button type="button" class="btn btn--tan" data-plan={pl.nombre}>{pl.boton ?? c.planes.boton}<Arrow /></button>
+            <button type="button" class="btn btn--tan" data-plan={pl.nombre} data-lugar={pl.lugar}>{pl.boton ?? c.planes.boton}<Arrow /></button>
           </article>
         ) : (
           <article class="plan" data-reveal>
             <p class="label label--dk">{pl.para}</p>
             <h3 class="h2 plan__t">{pl.nombre}</h3>
             <p>{fill(pl.texto)}</p>
-            <button type="button" class="btn btn--line" data-plan={pl.nombre}>{pl.boton ?? c.planes.boton}</button>
+            <button type="button" class="btn btn--line" data-plan={pl.nombre} data-lugar={pl.lugar}>{pl.boton ?? c.planes.boton}</button>
           </article>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec--paper sec--round" id="equipo" aria-labelledby="eq-t">
-    <div class="wrap team-sec">
-      <div class="team-sec__main">
-        <p class="label" data-reveal>{c.equipo.etiqueta}</p>
-        <h2 class="h2" id="eq-t" data-split>{c.equipo.titulo}</h2>
-        <p class="lead" data-reveal>{fill(hasTeam ? c.equipo.conEquipo : c.equipo.sinEquipo)}</p>
-        <Team />
-      </div>
-      <div class="team-sec__side">
-        <article class="promise" id="certificado" data-reveal>
-          <span class="tile__ic"><Icon id="i-doc" /></span>
-          <h3 class="h3">{c.equipo.certificadoTitulo}</h3>
-          <p>{fill(c.equipo.certificadoTexto)}</p>
-        </article>
-        <article class="promise promise--tan" id="garantia" data-reveal>
-          <span class="tile__ic"><Icon id="i-shield" /></span>
-          <h3 class="h3">{c.equipo.garantiaTitulo}</h3>
-          <p>{fill(c.equipo.garantiaTexto)}</p>
-        </article>
       </div>
     </div>
   </section>
@@ -315,6 +289,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
                   <label class="opt"><input type="radio" name="lugar" value={l.valor} data-empresas={l.avisoEmpresas ? '1' : undefined} /><span><span class="tile-top"><i class="tile-ic"><Icon id={l.icono} /></i><b class="tile-check"><Icon id="i-check" /></b></span><span class="tile-lbl">{l.valor}</span><Icon id={l.icono} class="tile-ghost" /></span></label>
                 ))}
               </div>
+              <p class="help" id="lugarFijo" hidden></p>
               <div class="notice" id="officeNotice" hidden set:html={rich(q.avisoEmpresas)} />
               <p class="err" id="e1" hidden>{q.paso1Error}</p>
             </fieldset>
@@ -328,11 +303,9 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
               <p class="ok" id="comunaOk" hidden></p>
               <p class="err" id="e2" hidden></p>
               <div class="field" id="outWrap" hidden>
-                <label for="outEmail">{q.correo}</label>
-                <div class="inline">
-                  <input class="inp" id="outEmail" type="email" autocomplete="email" maxlength="120" placeholder={q.correoPlaceholder} />
-                  <button type="button" class="btn btn--sm btn--line" id="outBtn">{q.avisenme}</button>
-                </div>
+                <label for="wComunaOtra">{q.comunaOtra}</label>
+                <input class="inp" id="wComunaOtra" maxlength="60" autocomplete="address-level2" aria-describedby="eOtra" placeholder={q.comunaOtraPlaceholder} />
+                <p class="err" id="eOtra" hidden></p>
               </div>
             </fieldset>
 
@@ -358,6 +331,11 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
                   <div class="prefix"><span>+56</span><input class="inp" id="wCel" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="eCel" placeholder={q.celularPlaceholder} /></div>
                   <p class="err" id="eCel" hidden></p>
                 </div>
+              </div>
+              <div class="field">
+                <label for="wMsg">{q.mensaje} <span class="opt-l">{q.opcional}</span></label>
+                <textarea class="inp" id="wMsg" rows="3" maxlength={apps.mensajeMaxCaracteres} data-count="hMsg" aria-describedby="hMsg" placeholder={q.mensajePlaceholder}></textarea>
+                <p class="help" id="hMsg">{fill(sitio.mensajes.contador, { n: 0, max: apps.mensajeMaxCaracteres })}</p>
               </div>
               <div class="field">
                 <label for="wFoto">{q.foto} <span class="opt-l">{q.opcional}</span></label>

@@ -116,22 +116,13 @@ planes:
       para: "Para casas con terreno en Chicureo, Lo Barnechea y Colina"
       texto: "Perímetro, bodegas, quincho y canales de regadío. Cada parcela es distinta: la frecuencia la define tu terreno."
       boton: "Agenda tu visita"
+      lugar: "Casa con terreno o parcela" # al elegir este plan, el cotizador fija esta opción del paso 1
   rueda:
     aria: "Estaciones del año"
     hoy: "HOY"
     estasAqui: "estás aquí"
     enLaVisita: "En la visita:"
     nota: "Calendario orientativo para Santiago. Cada casa se evalúa en la primera visita."
-
-equipo:
-  etiqueta: "Equipo"
-  titulo: "Quién entra a tu casa"
-  conEquipo: "Detrás de DEMETER hay un equipo con más de {aniosEquipo} años en control de plagas. Estas son las personas que van a tocar tu timbre."
-  sinEquipo: "A tu casa entran técnicos uniformados, identificados y con credencial SEREMI vigente. Llegan en vehículos sin logos llamativos."
-  certificadoTitulo: "Tu certificado llega a tu correo."
-  certificadoTexto: "Firmado por el aplicador y válido ante tu administración, la municipalidad o la SEREMI. Útil si arriendas, vendes o tu condominio lo pide."
-  garantiaTitulo: "Si la plaga vuelve, nosotros también."
-  garantiaTexto: "Si la plaga tratada reaparece dentro de {garantiaDias} días, repetimos el tratamiento sin costo. Queda por escrito en tu certificado."
 
 preguntas:
   etiqueta: "Preguntas"
@@ -141,6 +132,7 @@ preguntas:
     - { p: "¿Deja olor o manchas?", r: "Muy poco olor y ninguna mancha. Usamos fórmulas de bajo olor y aplicamos solo donde hace falta, sin tocar muebles ni superficies." }
     - { p: "¿Cuánto cuesta?", r: "Depende de la plaga y del tamaño de tu casa. Una visita parte en ${precioDesde}. Completa el formulario de contacto y te damos el valor exacto." }
     - { p: "¿Cuándo pueden venir?", r: "Coordinamos contigo el día y la hora. La fecha depende de la evaluación de cada caso." }
+    - { p: "¿Quién va a entrar a mi casa?", r: "Una vez agendada la visita, te enviamos al correo, junto con la confirmación de la hora, la identificación y las credenciales del profesional a cargo de tu servicio." }
     - { p: "¿Qué pasa si la plaga vuelve?", r: "Volvemos sin costo dentro de los {garantiaDias} días de garantía. Queda por escrito en tu certificado." }
     - { p: "¿Qué hago antes de la visita?", r: "Guarda alimentos y utensilios y despeja el acceso a las zonas afectadas. Te mandamos la lista completa por WhatsApp." }
     - { p: "¿Es lo mismo que fumigar?", r: "Fumigar es una de nuestras herramientas. Además buscamos la causa y cerramos los accesos para que la plaga no vuelva." }
@@ -156,17 +148,12 @@ cotizador:
   paso2: "¿En qué comuna?"
   comuna: "Comuna"
   comunaError: "Elige tu comuna para confirmar que llegamos."
-  comunaFuera: "Por ahora atendemos solo la Región Metropolitana. Déjanos tu correo y te avisamos cuando lleguemos a tu comuna."
   comunaOk: "Llegamos a {comuna}. Coordinamos contigo el día de la visita."
-  correo: "Tu correo"
-  correoPlaceholder: "nombre@correo.cl"
-  avisenme: "Avísenme"
-  correoError: "Revisa tu correo: le falta la @ o el dominio."
-  avisoAsunto: "Aviso de cobertura"
-  avisoTitulo: "Envíanos tu correo y te avisamos"
-  avisoPromesa: "te escribiremos apenas lleguemos a tu comuna."
-  avisoIntro: "Hola DEMETER, quiero que me avisen cuando atiendan mi comuna."
-  avisoListo: "Listo. Te avisamos apenas lleguemos a tu comuna."
+  # Opción "Otra comuna": se abre un campo para escribirla
+  comunaOtra: "¿Desde qué comuna nos contactas?"
+  comunaOtraPlaceholder: "Escribe el nombre de tu comuna"
+  comunaOtraError: "Escribe tu comuna para continuar."
+  comunaOtraValor: "{comuna} (otra comuna)" # así llega en la solicitud
   paso3: "¿Qué estás viendo?"
   paso3Ayuda: "Puedes marcar más de una."
   paso3Error: "Elige al menos una opción para continuar."
@@ -179,6 +166,10 @@ cotizador:
   opcional: "(opcional)"
   fotoAyuda: "Con una foto llegamos con lo necesario desde la primera visita."
   fotoTipoError: "Sube una imagen JPG, PNG, WEBP o HEIC."
+  mensaje: "¿Algo más que debamos saber?"
+  mensajePlaceholder: "Por ejemplo: dónde la viste, desde cuándo o qué horario te acomoda."
+  # Plan con lugar fijo (Plan Parcela): las demás opciones del paso 1 quedan desactivadas
+  lugarFijo: "Elegiste el {plan}, pensado para «{lugar}». Si es otro lugar, elige otro plan."
   volver: "Volver"
   continuar: "Continuar"
   enviar: "Enviar"
@@ -202,7 +193,7 @@ cotizador:
     plan: "Plan"
     nombre: "Nombre"
     celular: "Celular"
-    correo: "Correo"
+    mensaje: "Mensaje"
 
 urgencia:
   texto: "**¿No puedes esperar?** [Escríbenos por WhatsApp](#whatsapp) o llama al [{telefono}](#llamar)."

@@ -532,24 +532,18 @@ html.is-arriving .curtain{clip-path:inset(0 0 0 0); animation:curtainSafety .01s
 .wheel__note{font-size:13px; color:var(--muted-dk)!important}
 
 /* ---------- equipo ---------- */
-.team-sec{display:grid; gap:48px}
-@media (min-width:1100px){ .team-sec{grid-template-columns:1.3fr .7fr; gap:56px} .team-sec__side{padding-top:150px} }
-.team-sec__main{display:grid; gap:22px; justify-items:start}
-.team-sec__side{display:grid; gap:12px; align-content:start}
 .team{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; width:100%; margin-top:16px}
 @media (min-width:1280px){ .team{grid-template-columns:repeat(4,minmax(0,1fr))} }
 @media (min-width:900px){ .team--4{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .person__ph{position:relative; aspect-ratio:4/5; border-radius:var(--r-lg); overflow:hidden; background:linear-gradient(165deg, var(--sage-2), var(--sage) 60%, #a3a691)}
+.person__ph--car{aspect-ratio:4/3}
+.person__ph img{width:100%; height:100%; object-fit:cover}
 .person__ph svg{position:absolute; left:50%; top:46%; width:38%; height:auto; aspect-ratio:239/287; transform:translate(-50%,-50%); color:var(--paper); opacity:.7}
 .person__badge{position:absolute; left:10px; right:10px; bottom:10px; display:flex; gap:8px; align-items:center; padding:9px 11px; border-radius:var(--r-sm); background:color-mix(in srgb, var(--white) 84%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font-size:12px; font-weight:600}
 .person__badge::before{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(61,107,44,.2)}
 .person figcaption{margin-top:12px}
 .person strong{display:block; font-weight:600}
 .person span.role{font-size:14px; color:var(--muted)}
-.promise{display:grid; gap:12px; padding:clamp(22px,2.4vw,30px); border-radius:var(--r-lg); background:var(--white)}
-.promise p{color:var(--muted)}
-.promise .tile__ic{background:var(--bone)}
-.promise--tan{background:var(--tan)} .promise--tan p{color:#46372a} .promise--tan .tile__ic{background:var(--paper)}
 
 /* ---------- faq + cotizador ---------- */
 .faqq{display:grid; gap:72px}
@@ -625,6 +619,9 @@ select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.
 .inp:hover{box-shadow:inset 0 0 0 1.5px var(--fern)}
 .inp:focus{outline:none; background:#fff; box-shadow:inset 0 0 0 2px var(--forest)}
 input[type=file].inp{padding:10px 12px; font-size:14.5px}
+textarea.inp{min-height:104px; resize:vertical; line-height:1.5}
+.opt input:disabled{cursor:not-allowed}
+.opt input:disabled + span{opacity:.4}
 input[type=file].inp::file-selector-button{border:0; border-radius:999px; background:var(--forest); color:var(--bone); padding:9px 16px; margin-right:12px; font-weight:600; cursor:pointer}
 .inp[aria-invalid="true"]{background:#fbefe9; box-shadow:inset 0 0 0 2px var(--danger)}
 /* Buscador de comuna (src/scripts/combo.js): campo de texto + lista filtrable; el <select> queda oculto como fuente del valor */
@@ -1003,8 +1000,6 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
   .folder__tabs::-webkit-scrollbar{display:none}
   .folder__tab{flex:none; scroll-snap-align:start}
 }
-.team-sec:has([data-team][hidden]) .team-sec__side{padding-top:0}
-@media (min-width:1100px){ .team-sec:has([data-team][hidden]){align-items:center} }
 
 /* ---------- ronda 3 ---------- */
 .menu__label{margin-top:16px}

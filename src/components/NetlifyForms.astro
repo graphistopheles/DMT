@@ -13,10 +13,9 @@ const E = paginas.empresas.evaluacion.campos as Record<string, string>;
 const BASE = ['tipo', 'pagina', 'subject'];
 
 const FORMS: { name: string; fields: string[]; file?: boolean }[] = [
-  { name: 'cotizacion-hogar', fields: [Q.lugar, Q.comuna, Q.plaga, Q.plan, Q.nombre, Q.celular, sitio.mensajes.campoFoto], file: true },
+  { name: 'cotizacion-hogar', fields: [Q.lugar, Q.comuna, Q.plaga, Q.plan, Q.nombre, Q.celular, Q.mensaje, sitio.mensajes.campoFoto], file: true },
   { name: 'llamada', fields: [Q.celular, Q.comuna] },
-  { name: 'aviso-cobertura', fields: [Q.correo] },
-  { name: 'evaluacion-empresas', fields: [E.empresa, E.rut, E.contacto, E.cargo, E.correo, E.telefono, E.tipo, E.superficie, E.sedes], file: true }
+  { name: 'evaluacion-empresas', fields: [E.empresa, E.rut, E.contacto, E.cargo, E.correo, E.telefono, E.tipo, E.superficie, E.sedes, E.mensaje], file: true }
 ];
 ---
 <div hidden aria-hidden="true">

@@ -147,6 +147,11 @@ evaluacion:
   tipo: "Tipo de instalación"
   tipoVacio: "Elige una opción"
   tipoError: "Elige el tipo de instalación."
+  tipoOtra: "¿Qué tipo de instalación es?"
+  tipoOtraPlaceholder: "Por ejemplo: colegio, hotel o gimnasio"
+  tipoOtraError: "Cuéntanos qué tipo de instalación es."
+  mensaje: "Comentarios"
+  mensajePlaceholder: "Por ejemplo: plagas que has visto, horarios de acceso o requisitos de tu auditoría."
   superficie: "Superficie aproximada en m²"
   superficieAyuda: "Un estimado basta."
   superficieError: "Ingresa un número mayor que 0, o deja el campo vacío."
@@ -179,6 +184,7 @@ evaluacion:
     tipo: "Tipo de instalación"
     superficie: "Superficie (m²)"
     sedes: "Sedes"
+    mensaje: "Comentarios"
 
 pie:
   cta: "Solicitar evaluación técnica"
