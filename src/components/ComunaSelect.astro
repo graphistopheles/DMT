@@ -3,8 +3,7 @@ import { apps, sitio } from '../lib/content';
 interface Props { id: string; describedby?: string; withOut?: boolean; required?: boolean }
 const { id, describedby, withOut = false } = Astro.props;
 const c = sitio.cobertura;
-const today = apps.comunas.filter((x) => x.mismoDia).map((x) => x.nombre);
-const rest = apps.comunas.filter((x) => !x.mismoDia).map((x) => x.nombre)
+const todas = apps.comunas.map((x) => x.nombre)
   .concat(apps.comunasResto)
   .sort((a, b) => a.localeCompare(b, 'es'));
 ---
@@ -12,7 +11,6 @@ const rest = apps.comunas.filter((x) => !x.mismoDia).map((x) => x.nombre)
   data-placeholder={c.selectorBuscar} data-vacio={withOut ? c.selectorSinResultados : c.selectorSinResultados.split(". ")[0] + "."}
   data-cuenta={c.selectorCuenta} data-mostrar={c.selectorMostrar} data-borrar={c.selectorBorrar}>
   <option value="">{c.selectorVacio}</option>
-  <optgroup label={c.selectorMismoDia}>{today.map((n) => <option data-today>{n}</option>)}</optgroup>
-  <optgroup label={c.selectorResto}>{rest.map((n) => <option>{n}</option>)}</optgroup>
+  <optgroup label={c.selectorResto}>{todas.map((n) => <option>{n}</option>)}</optgroup>
   {withOut && <optgroup label={c.selectorFuera}><option value={c.selectorFuera} data-out>{c.selectorFueraOpcion}</option></optgroup>}
 </select>

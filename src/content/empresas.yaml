@@ -120,7 +120,6 @@ preguntas:
     - { p: "¿Sus certificados son válidos ante la SEREMI?", r: "Sí. Emitimos un certificado foliado con nuestra Resolución Sanitaria N.º {resolucionSeremi} y la firma del aplicador acreditado." }
     - { p: "¿Pueden trabajar fuera de horario?", r: "Sí. Coordinamos visitas de noche, en fines de semana o en tus cambios de turno." }
     - { p: "¿Qué incluye el reporte?", r: "Plano de estaciones, hallazgos, productos aplicados, acciones correctivas y tendencias. Todo queda en tu portal." }
-    - { p: "¿Tienen seguro de responsabilidad civil?", r: "Sí, por {seguroRcUF} UF. Te enviamos la póliza vigente junto con la propuesta." }
     - { p: "¿Atienden varias sucursales?", r: "Sí. Un solo contrato, un solo portal y reportes separados por sede." }
     - { p: "¿Participan en licitaciones?", r: "Sí. Adjunta las bases en el formulario y respondemos con propuesta técnica y económica." }
     - { p: "¿Emiten factura y trabajan con orden de compra?", r: "Sí, ambas." }

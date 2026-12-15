@@ -247,7 +247,7 @@ function checkComuna() {
   setErr(sel, $('#e2'), '');
   ctx.comuna = v;
   $('#comunaOk').hidden = false;
-  $('#comunaOk').textContent = fmt(opt.hasAttribute('data-today') ? Q.comunaOkMismoDia : Q.comunaOkProgramada, { comuna: v });
+  $('#comunaOk').textContent = fmt(Q.comunaOk, { comuna: v });
   return true;
 }
 document.addEventListener('dmt:comuna', (e) => {

@@ -9,7 +9,7 @@
 
 seo:
   titulo: "Control de plagas para tu casa · DEMETER Pest Management"
-  descripcion: "Ratones, araña de rincón, cucarachas, hormigas o avispas. Respuesta en menos de {respuestaHogarMin} minutos, productos registrados en el ISP y certificado el mismo día."
+  descripcion: "Ratones, araña de rincón, cucarachas, hormigas o avispas. Productos registrados en el ISP, certificado digital y {garantiaDias} días de garantía."
   imagen: "/og/hogar.jpg"
   imagenAlt: "Cocina familiar luminosa y ordenada con un perro durmiendo sobre la alfombra"
 
@@ -34,7 +34,7 @@ heroe:
     - "Técnicos identificados y vehículos sin logos llamativos"
   cta: "Cotizar"
   whatsapp: "Escribir por WhatsApp"
-  nota: "Respuesta en menos de {respuestaHogarMin} minutos en horario hábil. En el sector oriente, la visita puede ser hoy."
+  nota: "Atendemos {horario}, en toda la Región Metropolitana."
 
 lupa:
   numeroEtiqueta: "Hallazgo típico"
@@ -49,7 +49,7 @@ lupa:
 
 pruebas:
   garantia: "**Si la plaga vuelve, nosotros también.** {garantiaDias} días de garantía, por escrito en tu certificado."
-  cobertura: "**Todo el Gran Santiago.** En el sector oriente, la visita puede ser hoy."
+  cobertura: "**Toda la Región Metropolitana.** Coordinamos contigo el día de la visita."
 
 plagas:
   etiqueta: "Plagas"
@@ -94,11 +94,11 @@ metodo:
     - { icono: i-eye,    titulo: "Inspeccionamos", texto: "Buscamos por dónde entran, dónde se esconden y qué las atrae. Sin ese diagnóstico, cualquier aplicación es a ciegas." }
     - { icono: i-flask,  titulo: "Controlamos",    texto: "Aplicamos solo donde hace falta, con productos de baja toxicidad y registrados en el ISP." }
     - { icono: i-shield, titulo: "Prevenimos",     texto: "Sellamos accesos y te dejamos recomendaciones pensadas para tu casa." }
-    - { icono: i-doc,    titulo: "Registramos",    texto: "El certificado digital te llega al correo el mismo día, con la garantía por escrito." }
+    - { icono: i-doc,    titulo: "Registramos",    texto: "El certificado digital te llega al correo, con la garantía por escrito." }
 
 planes:
   etiqueta: "Planes"
-  titulo: "Resuelve hoy."
+  titulo: "Resuelve la plaga."
   tituloGris: "Prevén todo el año."
   bajada: "Cuéntanos cómo es tu casa y te enviamos el valor exacto."
   boton: "Cotizar este plan" # texto del botón si el plan no define el suyo
@@ -128,7 +128,7 @@ equipo:
   titulo: "Quién entra a tu casa"
   conEquipo: "Detrás de DEMETER hay un equipo con más de {aniosEquipo} años en control de plagas. Estas son las personas que van a tocar tu timbre."
   sinEquipo: "A tu casa entran técnicos uniformados, identificados y con credencial SEREMI vigente. Llegan en vehículos sin logos llamativos."
-  certificadoTitulo: "Tu certificado llega al correo el mismo día."
+  certificadoTitulo: "Tu certificado llega a tu correo."
   certificadoTexto: "Firmado por el aplicador y válido ante tu administración, la municipalidad o la SEREMI. Útil si arriendas, vendes o tu condominio lo pide."
   garantiaTitulo: "Si la plaga vuelve, nosotros también."
   garantiaTexto: "Si la plaga tratada reaparece dentro de {garantiaDias} días, repetimos el tratamiento sin costo. Queda por escrito en tu certificado."
@@ -140,7 +140,7 @@ preguntas:
     - { p: "¿Tengo que salir de la casa?", r: "Solo del área tratada y por {reingresoHoras} horas, mientras ventila. Para ratones y cebos no tienes que salir." }
     - { p: "¿Deja olor o manchas?", r: "Muy poco olor y ninguna mancha. Usamos fórmulas de bajo olor y aplicamos solo donde hace falta, sin tocar muebles ni superficies." }
     - { p: "¿Cuánto cuesta?", r: "Depende de la plaga y del tamaño de tu casa. Una visita parte en ${precioDesde}. Completa el formulario de contacto y te damos el valor exacto." }
-    - { p: "¿Pueden venir hoy?", r: "En el sector oriente, sí. Escríbenos antes de las {horaCorteMismoDia} y coordinamos la visita para el mismo día. En el resto del Gran Santiago te damos el primer horario disponible." }
+    - { p: "¿Cuándo pueden venir?", r: "Coordinamos contigo el día y la hora. La fecha depende de la evaluación de cada caso." }
     - { p: "¿Qué pasa si la plaga vuelve?", r: "Volvemos sin costo dentro de los {garantiaDias} días de garantía. Queda por escrito en tu certificado." }
     - { p: "¿Qué hago antes de la visita?", r: "Guarda alimentos y utensilios y despeja el acceso a las zonas afectadas. Te mandamos la lista completa por WhatsApp." }
     - { p: "¿Es lo mismo que fumigar?", r: "Fumigar es una de nuestras herramientas. Además buscamos la causa y cerramos los accesos para que la plaga no vuelva." }
@@ -156,9 +156,8 @@ cotizador:
   paso2: "¿En qué comuna?"
   comuna: "Comuna"
   comunaError: "Elige tu comuna para confirmar que llegamos."
-  comunaFuera: "Por ahora atendemos solo el Gran Santiago. Déjanos tu correo y te avisamos cuando lleguemos a tu comuna."
-  comunaOkMismoDia: "Llegamos a {comuna}. Si nos escribes antes de las {horaCorteMismoDia}, puede ser hoy."
-  comunaOkProgramada: "Llegamos a {comuna}. Te damos el primer horario disponible."
+  comunaFuera: "Por ahora atendemos solo la Región Metropolitana. Déjanos tu correo y te avisamos cuando lleguemos a tu comuna."
+  comunaOk: "Llegamos a {comuna}. Coordinamos contigo el día de la visita."
   correo: "Tu correo"
   correoPlaceholder: "nombre@correo.cl"
   avisenme: "Avísenme"
@@ -209,14 +208,14 @@ urgencia:
   texto: "**¿No puedes esperar?** [Escríbenos por WhatsApp](#whatsapp) o llama al [{telefono}](#llamar)."
   # Con endpoint configurado: formulario "te llamamos"
   formTitulo: "¿Es urgente? Déjanos tu número y te llamamos."
-  formBoton: "Llámenme ahora"
-  formNota: "Un técnico te llama en menos de {callbackMin} minutos ({horario})."
+  formBoton: "Llámenme"
+  formNota: "Te llamamos en horario de atención ({horario})."
   formFallo: "No pudimos enviar tu número. Llámanos o escríbenos por WhatsApp."
   asunto: "Llamada urgente"
   titulo: "Pide tu llamada"
-  promesa: "un técnico te llama en menos de {callbackMin} minutos ({horario})."
+  promesa: "te llamaremos en horario de atención ({horario})."
   intro: "Hola DEMETER, es urgente: por favor llámenme."
-  listo: "Listo. Un técnico te llama en menos de {callbackMin} minutos."
+  listo: "Listo. Te llamaremos en horario de atención ({horario})."
   # Sin endpoint: botón para llamar directamente
   llamarTitulo: "¿Es urgente? Llámanos ahora."
   llamarNota: "Atendemos {horario}. Fuera de ese horario, escríbenos por WhatsApp y te llamamos apenas abramos."

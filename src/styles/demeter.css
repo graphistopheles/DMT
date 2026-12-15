@@ -357,14 +357,14 @@ html.is-arriving .curtain{clip-path:inset(0 0 0 0); animation:curtainSafety .01s
 .seals{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid rgba(12,10,8,.14)}
 .seal{display:grid; gap:10px; align-content:start; padding:26px 18px 26px 0; border-bottom:1px solid rgba(12,10,8,.14)}
 .seal:nth-child(even){padding-left:18px; border-left:1px solid rgba(12,10,8,.14)}
-.seal:last-child{grid-column:1/-1; border-left:0; padding-left:0}
+.seal:last-child:nth-child(odd){grid-column:1/-1; border-left:0; padding-left:0}
 .seal__ic{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--forest); color:var(--tan)}
 .seal__ic svg{width:21px; height:21px}
 .seal strong{font-weight:600; font-size:15.5px}
 .seal > span:last-child{font-size:14.5px; color:var(--muted)}
 @media (min-width:960px){
-  .seals{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .seal, .seal:nth-child(even), .seal:last-child{grid-column:auto; border-bottom:0; padding:30px 22px; border-left:1px solid rgba(12,10,8,.14)}
+  .seals{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr)}
+  .seal, .seal:nth-child(even), .seal:last-child:nth-child(odd){grid-column:auto; border-bottom:0; padding:30px 22px; border-left:1px solid rgba(12,10,8,.14)}
   .seal:first-child{border-left:0; padding-left:0}
 }
 
@@ -649,8 +649,6 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
 .combo__opt[aria-selected="true"]{font-weight:600}
 .combo__opt[aria-selected="true"]::after{content:""; flex:none; width:16px; height:16px; background:var(--forest); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
 .combo__opt mark{background:none; color:inherit; font-weight:700; text-decoration:underline; text-decoration-color:var(--tan); text-decoration-thickness:3px; text-underline-offset:3px}
-.combo__tag{flex:none; padding:3px 8px; border-radius:999px; background:#eef0e6; color:var(--fern); font-size:11.5px; font-weight:600}
-.combo__list:not(.is-search) .combo__tag{display:none}
 .combo__opt--out{margin-top:4px; border-top:1px solid rgba(12,10,8,.08); border-radius:0 0 10px 10px; color:var(--copper-dk); font-weight:600}
 .combo__empty{padding:12px; font-size:14.5px; color:var(--muted); line-height:1.45}
 .combo__empty[hidden]{display:none}
@@ -677,10 +675,7 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
 .cov__grid{display:grid; gap:48px; align-items:start}
 @media (min-width:1080px){ .cov__grid{grid-template-columns:.85fr 1.15fr; gap:72px} }
 .cov__copy{display:grid; gap:20px; justify-items:start}
-.cov__legend{display:flex; flex-wrap:wrap; gap:18px; font-size:14px; font-weight:600}
-.cov__legend li{display:flex; align-items:center; gap:8px}
 .dot{width:10px; height:10px; border-radius:50%; background:var(--sage); box-shadow:inset 0 0 0 1.5px var(--fern)}
-.dot--today{background:var(--copper); box-shadow:0 0 0 3px rgba(168,116,74,.22)}
 .cov__list{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:8px; width:100%; margin-top:8px}
 .comuna{display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:8px 18px; border:0; border-radius:999px; background:var(--paper); font-size:15px; font-weight:500; text-align:left; white-space:nowrap; transition:background .4s var(--ease), color .4s var(--ease)}
 .comuna:hover, .comuna.is-on{background:var(--forest); color:var(--bone)}
@@ -689,7 +684,6 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
 .cov__svg svg{width:100%; height:auto}
 .cov__svg .andes path{stroke:var(--sage); stroke-width:1.2; fill:none}
 .cov__svg .river{stroke:#9fb3a8; stroke-width:3; fill:none; stroke-linecap:round}
-.cov__svg .zone{fill:rgba(168,116,74,.08); stroke:var(--copper); stroke-width:1.4; stroke-dasharray:5 6}
 .cov__svg .grid line{stroke:rgba(42,55,35,.06)}
 .cov__svg .ref circle{fill:var(--ink)}
 .cov__svg .ref text, .cov__svg .geo{fill:var(--muted); font-size:12px; font-weight:600; letter-spacing:1px}
@@ -697,7 +691,6 @@ input[type=file].inp::file-selector-button{border:0; border-radius:999px; backgr
 .cpt{cursor:pointer; outline:none}
 .cpt .halo{fill:rgba(168,116,74,.0); transition:fill .3s}
 .cpt .pt{fill:var(--sage); stroke:var(--fern); stroke-width:1.5; transition:r .3s var(--ease)}
-.cpt.today .pt{fill:var(--copper); stroke:none}
 .cpt text{fill:var(--ink); font-size:13px; font-weight:600; transition:fill .3s}
 .cpt:hover .halo, .cpt.is-on .halo, .cpt:focus-visible .halo{fill:rgba(168,116,74,.2)}
 .cpt.is-on .pt{fill:var(--forest); stroke:var(--tan); stroke-width:3}

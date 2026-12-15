@@ -10,14 +10,10 @@ const c = sitio.cobertura;
       <p class="label" data-reveal>{c.etiqueta}</p>
       <h2 class="h2" id="cov-t" data-split>{c.titulo}</h2>
       <p class="lead" data-reveal>{fill(c.bajada)}</p>
-      <ul class="cov__legend" data-reveal>
-        <li><i class="dot dot--today" aria-hidden="true"></i>{c.mismoDia}</li>
-        <li><i class="dot" aria-hidden="true"></i>{c.programada}</li>
-      </ul>
       <p class="cov__lk">{c.destacadas}</p>
       <ul class="cov__list" id="comunaList" data-stagger>
         {apps.comunas.map((x, i) => (
-          <li><button type="button" class="comuna" data-i={i} data-name={x.nombre} data-today={x.mismoDia ? '1' : undefined} aria-pressed="false"><i class:list={['dot', { 'dot--today': x.mismoDia }]} aria-hidden="true"></i>{x.nombre}<span class="sr">{x.mismoDia ? `, ${c.mismoDia.toLowerCase()}` : `, ${c.programada.toLowerCase()}`}</span></button></li>
+          <li><button type="button" class="comuna" data-i={i} data-name={x.nombre} aria-pressed="false"><i class="dot" aria-hidden="true"></i>{x.nombre}</button></li>
         ))}
       </ul>
       <p class="micro">{fill(c.nota)}</p>

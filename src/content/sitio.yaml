@@ -25,7 +25,7 @@ cortina:
 franja:
   credencial: "Autorizados por la SEREMI de Salud RM · Res. N.º {resolucionSeremi}"
   horarioHogar: "Atendemos {horario}"
-  horarioEmpresas: "Emergencias 24/7 con contrato"
+  horarioEmpresas: "Atendemos {horario}"
 
 cabecera:
   inicioAria: "DEMETER Pest Management, inicio"
@@ -59,7 +59,7 @@ pie:
   correo: "Correo"
   horario: "Horario"
   contratos: "Contratos"
-  contratosValor: "Emergencias 24/7"
+  contratosValor: "Contacto de emergencias 24/7"
   resena: "Déjanos una reseña en Google"
   sitio: "Sitio"
   paraCasa: "Para tu casa"
@@ -79,16 +79,14 @@ barraMovil:
 cobertura:
   etiqueta: "Cobertura"
   titulo: "Dónde atendemos"
-  bajada: "Todo el Gran Santiago. En el sector oriente, si nos escribes antes de las {horaCorteMismoDia}, la visita puede ser hoy."
-  mismoDia: "Visita el mismo día"
+  bajada: "Toda la Región Metropolitana. Coordinamos contigo el día de la visita según la evaluación de cada caso."
   programada: "Visita programada"
   destacadas: "Comunas destacadas"
-  nota: "¿No ves la tuya? Atendemos las 35 comunas del Gran Santiago con visita programada."
+  nota: "¿No ves la tuya? Atendemos las 52 comunas de la Región Metropolitana."
   tarjetaK: "Selecciona una comuna"
   tarjetaT: "Gran Santiago"
   tarjetaD: "Elige una comuna para ver cuándo podemos visitarte."
-  descMismoDia: "Si nos escribes antes de las {horaCorteMismoDia}, podemos visitarte hoy."
-  descProgramada: "Coordinamos la visita en el primer horario disponible."
+  descProgramada: "Coordinamos contigo el día y la hora de la visita."
   ctaHogar: "Cotizar en {comuna}"
   ctaEmpresas: "Solicitar evaluación"
   pie: "Referencia geográfica aproximada. Cordillera de los Andes al oriente."
@@ -97,10 +95,9 @@ cobertura:
   mapaCentro: "Santiago centro"
   # Selector de comuna en formularios
   selectorVacio: "Elige tu comuna"
-  selectorMismoDia: "Visita el mismo día"
-  selectorResto: "Resto del Gran Santiago"
-  selectorFuera: "Fuera del Gran Santiago"
-  selectorFueraOpcion: "Mi comuna está fuera del Gran Santiago"
+  selectorResto: "Región Metropolitana"
+  selectorFuera: "Fuera de la Región Metropolitana"
+  selectorFueraOpcion: "Mi comuna está fuera de la Región Metropolitana"
   # Buscador de comuna (se escribe parte del nombre; tildes y mayúsculas dan igual)
   selectorBuscar: "Escribe o elige tu comuna"
   selectorSinResultados: "No encontramos esa comuna. Revisa cómo se escribe o elige la opción de abajo."

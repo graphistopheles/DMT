@@ -20,7 +20,7 @@ heroe:
   ctaCasa: "Para mi casa"
   ctaEmpresa: "Para mi empresa o comunidad"
   pista: "Cómo trabajamos"
-  datos: "Respuesta en menos de {respuestaHogarMin} minutos · Propuesta en {propuestaEmpresasHoras} horas hábiles"
+  datos: "Atendemos {horario} · Empresas: propuesta en {propuestaEmpresasHoras} horas hábiles"
 
 idea:
   etiqueta: "Nuestra forma de trabajar"
@@ -30,7 +30,7 @@ idea:
     - { titulo: "Inspeccionamos", texto: "Por dónde entran, dónde se esconden, qué las atrae." }
     - { titulo: "Controlamos",    texto: "Solo donde hace falta, con productos registrados en el ISP." }
     - { titulo: "Prevenimos",     texto: "Sellamos los accesos para que no vuelvan." }
-    - { titulo: "Registramos",    texto: "Certificado digital el mismo día." }
+    - { titulo: "Registramos",    texto: "Certificado digital en cada visita." }
 
 puertas:
   etiqueta: "Elige tu camino"
@@ -44,7 +44,7 @@ puertas:
       - "De vuelta a tu rutina en {reingresoHoras} horas"
       - "Técnicos identificados y vehículos sin logos llamativos"
     boton: "Entrar a Casa"
-    nota: "Respuesta en menos de {respuestaHogarMin} minutos en horario hábil. En el sector oriente, la visita puede ser hoy."
+    nota: "Atendemos {horario}, en toda la Región Metropolitana."
   empresas:
     etiqueta: "Para empresas y comunidades"
     cursor: "Empresas"
@@ -59,5 +59,5 @@ puertas:
 
 respaldo:
   etiqueta: "Respaldo"
-  titulo: "Cinco respaldos, por escrito."
+  titulo: "Cuatro respaldos, por escrito."
   bajada: "Un control de plagas sin autorización no te sirve ante una fiscalización ni ante tu administración. Estos son nuestros respaldos."

@@ -29,7 +29,7 @@ const negocioSchema = z.object({
   whatsapp: z.object({ hogar: txt, plaga: txt, foto: txt, empresas: txt, conectorComuna: txt, plagaPorDefecto: txt, tipoPorDefecto: txt })
 });
 
-const comuna = z.object({ nombre: txt, lat: z.number(), lon: z.number(), mismoDia: z.boolean() });
+const comuna = z.object({ nombre: txt, lat: z.number(), lon: z.number() });
 const appsSchema = z.object({
   sellos: z.array(z.object({ icono: icon, titulo: txt, texto: txt })),
   comunas: z.array(comuna).min(1),
@@ -85,12 +85,12 @@ const loose = z.record(z.string(), z.any()).superRefine((v, ctx) => {
 });
 const sitioSchema = loose.and(z.object({
   mensajes: req(['celular', 'archivoPesado', 'revisaCampos', 'envioFallido', 'envioDemasiadoRapido', 'redactadoTexto', 'recuerdaAdjuntar', 'enviarWhatsapp', 'enviarCorreo', 'cerrar', 'campoFoto', 'fotoNoEnviada', 'fotoNoEnviadaCampo']),
-  cobertura: req(['etiqueta', 'titulo', 'mismoDia', 'programada', 'descMismoDia', 'descProgramada', 'ctaHogar', 'ctaEmpresas', 'selectorVacio', 'selectorMismoDia', 'selectorResto', 'selectorFuera', 'selectorFueraOpcion']),
+  cobertura: req(['etiqueta', 'titulo', 'programada', 'descProgramada', 'ctaHogar', 'ctaEmpresas', 'selectorVacio', 'selectorResto', 'selectorFuera', 'selectorFueraOpcion']),
   cortina: z.record(z.string(), ne)
 }));
 const hogarSchema = loose.and(z.object({
   lupa: req(['inicialTitulo', 'inicialTexto', 'pausar', 'reanudar', 'hallazgoAria', 'puntosAria']),
-  cotizador: req(['paso', 'paso1Error', 'comunaError', 'comunaFuera', 'comunaOkMismoDia', 'comunaOkProgramada', 'correoError', 'avisoAsunto', 'avisoTitulo', 'avisoPromesa', 'avisoIntro', 'avisoListo', 'paso3Error', 'nombreError', 'fotoTipoError', 'planElegido', 'plagaElegida', 'asunto', 'intro', 'casiListo', 'promesa', 'listoTitulo', 'listoTexto', 'listoConsejo'])
+  cotizador: req(['paso', 'paso1Error', 'comunaError', 'comunaFuera', 'comunaOk', 'correoError', 'avisoAsunto', 'avisoTitulo', 'avisoPromesa', 'avisoIntro', 'avisoListo', 'paso3Error', 'nombreError', 'fotoTipoError', 'planElegido', 'plagaElegida', 'asunto', 'intro', 'casiListo', 'promesa', 'listoTitulo', 'listoTexto', 'listoConsejo'])
     .and(z.object({ campos: req(['lugar', 'comuna', 'plaga', 'plan', 'nombre', 'celular', 'correo']) })),
   urgencia: req(['asunto', 'titulo', 'promesa', 'intro', 'listo', 'llamarBoton'])
 }));
@@ -147,11 +147,10 @@ apps.estaciones.forEach((s, i) => {
   if (got !== want) fail('apps', `estaciones[${i}] ("${s.nombre}") debe tener los meses ${QUARTERS[i].join(', ')} (orden fijo: primavera, verano, otoño, invierno), tiene ${s.meses.join(', ')}.`);
 });
 
-/* Comunas sin repetir y con al menos una de visita el mismo día y una programada (o resto). */
+/* Comunas sin repetir. */
 const nombres = [...apps.comunas.map((c) => c.nombre), ...apps.comunasResto];
 const rep = nombres.filter((n, i) => nombres.indexOf(n) !== i);
 if (rep.length) fail('apps', `comunas repetidas: ${[...new Set(rep)].join(', ')}.`);
-if (!apps.comunas.some((c) => c.mismoDia)) fail('apps', 'al menos una comuna debe tener mismoDia: true.');
 
 /* Fotos del equipo: solo archivos propios (la CSP bloquea imágenes de otros dominios). */
 for (const t of apps.equipo) {
@@ -159,7 +158,7 @@ for (const t of apps.equipo) {
 }
 
 /* Datos de negocio obligatorios. */
-const REQUIRED = ['resolucionSeremi', 'telefono', 'whatsapp', 'correo', 'horario', 'respuestaHogarMin', 'callbackMin', 'horaCorteMismoDia', 'reingresoHoras', 'garantiaDias', 'slaLlamadaHoras', 'slaTerrenoHoras', 'propuestaEmpresasHoras', 'respuestaEmpresasHoras', 'seguroRcUF', 'precioDesde', 'aniosEquipo', 'razonSocial', 'rut', 'fechaResolucion', 'fechaPrivacidad'];
+const REQUIRED = ['resolucionSeremi', 'telefono', 'whatsapp', 'correo', 'horario', 'reingresoHoras', 'garantiaDias', 'slaLlamadaHoras', 'slaTerrenoHoras', 'propuestaEmpresasHoras', 'respuestaEmpresasHoras', 'precioDesde', 'aniosEquipo', 'razonSocial', 'rut', 'fechaResolucion', 'fechaPrivacidad'];
 const missing = REQUIRED.filter((k) => !D[k] || !String(D[k]).trim());
 if (missing.length) fail('negocio', `faltan datos obligatorios en "datos": ${missing.join(', ')}.`);
 

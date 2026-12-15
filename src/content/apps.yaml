@@ -15,26 +15,24 @@ sellos:
   - { icono: i-shield,   titulo: "SEREMI de Salud RM", texto: "Resolución Sanitaria N.º {resolucionSeremi}" }
   - { icono: i-flask,    titulo: "ISP",                texto: "Solo productos registrados" }
   - { icono: i-badge,    titulo: "Aplicadores",        texto: "Credencial SEREMI vigente" }
-  - { icono: i-umbrella, titulo: "Seguro",             texto: "Responsabilidad civil por {seguroRcUF} UF" }
   - { icono: i-doc,      titulo: "Certificado",        texto: "Digital, en cada visita" }
 
 # --- Cobertura: mapa y selectores de comuna ---------------------------
-# Comunas destacadas en el mapa. mismoDia: true = visita el mismo día.
-# lat/lon: coordenadas aproximadas (el mapa cubre el Gran Santiago).
+# Comunas destacadas en el mapa. lat/lon: coordenadas aproximadas (el mapa cubre el Gran Santiago).
 comunas:
-  - { nombre: "Las Condes",        lat: -33.410, lon: -70.555, mismoDia: true }
-  - { nombre: "Vitacura",          lat: -33.390, lon: -70.595, mismoDia: true }
-  - { nombre: "Lo Barnechea",      lat: -33.352, lon: -70.518, mismoDia: true }
-  - { nombre: "La Reina",          lat: -33.445, lon: -70.540, mismoDia: true }
-  - { nombre: "Providencia",       lat: -33.430, lon: -70.610, mismoDia: true }
-  - { nombre: "Ñuñoa",             lat: -33.456, lon: -70.598, mismoDia: true }
-  - { nombre: "Chicureo (Colina)", lat: -33.285, lon: -70.650, mismoDia: true }
-  - { nombre: "Colina",            lat: -33.200, lon: -70.675, mismoDia: false }
-  - { nombre: "Pudahuel",          lat: -33.440, lon: -70.760, mismoDia: false }
-  - { nombre: "Quilicura",         lat: -33.360, lon: -70.730, mismoDia: false }
-  - { nombre: "San Bernardo",      lat: -33.592, lon: -70.700, mismoDia: false }
+  - { nombre: "Las Condes",        lat: -33.410, lon: -70.555 }
+  - { nombre: "Vitacura",          lat: -33.390, lon: -70.595 }
+  - { nombre: "Lo Barnechea",      lat: -33.352, lon: -70.518 }
+  - { nombre: "La Reina",          lat: -33.445, lon: -70.540 }
+  - { nombre: "Providencia",       lat: -33.430, lon: -70.610 }
+  - { nombre: "Ñuñoa",             lat: -33.456, lon: -70.598 }
+  - { nombre: "Chicureo (Colina)", lat: -33.285, lon: -70.650 }
+  - { nombre: "Colina",            lat: -33.200, lon: -70.675 }
+  - { nombre: "Pudahuel",          lat: -33.440, lon: -70.760 }
+  - { nombre: "Quilicura",         lat: -33.360, lon: -70.730 }
+  - { nombre: "San Bernardo",      lat: -33.592, lon: -70.700 }
 
-# Resto del Gran Santiago (visita programada). Aparecen en los selectores.
+# Resto de las comunas de la Región Metropolitana. Aparecen en los selectores (no en el mapa).
 comunasResto:
   - "Cerrillos"
   - "Cerro Navia"
@@ -61,6 +59,24 @@ comunasResto:
   - "San Miguel"
   - "San Ramón"
   - "Santiago"
+  # Resto de la Región Metropolitana
+  - "Alhué"
+  - "Buin"
+  - "Calera de Tango"
+  - "Curacaví"
+  - "El Monte"
+  - "Isla de Maipo"
+  - "Lampa"
+  - "María Pinto"
+  - "Melipilla"
+  - "Padre Hurtado"
+  - "Paine"
+  - "Peñaflor"
+  - "Pirque"
+  - "San José de Maipo"
+  - "San Pedro"
+  - "Talagante"
+  - "Tiltil"
 
 # --- Equipo en terreno ---------------------------------------------------
 # Mientras esté vacío, la grilla de personas no se muestra.
@@ -77,7 +93,7 @@ pasos:
   - { titulo: "Inspeccionamos", texto: "Buscamos por dónde entran, dónde se esconden y qué las atrae." }
   - { titulo: "Controlamos",    texto: "Aplicamos solo donde hace falta, con productos de baja toxicidad." }
   - { titulo: "Prevenimos",     texto: "Sellamos accesos y te dejamos recomendaciones para tu casa." }
-  - { titulo: "Registramos",    texto: "El certificado digital te llega al correo el mismo día." }
+  - { titulo: "Registramos",    texto: "El certificado digital te llega al correo." }
 
 # --- Vitrina de plagas (Hogar) ---------------------------------------------
 # dibujo: rat | spider | roach | ant | wasp | bird | unknown
@@ -215,7 +231,6 @@ carpeta:
   - { documento: "Certificado de cada visita", sello: "Foliado y firmado", texto: "Fecha, área tratada, productos y firma del aplicador. Acredita que cumples el DS 594, art. 11: tu lugar de trabajo libre de roedores e insectos." }
   - { documento: "Fichas técnicas y hojas de seguridad", sello: "ISP y SAG", texto: "De cada producto aplicado, registrado en el ISP para uso sanitario y en el SAG cuando corresponde." }
   - { documento: "Credenciales de aplicadores", sello: "SEREMI · vigentes", texto: "Quien entra a tu instalación tiene la credencial SEREMI al día." }
-  - { documento: "Póliza de responsabilidad civil", sello: "{seguroRcUF} UF", texto: "Vigente y verificable. Te la enviamos junto con la propuesta." }
   - { documento: "Plano de estaciones", sello: "Con código QR", texto: "Ubicación de cada estación de control, con su historial de revisiones y hallazgos." }
 
 # --- Formulario de evaluación (Empresas) -------------------------------------------

@@ -17,23 +17,18 @@ export function coverageSvg(): string {
   }
   const river: [number, number][] = [[-70.50, -33.345], [-70.55, -33.375], [-70.585, -33.395], [-70.615, -33.418], [-70.645, -33.43], [-70.69, -33.432], [-70.74, -33.44], [-70.80, -33.455]];
   const rp = 'M' + river.map((p) => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' L');
-  const today = apps.comunas.filter((c) => c.mismoDia);
-  const base = today.length ? today : apps.comunas;
-  const cx = r1(base.reduce((s, c) => s + X(c.lon), 0) / base.length);
-  const cy = r1(base.reduce((s, c) => s + Y(c.lat), 0) / base.length);
   let grid = '';
   for (let gx = 0; gx <= W; gx += 40) grid += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
   for (let gy = 0; gy <= H; gy += 40) grid += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
   const pts = apps.comunas.map((c, i) => {
     const x = r1(X(c.lon)), y = r1(Y(c.lat)), right = x < 470;
-    return `<g class="cpt${c.mismoDia ? ' today' : ''}" data-i="${i}">` +
+    return `<g class="cpt" data-i="${i}">` +
       `<circle class="halo" cx="${x}" cy="${y}" r="22"/><circle class="pt" cx="${x}" cy="${y}" r="7"/>` +
       `<text x="${right ? x + 13 : x - 13}" y="${r1(y + 4.5)}" text-anchor="${right ? 'start' : 'end'}">${esc(c.nombre)}</text></g>`;
   }).join('');
   const m = sitio.cobertura;
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">` +
     `<g class="grid">${grid}</g><g class="andes">${andes}</g>` +
-    `<ellipse class="zone" cx="${cx + 10}" cy="${cy + 4}" rx="118" ry="150" transform="rotate(-18 ${cx} ${cy})"/>` +
     `<path class="river" d="${rp}"/>` +
     `<text class="geo" x="${r1(X(-70.70) - 10)}" y="${r1(Y(-33.425) - 10)}">${esc(m.mapaRio)}</text>` +
     `<text class="geo" x="520" y="${H - 20}" text-anchor="middle">${esc(m.mapaCordillera)}</text>` +

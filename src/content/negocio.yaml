@@ -22,16 +22,12 @@ datos:
   correo: "contacto@demeterpest.cl"
   horario: "lun a vie, 10:00 a 19:00"
 
-  respuestaHogarMin: "20" # minutos para responder una cotización Hogar
-  callbackMin: "15" # minutos para devolver una llamada urgente
-  horaCorteMismoDia: "14:00" # hasta qué hora se agenda visita el mismo día
   reingresoHoras: "2" # horas antes de volver al área tratada
   garantiaDias: "30"
   slaLlamadaHoras: "2" # Empresas: horas para llamar ante emergencia
   slaTerrenoHoras: "24" # Empresas: horas para estar en terreno
   propuestaEmpresasHoras: "48"
   respuestaEmpresasHoras: "24"
-  seguroRcUF: "10.000" # confirmar con la póliza vigente
   precioDesde: "X"
   aniosEquipo: "15" # se muestra como "más de 15 años"
 

@@ -24,7 +24,7 @@ function enhance(sel) {
   const groups = [...sel.querySelectorAll('optgroup')].map((g, gi) => ({ label: g.label, id: `${id}-g${gi}` }));
   [...sel.querySelectorAll('optgroup')].forEach((g, gi) => {
     [...g.querySelectorAll('option')].forEach((o) => {
-      items.push({ value: o.value, text: o.text, key: norm(o.text), group: gi, out: o.hasAttribute('data-out'), today: o.hasAttribute('data-today') });
+      items.push({ value: o.value, text: o.text, key: norm(o.text), group: gi, out: o.hasAttribute('data-out') });
     });
   });
 
@@ -59,7 +59,6 @@ function enhance(sel) {
   const heads = groups.map((g) => h('div', { class: 'combo__grp', id: g.id, role: 'presentation', text: g.label }));
   const rows = items.map((it, i) => {
     const r = h('div', { class: 'combo__opt' + (it.out ? ' combo__opt--out' : ''), id: `${id}-o${i}`, role: 'option', 'aria-selected': 'false', 'data-i': i });
-    if (it.today) r.appendChild(h('span', { class: 'combo__tag', text: groups[it.group].label }));
     return r;
   });
   const emptyRow = h('div', { class: 'combo__empty', role: 'presentation', text: T.empty, hidden: true });

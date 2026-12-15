@@ -522,15 +522,15 @@ document.addEventListener('click', (e) => {
 const cov = $('#covMap');
 if (cov) {
   const C = DATA.cov;
-  const items = $$('#comunaList .comuna').map((b) => ({ name: b.getAttribute('data-name'), today: b.hasAttribute('data-today') }));
+  const items = $$('#comunaList .comuna').map((b) => ({ name: b.getAttribute('data-name') }));
   const cta = $('#covCta');
   const pick = (i) => {
     const c = items[i]; if (!c) return;
     $$('.cpt', cov).forEach((g) => g.classList.toggle('is-on', +g.getAttribute('data-i') === i));
     $$('#comunaList .comuna').forEach((b) => { const on = +b.getAttribute('data-i') === i; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
     $('#covName').textContent = c.name;
-    $('.cov__card-k').textContent = c.today ? C.mismoDia : C.programada;
-    $('#covDesc').textContent = fmt(c.today ? C.descMismoDia : C.descProgramada);
+    $('.cov__card-k').textContent = C.programada;
+    $('#covDesc').textContent = fmt(C.descProgramada);
     cta.hidden = false;
     $('.cov__cta-t', cta).textContent = page === 'empresas' ? C.ctaEmpresas : fmt(C.ctaHogar, { comuna: c.name });
     cta.onclick = () => {
