@@ -12,6 +12,7 @@ import { safeJson } from '../lib/geo';
 import Img from '../components/Img.astro';
 import { heroImg } from '../lib/img';
 import { HEAD_SCRIPT, ARRIVE_SCRIPT } from '../lib/inline-scripts.mjs';
+import { schemaGraph } from '../lib/schema';
 
 type Page = 'index' | 'hogar' | 'empresas' | 'privacidad';
 interface NavItem { texto: string; ancla: string }
@@ -34,6 +35,10 @@ const ftrImg = heroImg(page === 'index' ? 'inicio' : page);
 const title = fill(seo.titulo);
 const description = fill(seo.descripcion);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+/* imagen al compartir: la de la página o, si no tiene, la de inicio */
+const ogImage = new URL(seo.imagen || '/og/inicio.jpg', Astro.site).href;
+const ogAlt = seo.imagen ? seo.imagenAlt : s.marca;
+const jsonLd = noindex ? null : schemaGraph({ page, site: String(Astro.site), url: canonical, title, description, image: ogImage });
 
 const L = {
   portal: link('portal', page), google: link('google', page), privacidad: link('privacidad', page),
@@ -79,12 +84,16 @@ const clientData = {
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="es_CL" />
-  {seo.imagen && <meta property="og:image" content={new URL(seo.imagen, Astro.site).href} />}
-  {seo.imagen && <meta property="og:image:width" content="1200" />}
-  {seo.imagen && <meta property="og:image:height" content="630" />}
-  {seo.imagen && seo.imagenAlt && <meta property="og:image:alt" content={seo.imagenAlt} />}
-  <meta name="twitter:card" content={seo.imagen ? 'summary_large_image' : 'summary'} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  {ogAlt && <meta property="og:image:alt" content={ogAlt} />}
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  {jsonLd && <script is:inline type="application/ld+json" set:html={safeJson(jsonLd)} />}
   <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
   <script is:inline set:html={HEAD_SCRIPT} />
 </head>

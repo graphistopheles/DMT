@@ -79,10 +79,9 @@ export default function securityHeaders() {
         await writeFile(join(root, 'robots.txt'), isTest
           ? 'User-agent: *\nDisallow: /\n'
           : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
-        const today = new Date().toISOString().slice(0, 10);
         await writeFile(join(root, 'sitemap.xml'),
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          pages.map((p) => `  <url><loc>${site}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+          pages.map((p) => `  <url><loc>${site}${p.path}</loc></url>`).join('\n') + '\n</urlset>\n');
         logger.info(`cabeceras de seguridad para ${routes.length} rutas, robots.txt y sitemap.xml generados${isTest ? ` (versión de prueba "${ctx}": noindex)` : ''}`);
       }
     }

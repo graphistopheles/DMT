@@ -37,7 +37,7 @@ export default defineConfig({
   // previews) usan su propia URL, así las vistas previas al compartir apuntan a la versión que se está probando.
   site: env.PUBLIC_SITE_URL
     || (env.CONTEXT && env.CONTEXT !== 'production' && env.DEPLOY_PRIME_URL)
-    || 'https://demeterpest.cl',
+    || 'https://www.demeterpest.cl',
   trailingSlash: 'ignore',
   compressHTML: true,
   build: { format: 'directory', inlineStylesheets: 'never' },

@@ -216,7 +216,7 @@ html.is-arriving .curtain{clip-path:inset(0 0 0 0); animation:curtainSafety .01s
 .sw{display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.14em; margin-bottom:-.14em}
 .si{display:inline-block; will-change:transform}
 [data-scrub] .sw{overflow:visible; padding:0; margin:0}
-[data-scrub] .si{color:color-mix(in srgb, currentColor 38%, transparent); transition:color .25s}
+[data-scrub] .si{color:color-mix(in srgb, currentColor 50%, transparent); transition:color .25s}
 [data-scrub] .si.is-lit{color:currentColor}
 
 /* ---------- canvas satén ---------- */

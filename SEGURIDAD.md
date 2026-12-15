@@ -47,7 +47,7 @@ Ordenado por prioridad.
 6. **HSTS `preload`.** Dejé HSTS de 1 año sin `preload`. Inscribir el dominio en la lista de precarga
    de los navegadores es difícil de revertir: decisión del dueño del dominio.
 7. **Dominio definitivo.** Hosting: Netlify (`netlify.toml`). Las URL canónicas, Open Graph y el sitemap
-   usan `https://demeterpest.cl`; en las versiones de prueba de Netlify (rama `staging` y deploy previews)
+   usan `https://www.demeterpest.cl`; en las versiones de prueba de Netlify (rama `staging` y deploy previews)
    se usa su propia URL y se agrega `noindex`. `PUBLIC_SITE_URL` tiene prioridad sobre ambos.
    El correo `contacto@demeter.cl` de `negocio.yaml` sigue siendo provisorio.
 8. **Monitoreo de la CSP.** Se puede agregar `report-to` para recibir avisos de bloqueos en producción;

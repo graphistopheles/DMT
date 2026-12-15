@@ -1,5 +1,5 @@
 # Despliegue en Netlify del sitio Astro.
-# - Producción (rama main) → demeterpest.cl
+# - Producción (rama main) → www.demeterpest.cl (dominio principal; demeterpest.cl redirige a www)
 # - Versión de prueba (rama staging, y los deploy previews de cada pull request) → URL propia de Netlify,
 #   sin indexar en buscadores (lo agrega integrations/security-headers.mjs cuando CONTEXT no es "production").
 # Las cabeceras de seguridad y caché viajan en dist/_headers, que se genera en cada build.
