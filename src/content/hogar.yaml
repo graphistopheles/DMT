@@ -124,7 +124,7 @@ planes:
 equipo:
   etiqueta: "Equipo"
   titulo: "Quién entra a tu casa"
-  conEquipo: "Detrás de DEMETER hay un equipo con {aniosEquipo} años en control de plagas. Estas son las personas que van a tocar tu timbre."
+  conEquipo: "Detrás de DEMETER hay un equipo con más de {aniosEquipo} años en control de plagas. Estas son las personas que van a tocar tu timbre."
   sinEquipo: "A tu casa entran técnicos uniformados, identificados y con credencial SEREMI vigente. Llegan en vehículos sin logos llamativos."
   certificadoTitulo: "Tu certificado llega al correo el mismo día."
   certificadoTexto: "Firmado por el aplicador y válido ante tu administración, la municipalidad o la SEREMI. Útil si arriendas, vendes o tu condominio lo pide."

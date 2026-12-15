@@ -110,8 +110,8 @@ sla:
 equipo:
   etiqueta: "Equipo"
   titulo: "Quién responde por tu operación"
-  conEquipo: "Detrás de DEMETER hay un equipo con {aniosEquipo} años en control de plagas. Estas son las personas que van a estar en terreno."
-  sinEquipo: "Aplicadores con credencial SEREMI vigente, uniformados e identificados, que trabajan en el horario de tu operación."
+  conEquipo: "Detrás de DEMETER hay un equipo con más de {aniosEquipo} años en control de plagas. Estas son las personas que van a estar en terreno."
+  sinEquipo: "Un equipo con más de {aniosEquipo} años en control de plagas. Aplicadores con credencial SEREMI vigente, uniformados e identificados, que trabajan en el horario de tu operación."
   resena: "**¿Ya trabajamos juntos?** Cuéntalo en Google."
 
 preguntas:
