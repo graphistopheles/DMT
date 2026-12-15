@@ -27,7 +27,7 @@ secciones:
     parrafos:
       - "Solo los que tú nos entregas al usar el sitio:"
     lista:
-      - "**Cotizador de Hogar:** tipo de vivienda, comuna, plaga, plan elegido, nombre, celular y, si la adjuntas, una foto."
+      - "**Formulario de contacto de Casa:** tipo de vivienda, comuna, plaga, plan elegido, nombre, celular y, si la adjuntas, una foto."
       - "**Solicitud de llamada:** celular y comuna."
       - "**Evaluación técnica para Empresas:** nombre de la empresa o comunidad, RUT (opcional), tu nombre y cargo, correo, teléfono, tipo de instalación, superficie, número de sedes y, si lo adjuntas, un documento."
       - "**Aviso de cobertura:** tu correo."

@@ -36,7 +36,7 @@ const ph = c.puertas.hogar, pe = c.puertas.empresas;
       <div class="hero__foot">
         <p class="lead" data-hero>{c.heroe.bajadaMovil ? <><span class="t-desk">{fill(c.heroe.bajada)}</span><span class="t-mob">{fill(c.heroe.bajadaMovil)}</span></> : fill(c.heroe.bajada)}</p>
         <div class="hero__ctas" data-hero>
-          <a href="/hogar/" data-nav class="btn btn--tan" data-magnetic>{c.heroe.ctaCasa}<Arrow /></a>
+          <a href="/casa/" data-nav class="btn btn--tan" data-magnetic>{c.heroe.ctaCasa}<Arrow /></a>
           <a href="/empresas/" data-nav class="btn btn--light" data-magnetic>{c.heroe.ctaEmpresa}<Arrow /></a>
         </div>
       </div>
@@ -69,7 +69,7 @@ const ph = c.puertas.hogar, pe = c.puertas.empresas;
         <h2 class="h2" id="doors-t" data-split>{c.puertas.titulo}</h2>
       </div>
       <div class="doors">
-        <a href="/hogar/" data-nav class="door door--home" data-cursor={ph.cursor} aria-labelledby="dh">
+        <a href="/casa/" data-nav class="door door--home" data-cursor={ph.cursor} aria-labelledby="dh">
           <div class="door__top"><span class="label label--dk">{ph.etiqueta}</span><span class="door__n">01</span></div>
           <div class="door__vis" aria-hidden="true">
             <svg class="door__plan" viewBox="0 0 600 480"><use href="#plan" /></svg>

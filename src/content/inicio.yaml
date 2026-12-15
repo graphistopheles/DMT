@@ -37,13 +37,13 @@ puertas:
   titulo: "¿Dónde está la plaga?"
   hogar:
     etiqueta: "Para tu casa"
-    cursor: "Hogar"
+    cursor: "Casa"
     titulo: "Sin plagas en casa. Pensado para familias con niños y mascotas."
     puntos:
       - "Productos registrados en el ISP, de baja toxicidad"
       - "De vuelta a tu rutina en {reingresoHoras} horas"
       - "Técnicos identificados y vehículos sin logos llamativos"
-    boton: "Entrar a Hogar"
+    boton: "Entrar a Casa"
     nota: "Respuesta en menos de {respuestaHogarMin} minutos en horario hábil. En el sector oriente, la visita puede ser hoy."
   empresas:
     etiqueta: "Para empresas y comunidades"
@@ -55,7 +55,7 @@ puertas:
       - "Trabajamos cuando tu operación descansa"
     boton: "Entrar a Empresas"
     nota: "Propuesta en {propuestaEmpresasHoras} horas hábiles. Emitimos factura."
-  condominio: "**¿Vives en un condominio?** Si la plaga está en tu departamento o tu casa, entra por [Hogar](/hogar/). Si está en salas de basura, estacionamientos o espacios comunes, la administración puede cotizar en [Empresas y comunidades](/empresas/)."
+  condominio: "**¿Vives en un condominio?** Si la plaga está en tu departamento o tu casa, entra por [Casa](/casa/). Si está en salas de basura, estacionamientos o espacios comunes, la administración puede cotizar en [Empresas y comunidades](/empresas/)."
 
 respaldo:
   etiqueta: "Respaldo"

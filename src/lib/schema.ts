@@ -32,7 +32,7 @@ export function schemaGraph(o: { page: Page; site: string; url: string; title: s
     '@id': id('negocio'),
     name: sitio.marca,
     alternateName: sitio.marcaCorta,
-    description: 'Control de plagas para hogares, empresas y comunidades en Santiago, con autorización sanitaria SEREMI de Salud RM.',
+    description: 'Control de plagas para casas, empresas y comunidades en Santiago, con autorización sanitaria SEREMI de Salud RM.',
     slogan: sitio.lema,
     url: `${base}/`,
     logo: `${base}/icon-512.png`,
@@ -74,7 +74,7 @@ export function schemaGraph(o: { page: Page; site: string; url: string; title: s
   const graph: Record<string, unknown>[] = [business, website, webpage];
 
   const servicio = {
-    hogar: { name: 'Control de plagas para el hogar', audience: 'Familias y hogares' },
+    hogar: { name: 'Control de plagas para casas', audience: 'Familias' },
     empresas: { name: 'Control de plagas para empresas y comunidades', audience: 'Empresas, industrias y condominios' }
   } as const;
   if (o.page === 'hogar' || o.page === 'empresas') {

@@ -11,3 +11,17 @@
 [build.environment]
   # Astro 7 exige Node 22.23 o superior
   NODE_VERSION = "24"
+
+# La página para casas se llamaba /hogar/. Redirección permanente (301) para enlaces ya compartidos y buscadores.
+# force = true: aplica aunque exista un archivo en esa ruta.
+[[redirects]]
+  from = "/hogar"
+  to = "/casa/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hogar/*"
+  to = "/casa/"
+  status = 301
+  force = true

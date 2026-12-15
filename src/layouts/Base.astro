@@ -136,7 +136,7 @@ const clientData = {
     {isSeg && (
       <nav class="glass hdr__nav" aria-label={s.aria.navegacion}>
         <div class="seg" role="group" aria-label={s.cabecera.segmentoAria}>
-          <a href="/hogar/" data-nav class="seg__btn" aria-current={page === 'hogar' ? 'page' : undefined}>{s.cabecera.hogar}</a>
+          <a href="/casa/" data-nav class="seg__btn" aria-current={page === 'hogar' ? 'page' : undefined}>{s.cabecera.hogar}</a>
           <a href="/empresas/" data-nav class="seg__btn" aria-current={page === 'empresas' ? 'page' : undefined}>{s.cabecera.empresas}</a>
           <span class="seg__thumb" aria-hidden="true"></span>
         </div>
@@ -162,11 +162,11 @@ const clientData = {
     <nav class="menu__links" aria-label={s.aria.menuPrincipal}>
       {isSeg
         ? <>{nav?.map((n) => <a href={`#${n.ancla}`}>{n.texto}</a>)}{cta && <a href={`#${cta.ancla}`}>{cta.menu ?? cta.texto}</a>}</>
-        : <>{page === 'privacidad' && <a href="/" data-nav>{s.menu.inicio}</a>}<a href="/hogar/" data-nav>{s.menu.paraCasa}</a><a href="/empresas/" data-nav>{s.menu.paraEmpresas}</a></>}
+        : <>{page === 'privacidad' && <a href="/" data-nav>{s.menu.inicio}</a>}<a href="/casa/" data-nav>{s.menu.paraCasa}</a><a href="/empresas/" data-nav>{s.menu.paraEmpresas}</a></>}
     </nav>
     <div class="menu__foot">
       {page === 'hogar' && <a href="/empresas/" data-nav class="btn btn--line btn--sm">{s.menu.irAEmpresas}</a>}
-      {page === 'empresas' && <a href="/hogar/" data-nav class="btn btn--line btn--sm">{s.menu.irAHogar}</a>}
+      {page === 'empresas' && <a href="/casa/" data-nav class="btn btn--line btn--sm">{s.menu.irAHogar}</a>}
       <p>{s.menu.llamanos} · <a href={telHref()} data-call="menu">{D.telefono}</a></p>
       {L.portal && <a href={L.portal} class="menu__portal" {...ext(L.portal)}>{s.cabecera.portal}</a>}
     </div>
@@ -209,7 +209,7 @@ const clientData = {
             {L.carpeta && <a href={L.carpeta} {...ext(L.carpeta)} class="btn btn--line">{footer.carpeta}</a>}
           </>}
           {!isSeg && <>
-            <a href="/hogar/" data-nav class="btn btn--tan">{s.pie.paraCasa}<Arrow /></a>
+            <a href="/casa/" data-nav class="btn btn--tan">{s.pie.paraCasa}<Arrow /></a>
             <a href="/empresas/" data-nav class="btn btn--line">{s.pie.paraEmpresas}</a>
           </>}
         </div>
@@ -226,7 +226,7 @@ const clientData = {
         <nav class="ftr__sub" aria-label={s.pie.sitio}>
           <p class="label">{s.pie.sitio}</p>
           <ul class="ftr__links">
-            <li><a href="/hogar/" data-nav>{s.pie.paraCasa}<Icon id="i-arrow" class="ftr__go" /></a></li>
+            <li><a href="/casa/" data-nav>{s.pie.paraCasa}<Icon id="i-arrow" class="ftr__go" /></a></li>
             <li><a href="/empresas/" data-nav>{s.pie.paraEmpresas}<Icon id="i-arrow" class="ftr__go" /></a></li>
             {L.portal && <li><a href={L.portal} {...ext(L.portal)}>{s.cabecera.portal}<Icon id="i-arrow" class="ftr__go" /></a></li>}
             {L.trabaja && <li><a href={L.trabaja} {...ext(L.trabaja)}>{s.pie.trabaja}<Icon id="i-arrow" class="ftr__go" /></a></li>}

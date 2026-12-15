@@ -18,7 +18,7 @@ colorTema: "#2a3723"
 # Etiqueta que aparece en la cortina al cambiar de página.
 cortina:
   "/": "Control. Prevención. Protección."
-  "/hogar/": "Para tu casa"
+  "/casa/": "Para tu casa"
   "/empresas/": "Para empresas y comunidades"
   "/privacidad/": "Política de privacidad"
 
@@ -30,7 +30,7 @@ franja:
 cabecera:
   inicioAria: "DEMETER Pest Management, inicio"
   segmentoAria: "Tipo de cliente"
-  hogar: "Hogar"
+  hogar: "Casa"
   empresas: "Empresas y comunidades"
   portal: "Portal clientes"
   llamarAria: "Llamar a DEMETER"
@@ -45,7 +45,7 @@ menu:
   inicio: "Inicio"
   paraCasa: "Para tu casa"
   paraEmpresas: "Para empresas y comunidades"
-  irAHogar: "Ir a Hogar"
+  irAHogar: "Ir a Casa"
   irAEmpresas: "Ir a Empresas y comunidades"
 
 marquesina: ["Control", "Prevención", "Protección"]
@@ -75,7 +75,7 @@ barraMovil:
   whatsapp: "WhatsApp"
   llamar: "Llamar"
 
-# Bloque de cobertura (Hogar y Empresas)
+# Bloque de cobertura (Casa y Empresas)
 cobertura:
   etiqueta: "Cobertura"
   titulo: "Dónde atendemos"
@@ -145,5 +145,5 @@ aria:
   menuPrincipal: "Menú principal"
   respaldo: "Respaldo"
   manifiesto: "Manifiesto"
-  preguntasCotizador: "Preguntas y cotizador"
+  preguntasCotizador: "Preguntas y contacto"
   trampa: "No completar este campo"

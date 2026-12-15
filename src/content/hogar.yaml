@@ -1,5 +1,5 @@
 # =====================================================================
-#  PÁGINA HOGAR (/hogar/)
+#  PÁGINA CASA (/casa/)  ·  el archivo se sigue llamando hogar.yaml (nombre interno)
 #  Formato: {dato} en cualquier texto. **negrita** y [enlace](/ruta/) solo en
 #  párrafos largos (respuestas, avisos, textos legales); en titulares y botones se quitan.
 #  "titulo" + "tituloGris": la segunda parte se muestra en gris claro.
@@ -32,7 +32,7 @@ heroe:
     - "Productos registrados en el ISP, de baja toxicidad"
     - "De vuelta a tu rutina en {reingresoHoras} horas"
     - "Técnicos identificados y vehículos sin logos llamativos"
-  cta: "Cotizar mi visita"
+  cta: "Cotizar"
   whatsapp: "Escribir por WhatsApp"
   nota: "Respuesta en menos de {respuestaHogarMin} minutos en horario hábil. En el sector oriente, la visita puede ser hoy."
 
@@ -59,14 +59,14 @@ plagas:
   cursorFoto: "Enviar"
   verTratamiento: "Ver tratamiento"
   mandarFoto: "Mandar una foto"
-  ctaEtiqueta: "Cotizador"
-  ctaTitulo: "¿Ya sabes qué es? Cotiza en 2 minutos."
-  ctaBoton: "Cotizar mi visita"
+  ctaEtiqueta: "Contacto"
+  ctaTitulo: "¿Ya sabes qué es? Contáctate con nosotros."
+  ctaBoton: "Cotizar"
   # Ficha (ventana emergente)
   fichaEtiqueta: "Ficha de la plaga"
   fichaDonde: "Suele aparecer en:"
   fichaSenales: "Cómo reconocerla"
-  fichaCotizar: "Cotizar mi visita"
+  fichaCotizar: "Cotizar"
   fichaWhatsapp: "Escribir por WhatsApp"
 
 seguridad:
@@ -82,7 +82,7 @@ seguridad:
     - { icono: i-eye,   color: tan,    titulo: "Discreción",                texto: "Vehículos sin logos llamativos. Técnicos uniformados e identificados." }
   productos:
     boton: "Qué productos usamos"
-    leyenda: "Productos utilizados en el servicio Hogar"
+    leyenda: "Productos que usamos en casas"
     columnas: ["Producto", "Principio activo", "Categoría toxicológica", "N° registro ISP", "Tiempo de reingreso"]
 
 metodo:
@@ -101,11 +101,12 @@ planes:
   titulo: "Resuelve hoy."
   tituloGris: "Prevén todo el año."
   bajada: "Cuéntanos cómo es tu casa y te enviamos el valor exacto."
-  boton: "Cotizar este plan"
+  boton: "Cotizar este plan" # texto del botón si el plan no define el suyo
   lista:
     - nombre: "Visita de control"
       para: "Para un problema puntual"
       texto: "Diagnóstico, tratamiento, certificado y {garantiaDias} días de garantía."
+      boton: "Cotiza nuestro servicio"
     - nombre: "Plan 4 Estaciones"
       para: "Para no volver a pensar en plagas"
       texto: "Una visita por temporada, antes de que aparezca la plaga de cada época. Si vuelve entre visitas, volvemos sin costo."
@@ -113,7 +114,8 @@ planes:
       sello: "Recomendado"
     - nombre: "Plan Parcela"
       para: "Para casas con terreno en Chicureo, Lo Barnechea y Colina"
-      texto: "Perímetro, bodegas, quincho y canales de regadío. La frecuencia la define tu terreno."
+      texto: "Perímetro, bodegas, quincho y canales de regadío. Cada parcela es distinta: la frecuencia la define tu terreno."
+      boton: "Agenda tu visita"
   rueda:
     aria: "Estaciones del año"
     hoy: "HOY"
@@ -137,16 +139,16 @@ preguntas:
     - { p: "¿Es seguro para mis hijos y mis mascotas?", r: "Trabajamos pensando en ellos. Usamos productos registrados en el ISP, de baja toxicidad, y cebos dentro de estaciones con llave. Antes de empezar te decimos cuánto tiempo mantenerlos fuera del área tratada." }
     - { p: "¿Tengo que salir de la casa?", r: "Solo del área tratada y por {reingresoHoras} horas, mientras ventila. Para ratones y cebos no tienes que salir." }
     - { p: "¿Deja olor o manchas?", r: "Muy poco olor y ninguna mancha. Usamos fórmulas de bajo olor y aplicamos solo donde hace falta, sin tocar muebles ni superficies." }
-    - { p: "¿Cuánto cuesta?", r: "Depende de la plaga y del tamaño de tu casa. Una visita parte en ${precioDesde}. Cotiza en 2 minutos y te damos el valor exacto." }
+    - { p: "¿Cuánto cuesta?", r: "Depende de la plaga y del tamaño de tu casa. Una visita parte en ${precioDesde}. Completa el formulario de contacto y te damos el valor exacto." }
     - { p: "¿Pueden venir hoy?", r: "En el sector oriente, sí. Escríbenos antes de las {horaCorteMismoDia} y coordinamos la visita para el mismo día. En el resto del Gran Santiago te damos el primer horario disponible." }
     - { p: "¿Qué pasa si la plaga vuelve?", r: "Volvemos sin costo dentro de los {garantiaDias} días de garantía. Queda por escrito en tu certificado." }
     - { p: "¿Qué hago antes de la visita?", r: "Guarda alimentos y utensilios y despeja el acceso a las zonas afectadas. Te mandamos la lista completa por WhatsApp." }
     - { p: "¿Es lo mismo que fumigar?", r: "Fumigar es una de nuestras herramientas. Además buscamos la causa y cerramos los accesos para que la plaga no vuelva." }
 
 cotizador:
-  etiqueta: "Cotizador"
-  titulo: "Cotiza en 2 minutos"
-  bajada: "Te respondemos en menos de {respuestaHogarMin} minutos en horario hábil."
+  etiqueta: "Contacto"
+  titulo: "Contáctate con nosotros"
+  bajada: "Responde unas preguntas breves y nuestra ejecutiva te contactará para coordinar."
   paso: "Paso {n} de {total}"
   paso1: "¿Dónde es?"
   paso1Error: "Elige una opción para continuar."
@@ -180,18 +182,18 @@ cotizador:
   fotoTipoError: "Sube una imagen JPG, PNG, WEBP o HEIC."
   volver: "Volver"
   continuar: "Continuar"
-  enviar: "Recibir mi cotización"
-  legal: "Sin compromiso. Usamos tus datos solo para esta cotización."
+  enviar: "Enviar"
+  legal: "Sin compromiso. Usamos tus datos solo para responder esta solicitud."
   privacidad: "Política de privacidad"
   planElegido: "Plan: {plan}"
   plagaElegida: "Plaga: {plaga}"
   # Mensaje que se envía
-  asunto: "Cotización Hogar · {nombre}"
+  asunto: "Contacto Casa · {nombre}"
   intro: "Hola DEMETER, quiero cotizar un control de plagas."
   casiListo: "¡Casi listo, {nombre}!"
-  promesa: "un técnico te contactará en menos de {respuestaHogarMin} minutos en horario hábil."
+  promesa: "nuestra ejecutiva te contactará en horario de atención ({horario})."
   listoTitulo: "¡Listo, {nombre}!"
-  listoTexto: "Recibimos tu solicitud. Un técnico te contactará en menos de {respuestaHogarMin} minutos en horario hábil."
+  listoTexto: "Recibimos tu solicitud. Nuestra ejecutiva te contactará en horario de atención ({horario})."
   listoConsejo: "Mientras tanto, guarda alimentos y utensilios y despeja el acceso a la zona afectada."
   # Nombres de los campos en el mensaje que recibe DEMETER (WhatsApp, correo o formulario)
   campos:
@@ -221,6 +223,6 @@ urgencia:
   llamarBoton: "Llamar al {telefono}"
 
 pie:
-  cta: "Cotizar mi visita"
+  cta: "Cotizar"
   whatsapp: "Escribir por WhatsApp"
 barraMovil: "Cotizar"

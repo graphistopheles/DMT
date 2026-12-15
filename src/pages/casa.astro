@@ -225,7 +225,7 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
         <p class="lead" data-reveal>{fill(c.planes.bajada)}</p>
       </div>
       <div class="plans">
-        {c.planes.lista.map((pl: { nombre: string; para: string; texto: string; destacado?: boolean; sello?: string }) => pl.destacado ? (
+        {c.planes.lista.map((pl: { nombre: string; para: string; texto: string; destacado?: boolean; sello?: string; boton?: string }) => pl.destacado ? (
           <article class="plan plan--star on-dark" data-reveal>
             {pl.sello && <span class="plan__badge">{pl.sello}</span>}
             <p class="label">{pl.para}</p>
@@ -248,14 +248,14 @@ const heat = apps.hallazgos.map((f, i) => ({ cx: Math.round(f.x * 6), cy: Math.r
               </div>
             </div>
             <p class="wheel__note">{c.planes.rueda.nota}</p>
-            <button type="button" class="btn btn--tan" data-plan={pl.nombre}>{c.planes.boton}<Arrow /></button>
+            <button type="button" class="btn btn--tan" data-plan={pl.nombre}>{pl.boton ?? c.planes.boton}<Arrow /></button>
           </article>
         ) : (
           <article class="plan" data-reveal>
             <p class="label label--dk">{pl.para}</p>
             <h3 class="h2 plan__t">{pl.nombre}</h3>
             <p>{fill(pl.texto)}</p>
-            <button type="button" class="btn btn--line" data-plan={pl.nombre}>{c.planes.boton}</button>
+            <button type="button" class="btn btn--line" data-plan={pl.nombre}>{pl.boton ?? c.planes.boton}</button>
           </article>
         ))}
       </div>
